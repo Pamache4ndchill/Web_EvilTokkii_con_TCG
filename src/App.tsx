@@ -16,6 +16,7 @@ import Perfil from './pages/Perfil';
 import Ayuda from './pages/Ayuda';
 import Legal from './pages/Legal';
 import Tcg from './pages/Tcg';
+import TrabajaConNosotros from './pages/TrabajaConNosotros';
 import NotFound from './pages/NotFound';
 
 const App: React.FC = () => {
@@ -39,6 +40,7 @@ const App: React.FC = () => {
             <Route path="/tcg" element={<Tcg />} />
             <Route path="/perfil" element={<Perfil />} />
             <Route path="/ayuda" element={<Ayuda />} />
+            <Route path="/trabaja-con-nosotros" element={<TrabajaConNosotros />} />
             <Route path="/legal" element={<Legal />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

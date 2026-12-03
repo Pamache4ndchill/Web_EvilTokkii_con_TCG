@@ -322,6 +322,9 @@ const Navbar: React.FC = () => {
                             <NavLink to="/ayuda" className={({ isActive }) => (isActive ? 'active' : '')}>Ayuda</NavLink>
                         </li>
                         <li>
+                            <NavLink to="/trabaja-con-nosotros" className={({ isActive }) => (isActive ? 'active' : '')}>Trabaja con nosotros</NavLink>
+                        </li>
+                        <li>
                             <a 
                                 href={(import.meta as any).env?.VITE_TCG_URL || 'http://localhost:5173'}
                                 target="_blank"
@@ -557,6 +560,11 @@ const Navbar: React.FC = () => {
                 <li>
                     <NavLink to="/ayuda" className={({ isActive }) => (isActive ? 'active' : '')} onClick={() => setIsMobileMenuOpen(false)}>
                         ❓ Ayuda
+                    </NavLink>
+                </li>
+                <li>
+                    <NavLink to="/trabaja-con-nosotros" className={({ isActive }) => (isActive ? 'active' : '')} onClick={() => setIsMobileMenuOpen(false)}>
+                        🐾 Trabaja con nosotros
                     </NavLink>
                 </li>
                 <li style={{ marginTop: '0.75rem' }}>
