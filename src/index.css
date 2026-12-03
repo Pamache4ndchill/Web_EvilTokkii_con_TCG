@@ -1607,3 +1607,74 @@ button.btn-secondary:hover {
     padding-left: 0 !important;
   }
 }
+
+
+/* Compactación del header para mostrar todas las pestañas sin solapamiento */
+.topbar .wrap,
+.nav-content {
+  gap: 16px;
+  width: min(1640px, calc(100% - 28px));
+}
+
+.logo-container {
+  gap: 11px;
+  flex-shrink: 0;
+}
+
+.logo-img {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+}
+
+.logo-text {
+  font-size: 1.4rem;
+  white-space: nowrap;
+}
+
+.nav-links {
+  gap: 6px;
+}
+
+.nav-links a {
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  padding: 8px 11px;
+}
+
+.nav-btn-tcg {
+  font-size: 0.78rem !important;
+  letter-spacing: 0.04em !important;
+  padding: 8px 13px !important;
+}
+
+@media (max-width: 1420px) {
+  .logo-text {
+    font-size: 1.24rem;
+  }
+  .nav-links {
+    gap: 4px;
+  }
+  .nav-links a {
+    font-size: 0.72rem;
+    padding: 7px 8px;
+    letter-spacing: 0.03em;
+  }
+  .nav-btn-tcg {
+    font-size: 0.72rem !important;
+    padding: 7px 10px !important;
+  }
+}
+
+@media (max-width: 1150px) {
+  .nav-links {
+    display: none !important;
+  }
+  .mobile-menu-toggle {
+    display: flex;
+  }
+  .auth-nav-section {
+    border-left: none !important;
+    padding-left: 0 !important;
+  }
+}

@@ -277,7 +277,7 @@ const Navbar: React.FC = () => {
                     <img src="/Logo_2.png" alt="EvilTokkii Logo" className="logo-img" />
                     <span className="logo-text">EvilTokkii</span>
                 </Link>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
                     <ul className="nav-links">
                         <li>
                             <NavLink to="/" className={({ isActive }) => (isActive ? 'active' : '')} end>Home</NavLink>
@@ -339,13 +339,14 @@ const Navbar: React.FC = () => {
                     <div className="auth-nav-section"
                          style={{ 
                              borderLeft: '1px solid rgba(255,255,255,0.1)', 
-                             paddingLeft: '20px', 
+                             paddingLeft: '12px', 
                              position: 'relative',
                              display: 'flex',
                              alignItems: 'center',
                              paddingTop: '8px',
                              paddingBottom: '8px',
-                             cursor: 'pointer'
+                             cursor: 'pointer',
+                             flexShrink: 0
                          }}
                          onMouseEnter={handleMouseEnterUser}
                          onMouseLeave={handleMouseLeaveUser}>
