@@ -1,20 +1,179 @@
-import { useState, useEffect } from 'react';
-import { supabaseMinigames as supabase } from '../lib/supabase';
+import { useState, useEffect, useCallback } from 'react';
+import { supabaseMinigames as supabase, supabaseTcg } from '../lib/supabase';
 import { checkAndRotateMonthlyLeaderboard } from '../utils/monthlyRotation';
-import { Sparkles, Trophy, Calendar, CheckCircle, MessageSquare, Mail, CornerDownRight } from 'lucide-react';
+import { resolveAssetUrl } from '../utils/assets';
+import {
+  Sparkles,
+  Trophy,
+  Calendar,
+  CheckCircle,
+  MessageSquare,
+  Mail,
+  CornerDownRight,
+  Gift,
+  ExternalLink,
+  AlertCircle,
+  Loader2,
+  Coins
+} from 'lucide-react';
 import { renderBadge } from '../components/UserRoleBadge';
 import './TierList.css';
+import './Perfil.css';
+
+type TcgPackType = 'pack_1' | 'pack_3' | 'pack_5';
+
+interface TcgPackOffer {
+  type: TcgPackType;
+  title: string;
+  badge: string;
+  desc: string;
+  cost: number;
+  accent: 'cyan' | 'pink' | 'gold';
+  tierClass: 'tier-1' | 'tier-3' | 'tier-5';
+}
+
+const TOTAL_DAILY_TRIVIAS = 11;
+const TCG_OPEN_URL = `${(import.meta.env.VITE_TCG_URL || 'https://tcg.eviltokkii.online').replace(/\/$/, '')}/AbrirSobre`;
+
+// Economía basada en el máximo diario (~495 pts/día jugando las 11 trivias perfectas; ~180-250 pts promedio)
+const TCG_PACK_OFFERS: TcgPackOffer[] = [
+  {
+    type: 'pack_1',
+    title: 'Sobre de 1 Carta',
+    badge: '1 CARTA',
+    desc: 'Canje rápido para sumar cartas nuevas cada día.',
+    cost: 150,
+    accent: 'cyan',
+    tierClass: 'tier-1',
+  },
+  {
+    type: 'pack_3',
+    title: 'Sobre de 3 Cartas',
+    badge: '3 CARTAS • POPULAR',
+    desc: 'Mejor relación puntos/carta para avanzar tu álbum.',
+    cost: 400,
+    accent: 'pink',
+    tierClass: 'tier-3',
+  },
+  {
+    type: 'pack_5',
+    title: 'Sobre de 5 Cartas',
+    badge: '5 CARTAS • PREMIUM',
+    desc: 'El sobre más completo: 5 cartas en una sola apertura.',
+    cost: 900,
+    accent: 'gold',
+    tierClass: 'tier-5',
+  },
+];
+
+function getLocalDateStr(date: Date = new Date()): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function getEffectiveStreak(profile: any): number {
+  const rawStreak = Number(profile?.current_streak || 0);
+  if (rawStreak <= 0 || !profile?.last_streak_date) return 0;
+
+  const today = new Date();
+  const yesterday = new Date(today);
+  yesterday.setDate(today.getDate() - 1);
+
+  const lastDate = String(profile.last_streak_date).slice(0, 10);
+  if (lastDate === getLocalDateStr(today) || lastDate === getLocalDateStr(yesterday)) {
+    return rawStreak;
+  }
+  return 0;
+}
 
 export default function Perfil() {
   const [profile, setProfile] = useState<any>(null);
   const [completions, setCompletions] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const [leaderboards, setLeaderboards] = useState<any[]>([]);
-  const [selectedMonth, setSelectedMonth] = useState<string>('');
   const [userReports, setUserReports] = useState<any[]>([]);
+
+  // Estado del vínculo con el Visor TCG y canjes
+  const [tcgUserId, setTcgUserId] = useState<string | null>(null);
+  const [tcgPacks, setTcgPacks] = useState<{ pack_1: number; pack_3: number; pack_5: number }>({
+    pack_1: 0,
+    pack_3: 0,
+    pack_5: 0,
+  });
+  const [tcgLoading, setTcgLoading] = useState(false);
+  const [redeemingType, setRedeemingType] = useState<TcgPackType | null>(null);
+  const [redeemFeedback, setRedeemFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+  const [packQuantities, setPackQuantities] = useState<Record<TcgPackType, number>>({
+    pack_1: 1,
+    pack_3: 1,
+    pack_5: 1,
+  });
+
+  const loadTcgAccount = useCallback(async (username?: string, twitchId?: string) => {
+    if (!username && !twitchId) return;
+    setTcgLoading(true);
+    try {
+      let matchedId: string | null = null;
+
+      if (twitchId) {
+        const { data: byTwitch } = await supabaseTcg
+          .from('profiles')
+          .select('id')
+          .eq('twitch_id', String(twitchId))
+          .maybeSingle();
+        if (byTwitch?.id) matchedId = byTwitch.id;
+      }
+
+      if (!matchedId && username) {
+        const cleanUser = username.trim().toLowerCase();
+        const { data: byName } = await supabaseTcg
+          .from('profiles')
+          .select('id')
+          .ilike('username', cleanUser)
+          .maybeSingle();
+        if (byName?.id) matchedId = byName.id;
+      }
+
+      setTcgUserId(matchedId);
+
+      if (matchedId) {
+        const { data: packsRows } = await supabaseTcg
+          .from('user_packs')
+          .select('pack_type, quantity')
+          .eq('user_id', matchedId);
+
+        const counts = { pack_1: 0, pack_3: 0, pack_5: 0 };
+        (packsRows || []).forEach((row: any) => {
+          if (row.pack_type === 'pack_1') counts.pack_1 = Number(row.quantity || 0);
+          if (row.pack_type === 'pack_3') counts.pack_3 = Number(row.quantity || 0);
+          if (row.pack_type === 'pack_5') counts.pack_5 += Number(row.quantity || 0);
+          if (row.pack_type === 'pack_golden') counts.pack_5 += Number(row.quantity || 0);
+        });
+        setTcgPacks(counts);
+      }
+    } catch (err) {
+      console.error('Error vinculando cuenta TCG:', err);
+    } finally {
+      setTcgLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
     let reportsSub: any = null;
+    let currentAuthUserId: string | null = null;
+
+    const refreshPointsOnly = async () => {
+      if (!currentAuthUserId) return;
+      const { data } = await supabase
+        .from('profiles')
+        .select('points, current_streak, last_streak_date')
+        .eq('id', currentAuthUserId)
+        .maybeSingle();
+      if (data) {
+        setProfile((prev: any) => (prev ? { ...prev, ...data } : prev));
+      }
+    };
 
     const fetchProfileAndStats = async () => {
       const { data: { session } } = await supabase.auth.getSession();
@@ -24,19 +183,30 @@ export default function Perfil() {
       }
 
       const authUser = session.user;
+      currentAuthUserId = authUser.id;
+
+      // 1. Verificar rotación mensual ANTES de leer puntos para no mostrar saldo desactualizado
+      try {
+        await checkAndRotateMonthlyLeaderboard(supabase);
+      } catch (e) {
+        console.error('Monthly rotation check error:', e);
+      }
+
       const { data: profileData } = await supabase
         .from('profiles')
         .select('*')
         .eq('id', authUser.id)
         .maybeSingle();
 
+      let resolvedProfile: any = null;
+
       if (profileData) {
-        let currentProfile = profileData;
+        resolvedProfile = profileData;
         const metaAvatar = authUser.user_metadata?.avatar_url || authUser.user_metadata?.picture || authUser.user_metadata?.profile_image_url;
         const metaUsername = authUser.user_metadata?.preferred_username || authUser.user_metadata?.name || authUser.user_metadata?.full_name;
 
-        const needsUpdate = 
-          (metaAvatar && profileData.avatar_url !== metaAvatar) || 
+        const needsUpdate =
+          (metaAvatar && profileData.avatar_url !== metaAvatar) ||
           (metaUsername && profileData.username !== metaUsername);
 
         if (needsUpdate) {
@@ -52,16 +222,15 @@ export default function Perfil() {
             .maybeSingle();
 
           if (updatedData) {
-            currentProfile = updatedData;
+            resolvedProfile = updatedData;
             window.dispatchEvent(new Event('points-updated'));
           }
         }
-        setProfile(currentProfile);
+        setProfile(resolvedProfile);
       } else {
-        // Create profile if missing
         const metaAvatar = authUser.user_metadata?.avatar_url || authUser.user_metadata?.picture || authUser.user_metadata?.profile_image_url || '';
         const metaUsername = authUser.user_metadata?.preferred_username || authUser.user_metadata?.name || authUser.user_metadata?.full_name || 'Usuario';
-        
+
         const { data: createdProfile } = await supabase
           .from('profiles')
           .upsert({
@@ -74,22 +243,18 @@ export default function Perfil() {
           .select()
           .maybeSingle();
 
-        if (createdProfile) {
-          setProfile(createdProfile);
-        } else {
-          setProfile({
-            id: authUser.id,
-            username: metaUsername,
-            avatar_url: metaAvatar,
-            role: 'usuario',
-            points: 0,
-            created_at: new Date().toISOString()
-          });
-        }
+        resolvedProfile = createdProfile || {
+          id: authUser.id,
+          username: metaUsername,
+          avatar_url: metaAvatar,
+          role: 'usuario',
+          points: 0,
+          created_at: new Date().toISOString()
+        };
+        setProfile(resolvedProfile);
       }
 
-      const d = new Date();
-      const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      const today = getLocalDateStr();
       const { data: completionsData } = await supabase
         .from('user_quiz_completions')
         .select('*')
@@ -97,10 +262,13 @@ export default function Perfil() {
         .eq('completed_date', today);
 
       if (completionsData) {
-        setCompletions(completionsData);
+        // Deduplicar por quiz_type para contar trivias únicas completadas hoy
+        const uniqueToday = Array.from(
+          new Map(completionsData.map((c: any) => [c.quiz_type, c])).values()
+        );
+        setCompletions(uniqueToday);
       }
 
-      // Fetch user's reports
       const fetchReports = async () => {
         const { data: rData } = await supabase
           .from('user_reports')
@@ -115,7 +283,6 @@ export default function Perfil() {
 
       fetchReports();
 
-      // Realtime listener for reports updates
       reportsSub = supabase
         .channel('my-reports-channel')
         .on('postgres_changes', { event: '*', schema: 'public', table: 'user_reports', filter: `user_id=eq.${authUser.id}` }, () => {
@@ -123,35 +290,136 @@ export default function Perfil() {
         })
         .subscribe();
 
-      try {
-        await checkAndRotateMonthlyLeaderboard(supabase);
-      } catch (e) {
-        console.error("Monthly rotation check error:", e);
-      }
-
-      const { data: boards } = await supabase
-        .from('monthly_leaderboards')
-        .select('*')
-        .order('year_month', { ascending: false });
-
-      if (boards) {
-        setLeaderboards(boards);
-        if (boards.length > 0) {
-          setSelectedMonth(boards[0].year_month);
-        }
-      }
+      // Vincular cuenta del Visor TCG por Twitch ID o username
+      const twitchId = authUser.user_metadata?.provider_id || authUser.user_metadata?.sub;
+      loadTcgAccount(resolvedProfile?.username, twitchId);
 
       setLoading(false);
     };
 
     fetchProfileAndStats();
+    window.addEventListener('points-updated', refreshPointsOnly);
 
     return () => {
+      window.removeEventListener('points-updated', refreshPointsOnly);
       if (reportsSub) {
         supabase.removeChannel(reportsSub);
       }
     };
-  }, []);
+  }, [loadTcgAccount]);
+
+  const handleRedeemPack = async (offer: TcgPackOffer, requestedQty: number) => {
+    const qty = Math.max(1, Math.floor(requestedQty || 1));
+    const totalCost = offer.cost * qty;
+    if (!profile?.id || !tcgUserId || redeemingType) return;
+
+    const currentPoints = Number(profile.points || 0);
+    if (currentPoints < totalCost) {
+      setRedeemFeedback({
+        type: 'error',
+        text: `Te faltan ${totalCost - currentPoints} puntos para canjear x${qty} ${offer.title}.`,
+      });
+      return;
+    }
+
+    setRedeemingType(offer.type);
+    setRedeemFeedback(null);
+
+    try {
+      // 1. Verificar saldo real en Supabase antes de descontar
+      const { data: freshProfile, error: freshErr } = await supabase
+        .from('profiles')
+        .select('points')
+        .eq('id', profile.id)
+        .single();
+
+      if (freshErr || !freshProfile) {
+        throw new Error('No se pudo verificar tu saldo actual de puntos.');
+      }
+
+      const realPoints = Number(freshProfile.points || 0);
+      if (realPoints < totalCost) {
+        setProfile((prev: any) => (prev ? { ...prev, points: realPoints } : prev));
+        setRedeemFeedback({
+          type: 'error',
+          text: `Saldo insuficiente. Tienes ${realPoints} Pts y necesitas ${totalCost} Pts.`,
+        });
+        return;
+      }
+
+      const newPoints = realPoints - totalCost;
+
+      // 2. Descontar puntos en Web Supabase
+      const { error: deductErr } = await supabase
+        .from('profiles')
+        .update({ points: newPoints })
+        .eq('id', profile.id);
+
+      if (deductErr) {
+        throw new Error('Error al descontar tus puntos. Inténtalo de nuevo.');
+      }
+
+      // 3. Acreditar +qty sobres en TCG Supabase (user_packs)
+      try {
+        const { data: existingPack } = await supabaseTcg
+          .from('user_packs')
+          .select('id, quantity')
+          .eq('user_id', tcgUserId)
+          .eq('pack_type', offer.type)
+          .maybeSingle();
+
+        if (existingPack) {
+          const { error: updErr } = await supabaseTcg
+            .from('user_packs')
+            .update({
+              quantity: Number(existingPack.quantity || 0) + qty,
+              updated_at: new Date().toISOString(),
+            })
+            .eq('id', existingPack.id);
+          if (updErr) throw updErr;
+        } else {
+          const { error: insErr } = await supabaseTcg
+            .from('user_packs')
+            .insert({
+              user_id: tcgUserId,
+              pack_type: offer.type,
+              quantity: qty,
+              updated_at: new Date().toISOString(),
+            });
+          if (insErr) throw insErr;
+        }
+      } catch (tcgErr) {
+        // Reembolso automático si falla la entrega del sobre en TCG
+        await supabase
+          .from('profiles')
+          .update({ points: realPoints })
+          .eq('id', profile.id);
+        throw new Error('No se pudo acreditar el sobre en el TCG; tus puntos fueron devueltos.');
+      }
+
+      // 4. Actualizar estado local, resetear selector a x1 y refrescar Navbar
+      setProfile((prev: any) => (prev ? { ...prev, points: newPoints } : prev));
+      setTcgPacks((prev) => ({
+        ...prev,
+        [offer.type]: (prev[offer.type] || 0) + qty,
+      }));
+      setPackQuantities((prev) => ({ ...prev, [offer.type]: 1 }));
+      window.dispatchEvent(new Event('points-updated'));
+
+      setRedeemFeedback({
+        type: 'success',
+        text: `¡Canje exitoso! Se ${qty === 1 ? 'agregó 1' : `agregaron ${qty}`} ${offer.title} a tu cuenta del Visor TCG (-${totalCost} Pts).`,
+      });
+    } catch (err: any) {
+      console.error('Error en canje de sobre:', err);
+      setRedeemFeedback({
+        type: 'error',
+        text: err?.message || 'Ocurrió un error al procesar el canje.',
+      });
+    } finally {
+      setRedeemingType(null);
+    }
+  };
 
   if (loading) {
     return (
@@ -168,32 +436,37 @@ export default function Perfil() {
           <Trophy size={48} style={{ color: 'var(--yellow)', marginBottom: '1.5rem' }} />
           <h2 style={{ fontFamily: 'var(--font-display)', color: 'var(--yellow)', textShadow: '2px 2px 0 #000', fontSize: '1.75rem', fontWeight: 900, marginBottom: '1rem' }}>Inicia Sesión</h2>
           <p style={{ color: 'rgba(255, 255, 255, 0.85)', lineHeight: 1.6, marginBottom: '1.5rem' }}>
-            Debes estar registrado para ver las estadísticas de tu perfil y competir en las tablas de clasificación de la comunidad.
+            Debes estar registrado para ver las estadísticas de tu perfil y canjear tus puntos por sobres del TCG.
           </p>
         </div>
       </div>
     );
   }
 
+  const effectiveStreak = getEffectiveStreak(profile);
+  const currentPoints = Number(profile.points ?? 0);
+
   return (
     <div className="app-container">
       <div className="wrap" style={{ maxWidth: '900px' }}>
-        
-        <header style={{ 
-          display: 'flex', 
-          alignItems: 'center', 
-          gap: '24px', 
-          padding: '2.25rem 2rem', 
+        <header style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '24px',
+          padding: '2.25rem 2rem',
           background: '#20103a',
           border: '3.5px solid #000000',
           borderRadius: '22px',
           boxShadow: '6px 6px 0 #000000',
-          marginBottom: '2rem' 
+          marginBottom: '2rem',
+          flexWrap: 'wrap'
         }}>
           {profile.avatar_url && (
-            <img src={profile.avatar_url} referrerPolicy="no-referrer" 
-              alt="Avatar" 
-              style={{ width: '90px', height: '90px', borderRadius: '50%', border: '3.5px solid #000000', display: 'block', boxShadow: '3px 3px 0 #000000', objectFit: 'cover' }} 
+            <img
+              src={profile.avatar_url}
+              referrerPolicy="no-referrer"
+              alt="Avatar"
+              style={{ width: '90px', height: '90px', borderRadius: '50%', border: '3.5px solid #000000', display: 'block', boxShadow: '3px 3px 0 #000000', objectFit: 'cover' }}
             />
           )}
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
@@ -205,36 +478,281 @@ export default function Perfil() {
               {profile.username}
               {renderBadge(profile.role, 'lg')}
             </h1>
-            <p style={{ color: 'rgba(255, 255, 255, 0.85)', margin: 0, fontSize: '0.95rem', fontWeight: 600 }}>Miembro desde: {new Date(profile.created_at || Date.now()).toLocaleDateString()}</p>
+            <p style={{ color: 'rgba(255, 255, 255, 0.85)', margin: 0, fontSize: '0.95rem', fontWeight: 600 }}>
+              Miembro desde: {new Date(profile.created_at || Date.now()).toLocaleDateString('es-ES')}
+            </p>
           </div>
         </header>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1rem' }}>
+        {/* ESTADÍSTICAS DEL PERFIL */}
+        <div className="perfil-stats-grid">
           <div className="controls-bar" style={{ padding: '1.25rem 1rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.4rem', textAlign: 'center' }}>
             <Trophy size={28} style={{ color: 'var(--highlight)' }} />
             <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '1px' }}>Puntos del Mes</span>
-            <strong style={{ fontSize: '1.6rem', color: '#fff' }}>{profile.points ?? 0} Pts</strong>
+            <strong style={{ fontSize: '1.6rem', color: '#fff' }}>{currentPoints} Pts</strong>
           </div>
           <div className="controls-bar" style={{ padding: '1.25rem 1rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.4rem', textAlign: 'center' }}>
             <Calendar size={28} style={{ color: '#ff7b00' }} />
             <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '1px' }}>Racha Actual</span>
-            <strong style={{ fontSize: '1.6rem', color: '#fff' }}>{profile.current_streak || 0} Días</strong>
+            <strong style={{ fontSize: '1.6rem', color: '#fff' }}>{effectiveStreak} {effectiveStreak === 1 ? 'Día' : 'Días'}</strong>
           </div>
           <div className="controls-bar" style={{ padding: '1.25rem 1rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.4rem', textAlign: 'center' }}>
             <CheckCircle size={28} style={{ color: '#00cc88' }} />
             <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '1px' }}>Completados Hoy</span>
-            <strong style={{ fontSize: '1.6rem', color: '#fff' }}>{completions.length} Trivias</strong>
+            <strong style={{ fontSize: '1.6rem', color: '#fff' }}>{completions.length} / {TOTAL_DAILY_TRIVIAS}</strong>
           </div>
         </div>
 
+        {/* SECCIÓN: CANJE DE PUNTOS POR SOBRES DEL TCG */}
+        <section className="perfil-tcg-section" aria-label="Canje de sobres TCG">
+          <div className="perfil-tcg-header">
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <div style={{
+                width: '42px',
+                height: '42px',
+                borderRadius: '12px',
+                background: 'var(--yellow)',
+                border: '2.5px solid #000000',
+                boxShadow: '2px 2px 0 #000000',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: '#000000',
+                flexShrink: 0
+              }}>
+                <Gift size={22} />
+              </div>
+              <div>
+                <h2 style={{
+                  fontFamily: 'var(--font-display)',
+                  fontSize: 'clamp(1.2rem, 2.2vw, 1.55rem)',
+                  fontWeight: 900,
+                  color: 'var(--yellow)',
+                  textShadow: '2px 2px 0 #000000',
+                  margin: '0 0 2px 0',
+                  letterSpacing: '-0.01em'
+                }}>
+                  Canje de Sobres TCG
+                </h2>
+                <p style={{ color: 'rgba(255, 255, 255, 0.85)', fontSize: '0.9rem', margin: 0, fontWeight: 500 }}>
+                  Intercambia tus puntos de minijuegos por sobres para abrir en el Visor TCG.
+                </p>
+              </div>
+            </div>
+
+            {tcgUserId && (
+              <div className="perfil-tcg-inventory">
+                <span className="perfil-tcg-pill" style={{ color: 'var(--cyan)' }}>1c: {tcgPacks.pack_1}</span>
+                <span className="perfil-tcg-pill" style={{ color: 'var(--hot-pink)' }}>3c: {tcgPacks.pack_3}</span>
+                <span className="perfil-tcg-pill" style={{ color: 'var(--yellow)' }}>5c: {tcgPacks.pack_5}</span>
+                <a
+                  href={TCG_OPEN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="perfil-tcg-pill"
+                  style={{
+                    background: 'var(--hot-pink)',
+                    color: '#ffffff',
+                    textDecoration: 'none',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '5px'
+                  }}
+                >
+                  Abrir TCG <ExternalLink size={13} />
+                </a>
+              </div>
+            )}
+          </div>
+
+          {!tcgLoading && !tcgUserId && (
+            <div style={{
+              marginBottom: '1.25rem',
+              padding: '1rem 1.25rem',
+              borderRadius: '14px',
+              background: '#2b1808',
+              border: '2.5px solid #f59e0b',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '1rem',
+              flexWrap: 'wrap'
+            }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: '#fde68a', fontSize: '0.88rem', fontWeight: 600 }}>
+                <AlertCircle size={20} style={{ flexShrink: 0, color: '#fbbf24' }} />
+                <span>
+                  Aún no encontramos tu cuenta en el Visor TCG. Inicia sesión una vez con Twitch allí para vincular tus sobres.
+                </span>
+              </div>
+              <a
+                href={TCG_OPEN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  padding: '0.5rem 1rem',
+                  borderRadius: '10px',
+                  background: '#fbbf24',
+                  color: '#000000',
+                  border: '2px solid #000000',
+                  fontFamily: 'var(--font-display)',
+                  fontSize: '0.78rem',
+                  fontWeight: 900,
+                  textDecoration: 'none',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px'
+                }}
+              >
+                Ir al Visor TCG <ExternalLink size={14} />
+              </a>
+            </div>
+          )}
+
+          {redeemFeedback && (
+            <div style={{
+              marginBottom: '1.25rem',
+              padding: '0.95rem 1.2rem',
+              borderRadius: '14px',
+              background: redeemFeedback.type === 'success' ? '#0b2e1e' : '#320d16',
+              border: `2.5px solid ${redeemFeedback.type === 'success' ? '#22c55e' : '#ef4444'}`,
+              color: redeemFeedback.type === 'success' ? '#bbf7d0' : '#fecaca',
+              fontSize: '0.9rem',
+              fontWeight: 700,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '1rem',
+              flexWrap: 'wrap'
+            }}>
+              <span>{redeemFeedback.text}</span>
+              {redeemFeedback.type === 'success' && (
+                <a
+                  href={TCG_OPEN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    padding: '0.45rem 0.9rem',
+                    borderRadius: '10px',
+                    background: '#22c55e',
+                    color: '#000000',
+                    border: '2px solid #000000',
+                    fontFamily: 'var(--font-display)',
+                    fontSize: '0.75rem',
+                    fontWeight: 900,
+                    textDecoration: 'none',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '5px'
+                  }}
+                >
+                  Abrir sobre ahora <ExternalLink size={13} />
+                </a>
+              )}
+            </div>
+          )}
+
+          <div className="perfil-tcg-grid">
+            {TCG_PACK_OFFERS.map((offer) => {
+              const maxAffordable = Math.floor(currentPoints / offer.cost);
+              const rawQty = packQuantities[offer.type] || 1;
+              const qty = maxAffordable > 0 ? Math.min(rawQty, maxAffordable) : 1;
+              const totalCost = offer.cost * qty;
+              const canAfford = currentPoints >= totalCost && maxAffordable >= 1;
+              const isBusy = redeemingType === offer.type;
+              const disabled = !tcgUserId || !canAfford || redeemingType !== null;
+              const missingPts = Math.max(0, totalCost - currentPoints);
+
+              const setQty = (next: number) => {
+                const clamped = Math.max(1, Math.min(Math.max(1, maxAffordable), next));
+                setPackQuantities((prev) => ({ ...prev, [offer.type]: clamped }));
+              };
+
+              return (
+                <div key={offer.type} className={`perfil-pack-card ${offer.tierClass}`}>
+                  <span className={`perfil-pack-badge ${offer.accent}`}>
+                    {offer.badge}
+                  </span>
+
+                  <div className="perfil-pack-art">
+                    <img
+                      src={resolveAssetUrl('/Imagen_Sobre_3.png')}
+                      alt={offer.title}
+                      loading="lazy"
+                    />
+                  </div>
+
+                  <h3 className="perfil-pack-title">{offer.title}</h3>
+                  <p className="perfil-pack-desc">{offer.desc}</p>
+
+                  <div className="perfil-pack-price">
+                    <Coins size={16} />
+                    <span>{totalCost} PTS</span>
+                  </div>
+
+                  <div className="perfil-pack-qty-row" aria-label={`Cantidad para ${offer.title}`}>
+                    <button
+                      type="button"
+                      className="perfil-qty-btn"
+                      disabled={qty <= 1 || redeemingType !== null}
+                      onClick={() => setQty(qty - 1)}
+                      aria-label="Restar cantidad"
+                    >
+                      −
+                    </button>
+                    <span className="perfil-qty-val">x{qty}</span>
+                    <button
+                      type="button"
+                      className="perfil-qty-btn"
+                      disabled={qty >= maxAffordable || redeemingType !== null}
+                      onClick={() => setQty(qty + 1)}
+                      aria-label="Sumar cantidad"
+                    >
+                      +
+                    </button>
+                    <button
+                      type="button"
+                      className="perfil-qty-max"
+                      disabled={maxAffordable <= 1 || qty === maxAffordable || redeemingType !== null}
+                      onClick={() => setQty(maxAffordable)}
+                      title={maxAffordable > 1 ? `Seleccionar máximo (${maxAffordable})` : 'Acumula más puntos para canjear múltiples'}
+                    >
+                      MAX
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    className={`perfil-pack-btn ${offer.accent}`}
+                    disabled={disabled}
+                    onClick={() => handleRedeemPack(offer, qty)}
+                  >
+                    {isBusy ? (
+                      <>
+                        <Loader2 size={15} className="animate-spin" />
+                        Canjeando...
+                      </>
+                    ) : !tcgUserId ? (
+                      'Vincula el TCG'
+                    ) : canAfford ? (
+                      qty > 1 ? `Canjear x${qty} Sobres` : 'Canjear Sobre'
+                    ) : (
+                      `Faltan ${missingPts} Pts`
+                    )}
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
         {/* SECCIÓN: Buzón de Mensajes y Reportes del Usuario */}
-        <div style={{ 
-          padding: '2.25rem 2rem', 
+        <div style={{
+          padding: '2.25rem 2rem',
           background: '#20103a',
           border: '3.5px solid #000000',
           borderRadius: '22px',
           boxShadow: '6px 6px 0 #000000',
-          marginTop: '2rem' 
+          marginTop: '2rem'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '1.5rem' }}>
             <div style={{
@@ -253,10 +771,10 @@ export default function Perfil() {
               <Mail size={20} />
             </div>
             <div>
-              <h2 style={{ 
-                fontFamily: 'var(--font-display)', 
-                fontSize: 'clamp(1.2rem, 2vw, 1.5rem)', 
-                fontWeight: 900, 
+              <h2 style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: 'clamp(1.2rem, 2vw, 1.5rem)',
+                fontWeight: 900,
                 color: 'var(--yellow)',
                 textShadow: '2px 2px 0 #000000',
                 margin: '0 0 2px 0',
@@ -287,7 +805,7 @@ export default function Perfil() {
                 });
 
                 return (
-                  <div 
+                  <div
                     key={report.id}
                     style={{
                       background: '#180d2f',
@@ -300,7 +818,6 @@ export default function Perfil() {
                       gap: '0.85rem'
                     }}
                   >
-                    {/* Header del reporte */}
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                         <span style={{
@@ -337,7 +854,6 @@ export default function Perfil() {
                       </span>
                     </div>
 
-                    {/* Contenido del mensaje del usuario */}
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.85rem', color: 'var(--yellow)', fontWeight: 700 }}>
                         <MessageSquare size={14} /> Tu mensaje:
@@ -355,13 +871,12 @@ export default function Perfil() {
                         {report.description}
                       </p>
 
-                      {/* Imágenes adjuntas si existen */}
                       {report.images && report.images.length > 0 && (
                         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '6px' }}>
                           {report.images.map((imgUrl: string, idx: number) => (
                             <a key={idx} href={imgUrl} target="_blank" rel="noopener noreferrer">
-                              <img 
-                                src={imgUrl} 
+                              <img
+                                src={imgUrl}
                                 alt={`Adjunto ${idx + 1}`}
                                 style={{ width: '60px', height: '60px', borderRadius: '8px', objectFit: 'cover', border: '2px solid #000000', boxShadow: '2px 2px 0 #000000' }}
                               />
@@ -371,7 +886,6 @@ export default function Perfil() {
                       )}
                     </div>
 
-                    {/* Respuesta de Soporte si existe */}
                     {report.admin_response ? (
                       <div style={{
                         marginTop: '4px',
@@ -401,125 +915,20 @@ export default function Perfil() {
               })}
             </div>
           ) : (
-            <div style={{ 
-              textAlign: 'center', 
-              padding: '2.5rem 1.5rem', 
+            <div style={{
+              textAlign: 'center',
+              padding: '2.5rem 1.5rem',
               background: '#180d2f',
               border: '2.5px solid #000000',
               boxShadow: '3px 3px 0 #000000',
               borderRadius: '16px',
-              color: 'rgba(255, 255, 255, 0.85)' 
+              color: 'rgba(255, 255, 255, 0.85)'
             }}>
               <MessageSquare size={36} style={{ color: 'var(--yellow)', marginBottom: '0.75rem' }} />
               <p style={{ margin: 0, fontSize: '0.95rem', fontWeight: 600 }}>Aún no has enviado ningún reporte o sugerencia.</p>
             </div>
           )}
         </div>
-
-        {leaderboards.length > 0 && (
-          <div style={{ 
-            padding: '2.25rem 2rem', 
-            background: '#20103a',
-            border: '3.5px solid #000000',
-            borderRadius: '22px',
-            boxShadow: '6px 6px 0 #000000',
-            marginTop: '2rem' 
-          }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
-              <div>
-                <h2 style={{ 
-                  fontFamily: 'var(--font-display)', 
-                  fontSize: 'clamp(1.2rem, 2vw, 1.5rem)', 
-                  fontWeight: 900, 
-                  color: 'var(--yellow)',
-                  textShadow: '2px 2px 0 #000000',
-                  margin: '0 0 4px 0',
-                  letterSpacing: '-0.01em'
-                }}>
-                  Tablas de Clasificación Históricas
-                </h2>
-                <p style={{ color: 'rgba(255, 255, 255, 0.85)', fontSize: '0.9rem', margin: 0, fontWeight: 500 }}>Consulta el ranking de meses anteriores.</p>
-              </div>
-              <select 
-                value={selectedMonth}
-                onChange={(e) => setSelectedMonth(e.target.value)}
-                style={{
-                  background: '#180d2f',
-                  border: '2px solid #000000',
-                  boxShadow: '2px 2px 0 #000000',
-                  color: '#fff',
-                  padding: '8px 14px',
-                  borderRadius: '10px',
-                  fontSize: '0.85rem',
-                  fontFamily: 'var(--font-display)',
-                  outline: 'none',
-                  cursor: 'pointer'
-                }}
-              >
-                {leaderboards.map((b) => (
-                  <option key={b.year_month} value={b.year_month} style={{ background: '#120b1d' }}>
-                    Mes: {b.year_month}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            {(() => {
-              const currentBoard = leaderboards.find(b => b.year_month === selectedMonth);
-              if (!currentBoard) return null;
-              const data = Array.isArray(currentBoard.leaderboard_data) ? currentBoard.leaderboard_data : [];
-              if (data.length === 0) return <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', margin: 0 }}>No hay datos para este mes.</p>;
-
-              return (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '0.5rem' }}>
-                  {data.slice(0, 10).map((user: any, idx: number) => (
-                    <div 
-                      key={idx}
-                      style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
-                        padding: '0.85rem 1.1rem',
-                        background: '#180d2f',
-                        borderRadius: '12px',
-                        border: idx === 0 
-                          ? '2.5px solid var(--yellow)' 
-                          : '2px solid #000000',
-                        boxShadow: '2px 2px 0 #000000'
-                      }}
-                    >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                        <span style={{ 
-                          fontSize: '1rem', 
-                          fontFamily: 'var(--font-display)',
-                          fontWeight: 900, 
-                          color: idx === 0 ? 'var(--yellow)' : idx === 1 ? '#e2e8f0' : idx === 2 ? '#f59e0b' : 'rgba(255,255,255,0.6)',
-                          width: '28px'
-                        }}>
-                          #{idx + 1}
-                        </span>
-                        {user.avatar_url && (
-                          <img 
-                            src={user.avatar_url} 
-                            alt="Avatar" 
-                            style={{ width: '34px', height: '34px', borderRadius: '50%', border: '2px solid #000000', boxShadow: '1px 1px 0 #000000', objectFit: 'cover' }} 
-                          />
-                        )}
-                        <span style={{ fontWeight: 800, color: '#fff', fontSize: '0.95rem', display: 'inline-flex', alignItems: 'center' }}>
-                          {user.username}
-                          {renderBadge(user.role)}
-                        </span>
-                      </div>
-                      <span style={{ fontFamily: 'var(--font-display)', fontWeight: 900, color: idx === 0 ? 'var(--yellow)' : 'var(--cyan)' }}>
-                        {user.points} PTS
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              );
-            })()}
-          </div>
-        )}
       </div>
     </div>
   );

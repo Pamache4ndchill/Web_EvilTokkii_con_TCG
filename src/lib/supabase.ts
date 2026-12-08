@@ -18,3 +18,15 @@ const supabaseBuilderUrl = import.meta.env.VITE_SUPABASE_BUILDER_URL || 'https:/
 const supabaseBuilderAnonKey = import.meta.env.VITE_SUPABASE_BUILDER_ANON_KEY || 'sb_publishable_bJGAVsHsVrSu2KAhbEC7DA_DpYnxDAp';
 
 export const supabaseBuilder = createClient(supabaseBuilderUrl, supabaseBuilderAnonKey);
+
+// 4. Supabase TCG (uawyiubcubczmujetczo) para vincular sobres del Visor TCG desde el Perfil Web
+const supabaseTcgUrl = import.meta.env.VITE_TCG_SUPABASE_URL || 'https://uawyiubcubczmujetczo.supabase.co';
+const supabaseTcgAnonKey = import.meta.env.VITE_TCG_SUPABASE_ANON_KEY || 'sb_publishable_mpnDW2dhMQv5706gNlxvQw_S4HmrPQD';
+
+export const supabaseTcg = createClient(supabaseTcgUrl, supabaseTcgAnonKey, {
+  auth: {
+    persistSession: false,
+    autoRefreshToken: false,
+    detectSessionInUrl: false,
+  },
+});

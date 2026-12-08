@@ -38,7 +38,6 @@ type QuizType = typeof QUIZ_TYPES[number];
 
 const DAILY_CHALLENGE_TYPES: QuizType[] = [...QUIZ_TYPES];
 const DAILY_QUIZ_BLOCK_SIZE = 15;
-const DAILY_MONTH_DAYS = 30;
 
 const GAME_NAMES: Record<string, string> = {
   overwatch: 'Overwatch Quiz',
@@ -87,7 +86,7 @@ const shuffleWithRandom = <T,>(items: T[], random: () => number): T[] => {
 };
 
 const getMonthlyCycleIndex = (date: Date = new Date()): number => {
-  return Math.min(date.getDate(), DAILY_MONTH_DAYS) - 1;
+  return Math.max(0, date.getDate() - 1); // 0..30 (soporta meses de 28, 29, 30 y 31 días sin repetir el día 30)
 };
 
 const getStableQuestionKey = (item: any, fallbackIndex: number): string => {
@@ -109,7 +108,8 @@ const getStableQuestionKey = (item: any, fallbackIndex: number): string => {
 const getMonthlyQuestionBlock = <T,>(
   items: T[],
   date: Date = new Date(),
-  blockSize = DAILY_QUIZ_BLOCK_SIZE
+  blockSize = DAILY_QUIZ_BLOCK_SIZE,
+  scopeKey = 'default'
 ): T[] => {
   if (items.length <= blockSize) return [...items];
 
@@ -119,20 +119,37 @@ const getMonthlyQuestionBlock = <T,>(
       sensitivity: 'base'
     });
   });
+
+  // Mezcla determinista por mes (YYYY-MM + minijuego) para que cada mes tenga un orden distinto
+  const monthSeedStr = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${scopeKey}`;
+  const monthlyPool = shuffleWithRandom(sortedItems, createSeededRandom(hashString(monthSeedStr)));
+
   const dayIndex = getMonthlyCycleIndex(date);
-  const totalBlocks = Math.max(1, Math.ceil(sortedItems.length / blockSize));
-  const blockIndex = totalBlocks >= DAILY_MONTH_DAYS
-    ? dayIndex
-    : dayIndex % totalBlocks;
-  const startIndex = blockIndex * blockSize;
-  const block = sortedItems.slice(startIndex, startIndex + blockSize);
+  const fullBlocksCount = Math.floor(monthlyPool.length / blockSize);
 
-  if (block.length === blockSize || sortedItems.length <= blockSize) return block;
+  // Si el día cae dentro de los bloques completos del mes, entregar bloque único sin repetición
+  if (dayIndex < fullBlocksCount) {
+    const startIndex = dayIndex * blockSize;
+    return monthlyPool.slice(startIndex, startIndex + blockSize);
+  }
 
-  return [
-    ...block,
-    ...sortedItems.slice(0, blockSize - block.length)
-  ];
+  // Para días extra (ej: día 31 o pools con menos de 30 bloques completos),
+  // generar un bloque con semilla diaria propia evitando repetir el bloque del día anterior
+  const prevBlockStart = fullBlocksCount > 0 ? ((dayIndex - 1) % fullBlocksCount) * blockSize : -1;
+  const prevKeys = new Set(
+    prevBlockStart >= 0
+      ? monthlyPool.slice(prevBlockStart, prevBlockStart + blockSize).map((it, idx) => getStableQuestionKey(it, idx))
+      : []
+  );
+
+  const daySeedStr = `${monthSeedStr}-day-${date.getDate()}`;
+  const dayShuffled = shuffleWithRandom(monthlyPool, createSeededRandom(hashString(daySeedStr)));
+  const nonAdjacent = dayShuffled.filter((it, idx) => !prevKeys.has(getStableQuestionKey(it, idx)));
+
+  if (nonAdjacent.length >= blockSize) {
+    return nonAdjacent.slice(0, blockSize);
+  }
+  return dayShuffled.slice(0, blockSize);
 };
 
 
@@ -701,7 +718,7 @@ useEffect(() => {
         const imgName = parts[parts.length - 1].replace('.png', '');
         return DOWNLOADED_PERKS.has(imgName);
       });
-      const dayBlock = getMonthlyQuestionBlock<any>(activeDbdPerks, today);
+      const dayBlock = getMonthlyQuestionBlock<any>(activeDbdPerks, today, DAILY_QUIZ_BLOCK_SIZE, 'dbd_perks');
 
       const selectedPerks: QuizQuestion[] = [];
       const tempPerks = shuffleWithRandom<any>(dayBlock, random);
@@ -773,7 +790,7 @@ useEffect(() => {
       return true;
     });
 
-    const dayBlock = getMonthlyQuestionBlock<any>(sanitizedQuestions, today);
+    const dayBlock = getMonthlyQuestionBlock<any>(sanitizedQuestions, today, DAILY_QUIZ_BLOCK_SIZE, type);
     const shuffled = shuffleWithRandom<QuizQuestion>(JSON.parse(JSON.stringify(dayBlock)), random);
 
     for (const q of shuffled) {

@@ -1,0 +1,309 @@
+/* ==========================================================================
+   PERFIL PAGE & TCG PACK EXCHANGE - ARCADE CYBER 2026 THEME
+   ========================================================================== */
+
+.perfil-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.perfil-tcg-section {
+  padding: 2.25rem 2rem;
+  background: #20103a;
+  border: 3.5px solid #000000;
+  border-radius: 22px;
+  box-shadow: 6px 6px 0 #000000;
+  margin-top: 2rem;
+}
+
+.perfil-tcg-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.perfil-tcg-inventory {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.perfil-tcg-pill {
+  padding: 5px 12px;
+  border-radius: 10px;
+  background: #140928;
+  border: 2px solid #000000;
+  box-shadow: 2px 2px 0 #000000;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.perfil-tcg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.perfil-pack-card {
+  background: #180d2f;
+  border: 3px solid #000000;
+  border-radius: 18px;
+  box-shadow: 5px 5px 0 #000000;
+  padding: 1.25rem 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  position: relative;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.perfil-pack-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 7px 9px 0 #000000;
+}
+
+.perfil-pack-card.tier-1 {
+  background: linear-gradient(180deg, #1b163c 0%, #140b28 100%);
+}
+
+.perfil-pack-card.tier-3 {
+  background: linear-gradient(180deg, #2c1046 0%, #160929 100%);
+  border-color: #000000;
+}
+
+.perfil-pack-card.tier-5 {
+  background: linear-gradient(180deg, #3a125c 0%, #190930 100%);
+  box-shadow: 5px 5px 0 #000000, 0 0 22px rgba(168, 85, 247, 0.28);
+}
+
+.perfil-pack-badge {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 2px solid #000000;
+  box-shadow: 2px 2px 0 #000000;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.perfil-pack-badge.cyan {
+  background: var(--cyan);
+  color: #000000;
+}
+
+.perfil-pack-badge.pink {
+  background: var(--hot-pink);
+  color: #ffffff;
+}
+
+.perfil-pack-badge.gold {
+  background: linear-gradient(90deg, #a855f7, #ec4899);
+  color: #ffffff;
+}
+
+.perfil-pack-art {
+  width: 122px;
+  height: 178px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin: 0.2rem 0;
+}
+
+.perfil-pack-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.65));
+  transition: transform 0.22s ease;
+}
+
+.perfil-pack-card:hover .perfil-pack-art img {
+  transform: scale(1.06) rotate(-1.5deg);
+}
+
+.perfil-pack-card.tier-5 .perfil-pack-art img {
+  filter: drop-shadow(0 8px 18px rgba(217, 70, 239, 0.45));
+}
+
+.perfil-pack-title {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #000000;
+  margin: 0;
+}
+
+.perfil-pack-desc {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.35;
+  margin: 0;
+  min-height: 2.2rem;
+}
+
+.perfil-pack-price {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 12px;
+  background: #100720;
+  border: 2px solid #000000;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 900;
+  color: var(--yellow);
+}
+
+.perfil-pack-qty-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.perfil-qty-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 2px solid #000000;
+  box-shadow: 2px 2px 0 #000000;
+  background: #28144a;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 900;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s ease, background 0.1s ease;
+}
+
+.perfil-qty-btn:hover:not(:disabled) {
+  background: var(--hot-pink);
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #000000;
+}
+
+.perfil-qty-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.perfil-qty-val {
+  min-width: 44px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: #100720;
+  border: 2px solid #000000;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 900;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.perfil-qty-max {
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 8px;
+  border: 2px solid #000000;
+  box-shadow: 2px 2px 0 #000000;
+  background: var(--yellow);
+  color: #000000;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.perfil-qty-max:hover:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #000000;
+}
+
+.perfil-qty-max:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.perfil-pack-btn {
+  width: 100%;
+  margin-top: auto;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  border: 2.5px solid #000000;
+  box-shadow: 3px 3px 0 #000000;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+}
+
+.perfil-pack-btn:hover:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1.5px 1.5px 0 #000000;
+}
+
+.perfil-pack-btn.cyan {
+  background: var(--cyan);
+  color: #000000;
+}
+
+.perfil-pack-btn.pink {
+  background: var(--hot-pink);
+  color: #ffffff;
+}
+
+.perfil-pack-btn.gold {
+  background: linear-gradient(90deg, #a855f7, #ec4899);
+  color: #ffffff;
+}
+
+.perfil-pack-btn:disabled {
+  background: #2b1d45;
+  color: rgba(255, 255, 255, 0.45);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+@media (max-width: 780px) {
+  .perfil-stats-grid,
+  .perfil-tcg-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .perfil-tcg-section {
+    padding: 1.5rem 1.15rem;
+  }
+}

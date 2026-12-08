@@ -778,4182 +778,4182 @@ export const HISTORY_QUESTIONS: HistoryQuestion[] = [
   },
   {
     "id": 71,
-    "text": "¿En qué año comenzó la Primera Guerra Mundial?",
+    "text": "¿Entre qué dos ríos se desarrolló la antigua civilización de Mesopotamia?",
     "options": [
-      "1914",
-      "1918",
-      "1939",
-      "1912"
+      "Indo y Ganges",
+      "Tigris y Éufrates",
+      "Yangtsé y Amarillo",
+      "Nilo y Jordán"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 72,
-    "text": "¿En qué año finalizó la Primera Guerra Mundial?",
+    "text": "¿Qué civilización antigua inventó la escritura cuneiforme hacia el 3200 a.C.?",
     "options": [
-      "1918",
-      "1914",
-      "1920",
-      "1917"
+      "Los hititas",
+      "Los fenicios",
+      "Los egipcios",
+      "Los sumerios"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 73,
-    "text": "¿Qué evento detonó la Primera Guerra Mundial?",
+    "text": "¿Qué rey babilonio promulgó uno de los códigos legales escritos más antiguos de la historia?",
     "options": [
-      "El asesinato del archiduque Francisco Fernando",
-      "La invasión de Polonia",
-      "El ataque a Pearl Harbor",
-      "El tratado de Versalles"
+      "Ciro el Grande",
+      "Sargón de Acad",
+      "Hammurabi",
+      "Nabucodonosor II"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 74,
-    "text": "¿En qué ciudad ocurrió el asesinato del archiduque Francisco Fernando?",
+    "text": "¿Cuál era la capital del Imperio Neoasirio donde se halló la célebre biblioteca de Asurbanipal?",
     "options": [
-      "Sarajevo",
-      "Viena",
-      "Belgrado",
-      "Berlín"
+      "Nínive",
+      "Babilonia",
+      "Persépolis",
+      "Ur"
     ],
     "answerIndex": 0
   },
   {
     "id": 75,
-    "text": "¿Qué imperio se disolvió tras la Primera Guerra Mundial?",
+    "text": "¿Qué pueblo antiguo desarrolló el primer alfabeto consonántico ampliamente difundido por el Mediterráneo?",
     "options": [
-      "Imperio Austro-Húngaro",
-      "Imperio Británico",
-      "Imperio Español",
-      "Imperio Japonés"
+      "Los etruscos",
+      "Los cartagineses",
+      "Los fenicios",
+      "Los minoicos"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 76,
-    "text": "¿Qué tratado oficializó el fin de la Primera Guerra Mundial?",
+    "text": "¿Qué faraón es considerado el unificador del Alto y el Bajo Egipto hacia el 3100 a.C.?",
     "options": [
-      "Tratado de Versalles",
-      "Tratado de Tordesillas",
-      "Tratado de París",
-      "Tratado de Utrecht"
+      "Ramsés II",
+      "Narmer (Menes)",
+      "Keops",
+      "Tutmosis III"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 77,
-    "text": "¿En qué país se libró la sangrienta Batalla del Somme en 1916?",
+    "text": "¿Cuál es la más grande de las tres pirámides de la necrópolis de Guiza?",
     "options": [
-      "Francia",
-      "Alemania",
-      "Bélgica",
-      "Rusia"
+      "Pirámide de Micerino",
+      "Pirámide de Zoser",
+      "Pirámide de Kefrén",
+      "Pirámide de Keops"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 78,
-    "text": "¿Qué país entró a la Primera Guerra Mundial en 1917 a favor de los Aliados?",
+    "text": "¿Qué faraón egipcio promovió el culto monoteísta al disco solar Atón?",
     "options": [
-      "Estados Unidos",
-      "Japón",
-      "España",
-      "Suiza"
+      "Akenatón",
+      "Amenofis III",
+      "Tutankamón",
+      "Seti I"
     ],
     "answerIndex": 0
   },
   {
     "id": 79,
-    "text": "¿Qué tipo de combate caracterizó al Frente Occidental en la PGM?",
+    "text": "¿Qué arqueólogo británico descubrió la tumba intacta de Tutankamón en 1922?",
     "options": [
-      "Guerra de trincheras",
-      "Guerra relámpago",
-      "Guerra de guerrillas",
-      "Guerra naval masiva"
+      "Arthur Evans",
+      "Heinrich Schliemann",
+      "Jean-François Champollion",
+      "Howard Carter"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 80,
-    "text": "¿En qué año se utilizó por primera vez el tanque de guerra en combate?",
+    "text": "¿Qué piedra trilingüe permitió descifrar los jeroglíficos egipcios en 1822?",
     "options": [
-      "1916",
-      "1914",
-      "1918",
-      "1922"
+      "Estela de Merneptah",
+      "Obelisco de Filae",
+      "Piedra de Rosetta",
+      "Inscripción de Behistún"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 81,
-    "text": "¿Qué zar gobernaba Rusia al inicio de la Primera Guerra Mundial?",
+    "text": "¿Qué lingüista francés descifró finalmente la escritura jeroglífica egipcia?",
     "options": [
-      "Nicolás II",
-      "Alejandro III",
-      "Pedro el Grande",
-      "Iván IV"
+      "Jean-François Champollion",
+      "Thomas Young",
+      "Georg Grotefend",
+      "Michael Ventris"
     ],
     "answerIndex": 0
   },
   {
     "id": 82,
-    "text": "¿En qué año ocurrió la Revolución Rusa durante la PGM?",
+    "text": "¿Quién fue la última gobernante de la dinastía ptolemaica en el Antiguo Egipto?",
     "options": [
-      "1917",
-      "1915",
-      "1919",
-      "1921"
+      "Hatshepsut",
+      "Cleopatra VII",
+      "Nefertiti",
+      "Berenice II"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 83,
-    "text": "¿Quién fue el legendario aviador alemán apodado el 'Barón Rojo'?",
+    "text": "¿Qué faraona egipcia gobernó durante más de dos décadas en la Dinastía XVIII y construyó su templo en Deir el-Bahari?",
     "options": [
-      "Manfred von Richthofen",
-      "Hermann Göring",
-      "Erich Hartmann",
-      "Ernst Udet"
+      "Hatshepsut",
+      "Cleopatra VII",
+      "Sobekneferu",
+      "Nefertari"
     ],
     "answerIndex": 0
   },
   {
     "id": 84,
-    "text": "¿Qué famosa batalla naval enfrentó a Gran Bretaña y Alemania en 1916?",
+    "text": "¿Qué batalla de 1274 a.C. enfrentó al Egipto de Ramsés II contra el Imperio Hitita?",
     "options": [
-      "Batalla de Jutlandia",
-      "Batalla de Trafalgar",
-      "Batalla de Midway",
-      "Batalla de Galípoli"
+      "Batalla de Karkemish",
+      "Batalla de Megido",
+      "Batalla de Pelusio",
+      "Batalla de Qadesh"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 85,
-    "text": "¿En qué fecha exacta se firmó el Armisticio de Compiègne en 1918?",
+    "text": "¿Qué civilización de la Edad del Bronce floreció en la isla de Creta con palacios como Cnosos?",
     "options": [
-      "11 de noviembre",
-      "4 de julio",
-      "1 de enero",
-      "25 de diciembre"
+      "Civilización etrusca",
+      "Civilización minoica",
+      "Civilización cicládica",
+      "Civilización micénica"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 86,
-    "text": "¿En qué año comenzó la Segunda Guerra Mundial?",
+    "text": "¿En qué año se celebraron tradicionalmente los primeros Juegos Olímpicos de la Antigüedad en Grecia?",
     "options": [
-      "1939",
-      "1945",
-      "1914",
-      "1936"
+      "490 a.C.",
+      "509 a.C.",
+      "776 a.C.",
+      "1000 a.C."
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 87,
-    "text": "¿En qué año concluyó la Segunda Guerra Mundial?",
+    "text": "¿Qué polis griega es reconocida como la cuna de la democracia clásica?",
     "options": [
-      "1945",
-      "1939",
-      "1948",
-      "1950"
+      "Esparta",
+      "Atenas",
+      "Tebas",
+      "Corinto"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 88,
-    "text": "¿Qué país fue invadido por Alemania el 1 de septiembre de 1939?",
+    "text": "¿Qué legislador ateniense introdujo las reformas que sentaron las bases de la democracia en el 508 a.C.?",
     "options": [
-      "Polonia",
-      "Francia",
-      "Rusia",
-      "Dinamarca"
+      "Dracón",
+      "Licurgo",
+      "Pisístrato",
+      "Clístenes"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 89,
-    "text": "¿En qué año ocurrió el ataque japonés a Pearl Harbor?",
+    "text": "¿Qué conflicto enfrentó a las ciudades-estado griegas contra el Imperio Persa en el siglo V a.C.?",
     "options": [
-      "1941",
-      "1939",
-      "1944",
-      "1945"
+      "Guerras Púnicas",
+      "Guerra de Troya",
+      "Guerras Médicas",
+      "Guerra del Peloponeso"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 90,
-    "text": "¿Qué nombre clave tuvo el desembarco aliado en Normandía en 1944?",
+    "text": "¿En qué batalla del 490 a.C. los atenienses derrotaron a los persas bajo Darío I?",
     "options": [
-      "Operación Overlord",
-      "Operación Barbarroja",
-      "Operación Antropos",
-      "Operación Dragoon"
+      "Batalla de Maratón",
+      "Batalla de Queronea",
+      "Batalla de Salamina",
+      "Batalla de Platea"
     ],
     "answerIndex": 0
   },
   {
     "id": 91,
-    "text": "¿Cómo se llamó la invasión alemana a la Unión Soviética en 1941?",
+    "text": "¿Qué rey espartano lideró la defensa griega en el paso de las Termópilas en el 480 a.C.?",
     "options": [
-      "Operación Barbarroja",
-      "Operación Marita",
-      "Operación Félix",
-      "Operación Ciudadela"
+      "Cleómenes I",
+      "Agesilao II",
+      "Leónidas I",
+      "Pausanias"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 92,
-    "text": "¿En qué batalla de 1942 EE.UU. frenó la expansión naval japonesa en el Pacífico?",
+    "text": "¿Qué batalla naval del 480 a.C. dio una victoria decisiva a la flota griega sobre Jerjes I?",
     "options": [
-      "Batalla de Midway",
-      "Batalla de Iwo Jima",
-      "Batalla del Mar del Coral",
-      "Batalla de Okinawa"
+      "Batalla de Accio",
+      "Batalla de Salamina",
+      "Batalla de Egospótamos",
+      "Batalla de Lepanto"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 93,
-    "text": "¿Qué batalla soviética de 1942-1943 marcó el giro decisivo de la SGM?",
+    "text": "¿Qué estadista dirigió Atenas durante su llamada Edad de Oro en el siglo V a.C.?",
     "options": [
-      "Batalla de Stalingrado",
-      "Batalla de Moscú",
-      "Batalla de Leningrado",
-      "Batalla de Kursk"
+      "Temístocles",
+      "Demóstenes",
+      "Alcibíades",
+      "Pericles"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 94,
-    "text": "¿Quién fue el Primer Ministro británico durante la mayor parte de la SGM?",
+    "text": "¿Qué guerra enfrentó a Atenas y Esparta entre el 431 y el 404 a.C.?",
     "options": [
-      "Winston Churchill",
-      "Neville Chamberlain",
-      "Clement Attlee",
-      "Anthony Eden"
+      "Guerra del Peloponeso",
+      "Guerra de Corinto",
+      "Guerras Médicas",
+      "Guerra Social"
     ],
     "answerIndex": 0
   },
   {
     "id": 95,
-    "text": "¿En qué dos ciudades de Japón se arrojaron bombas atómicas en 1945?",
+    "text": "¿Qué filósofo griego fue maestro de Alejandro Magno?",
     "options": [
-      "Hiroshima y Nagasaki",
-      "Tokio y Osaka",
-      "Kyoto y Yokohama",
-      "Kobe y Nagoya"
+      "Sócrates",
+      "Epicuro",
+      "Platón",
+      "Aristóteles"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 96,
-    "text": "¿Quién fue el dictador fascista de Italia en la Segunda Guerra Mundial?",
+    "text": "¿En qué batalla del 331 a.C. Alejandro Magno derrotó definitivamente al rey persa Darío III?",
     "options": [
-      "Benito Mussolini",
-      "Victor Manuel III",
-      "Galeazzo Ciano",
-      "Pietro Badoglio"
+      "Batalla del Hidaspes",
+      "Batalla de Issos",
+      "Batalla de Gaugamela",
+      "Batalla del Gránico"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 97,
-    "text": "¿Qué término alemán definía la estrategia de 'guerra relámpago'?",
+    "text": "¿Qué ciudad egipcia fundada por Alejandro Magno albergó la biblioteca más famosa de la Antigüedad?",
     "options": [
-      "Blitzkrieg",
-      "Kriegsmarine",
-      "Luftwaffe",
-      "Panzerlied"
+      "Alejandría",
+      "Heliópolis",
+      "Tebas",
+      "Menfis"
     ],
     "answerIndex": 0
   },
   {
     "id": 98,
-    "text": "¿Qué cumbre de 1945 reunió a Churchill, Roosevelt y Stalin?",
+    "text": "¿Qué historiador griego del siglo V a.C. es llamado tradicionalmente el 'Padre de la Historia'?",
     "options": [
-      "Conferencia de Yalta",
-      "Conferencia de Potsdam",
-      "Conferencia de Teherán",
-      "Conferencia de Casablanca"
+      "Tucídides",
+      "Heródoto",
+      "Jenofonte",
+      "Polibio"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 99,
-    "text": "¿En qué año se produjo la toma de Berlín por el Ejército Rojo?",
+    "text": "¿Según la tradición romana, en qué año fue fundada la ciudad de Roma?",
     "options": [
-      "1945",
-      "1944",
-      "1946",
-      "1943"
+      "753 a.C.",
+      "509 a.C.",
+      "44 a.C.",
+      "264 a.C."
     ],
     "answerIndex": 0
   },
   {
     "id": 100,
-    "text": "¿Qué pacto de no agresión se firmó entre Hitler y Stalin en 1939?",
+    "text": "¿En qué año se proclamó tradicionalmente la República Romana tras la expulsión del último rey?",
     "options": [
-      "Pacto Molotov-Ribbentrop",
-      "Pacto de Acero",
-      "Pacto Antikomintern",
-      "Pacto Tripartito"
+      "450 a.C.",
+      "753 a.C.",
+      "27 a.C.",
+      "509 a.C."
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 101,
-    "text": "¿En qué año cayó el Muro de Berlín?",
+    "text": "¿Contra qué potencia norteafricana libró Roma las tres Guerras Púnicas?",
     "options": [
-      "1989",
-      "1991",
-      "1975",
-      "1985"
+      "Egipto",
+      "Cartago",
+      "Pérgamo",
+      "Numidia"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 102,
-    "text": "¿En qué año se disolvió la Unión Soviética (URSS)?",
+    "text": "¿Qué general cartaginés cruzó los Alpes con elefantes para invadir Italia en la Segunda Guerra Púnica?",
     "options": [
-      "1991",
-      "1989",
-      "1995",
-      "1980"
+      "Masinisa",
+      "Amílcar Barca",
+      "Aníbal Barca",
+      "Asdrúbal Barca"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 103,
-    "text": "¿Qué conflicto enfrentó a EE.UU. y la URSS entre 1947 y 1991?",
+    "text": "¿Qué general romano derrotó a Aníbal en la Batalla de Zama en el 202 a.C.?",
     "options": [
-      "Guerra Fría",
-      "Guerra de los Cien Años",
-      "Guerra de Secesión",
-      "Guerra del Golfo"
+      "Pompeyo Magno",
+      "Escipión el Africano",
+      "Cayo Mario",
+      "Julio César"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 104,
-    "text": "¿En qué año ocurrió la Crisis de los Misiles en Cuba?",
+    "text": "¿Qué esclavo tracio encabezó la mayor rebelión de gladiadores contra Roma entre el 73 y el 71 a.C.?",
     "options": [
-      "1962",
-      "1959",
-      "1965",
-      "1970"
+      "Vercingétorix",
+      "Arminio",
+      "Boudica",
+      "Espartaco"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 105,
-    "text": "¿Entre qué años se libró la Guerra de Corea?",
+    "text": "¿En qué año fue asesinado Julio César en el Senado romano?",
     "options": [
-      "1950 - 1953",
-      "1945 - 1948",
-      "1960 - 1963",
-      "1970 - 1973"
+      "49 a.C.",
+      "14 d.C.",
+      "44 a.C.",
+      "27 a.C."
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 106,
-    "text": "¿En qué año finalizó la Guerra de Vietnam?",
+    "text": "¿Qué río cruzó Julio César en el 49 a.C. desencadenando la guerra civil romana?",
     "options": [
-      "1975",
-      "1968",
-      "1972",
-      "1980"
+      "Rubicón",
+      "Rin",
+      "Tíber",
+      "Danubio"
     ],
     "answerIndex": 0
   },
   {
     "id": 107,
-    "text": "¿Qué líder soviético introdujo la Perestroika y la Glásnost?",
+    "text": "¿Quién se convirtió en el primer emperador romano en el año 27 a.C.?",
     "options": [
-      "Mijaíl Gorbachov",
-      "Nikita Jruschov",
-      "Leonid Brézhnev",
-      "Boris Yeltsin"
+      "Tiberio",
+      "Marco Antonio",
+      "Augusto (Octavio)",
+      "Julio César"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 108,
-    "text": "¿En qué año llegó el hombre a la Luna con la misión Apolo 11?",
+    "text": "¿Qué batalla naval del 31 a.C. aseguró a Octavio el control absoluto de Roma frente a Marco Antonio y Cleopatra?",
     "options": [
-      "1969",
-      "1971",
-      "1965",
-      "1959"
+      "Batalla de Milas",
+      "Batalla de Accio",
+      "Batalla de Farsalia",
+      "Batalla de Filipos"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 109,
-    "text": "¿Quién fue el primer ser humano en viajar al espacio en 1961?",
+    "text": "¿Qué volcán sepultó las ciudades romanas de Pompeya y Herculano en el año 79 d.C.?",
     "options": [
-      "Yuri Gagarin",
-      "Neil Armstrong",
-      "Alan Shepard",
-      "John Glenn"
+      "Monte Pelée",
+      "Estrómboli",
+      "Monte Etna",
+      "Monte Vesubio"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 110,
-    "text": "¿Qué satélite ruso lanzado en 1957 inició la Era Espacial?",
+    "text": "¿Bajo qué emperador alcanzó el Imperio Romano su máxima extensión territorial en el 117 d.C.?",
     "options": [
-      "Sputnik 1",
-      "Vostok 1",
-      "Explorer 1",
-      "Soyuz 1"
+      "Trajano",
+      "Adriano",
+      "Marco Aurelio",
+      "Augusto"
     ],
     "answerIndex": 0
   },
   {
     "id": 111,
-    "text": "¿En qué año se creó la alianza OTAN?",
+    "text": "¿Qué emperador romano promulgó el Edicto de Milán en el año 313 d.C. otorgando libertad de culto al cristianismo?",
     "options": [
-      "1949",
-      "1945",
-      "1955",
-      "1960"
+      "Teodosio I",
+      "Juliano",
+      "Diocleciano",
+      "Constantino I"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 112,
-    "text": "¿En qué año ocurrió el desastre nuclear de Chernóbil?",
+    "text": "¿Qué emperador declaró el cristianismo niceno como religión oficial del Imperio Romano en el 380 d.C.?",
     "options": [
-      "1986",
-      "1979",
-      "1990",
-      "1982"
+      "Valentiniano I",
+      "Constantino I",
+      "Teodosio I",
+      "Justiniano I"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 113,
-    "text": "¿En qué año se inició la Revolución Francesa?",
+    "text": "¿Qué líder huno invadió el Imperio Romano en el siglo V y fue apodado el 'Azote de Dios'?",
     "options": [
-      "1789",
-      "1799",
-      "1776",
-      "1812"
+      "Atila",
+      "Genserico",
+      "Odoacro",
+      "Alarico"
     ],
     "answerIndex": 0
   },
   {
     "id": 114,
-    "text": "¿Qué prisión fue tomada el 14 de julio de 1789 en París?",
+    "text": "¿Qué rey persa fundó el Imperio Aqueménida en el siglo VI a.C.?",
     "options": [
-      "La Bastilla",
-      "La Conciergerie",
-      "Château d'If",
-      "El Louvre"
+      "Cambises II",
+      "Ciro el Grande",
+      "Darío I",
+      "Jerjes I"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 115,
-    "text": "¿Quién fue el rey francés ejecutado en 1793 durante la Revolución?",
+    "text": "¿Qué dinastía china unificó el país por primera vez en el 221 a.C. bajo Qin Shi Huang?",
     "options": [
-      "Luis XVI",
-      "Luis XIV",
-      "Luis XV",
-      "Carlos X"
+      "Dinastía Qin",
+      "Dinastía Shang",
+      "Dinastía Zhou",
+      "Dinastía Han"
     ],
     "answerIndex": 0
   },
   {
     "id": 116,
-    "text": "¿Qué militar francés se autocoronó emperador en 1804?",
+    "text": "¿Qué monumento funerario se encontró en Xi'an custodiando la tumba del primer emperador chino?",
     "options": [
-      "Napoleón Bonaparte",
-      "Charles de Gaulle",
-      "Mariscal Ney",
-      "Robespierre"
+      "La Gran Pagoda del Ganso",
+      "El Templo del Cielo",
+      "La Ciudad Prohibida",
+      "Los Guerreros de Terracota"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 117,
-    "text": "¿En qué batalla de 1815 fue derrotado definitivamente Napoleón?",
+    "text": "¿Qué ruta comercial terrestre conectó China con el Mediterráneo a partir de la dinastía Han?",
     "options": [
-      "Batalla de Waterloo",
-      "Batalla de Leipzig",
-      "Batalla de Austerlitz",
-      "Batalla de Borodino"
+      "La Ruta del Ámbar",
+      "La Ruta de la Seda",
+      "La Ruta del Incienso",
+      "La Ruta de las Especias"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 118,
-    "text": "¿En qué año se firmó la Declaración de Independencia de EE.UU.?",
+    "text": "¿Qué pensador chino del siglo VI-V a.C. fundó una filosofía centrada en la armonía social y el deber filial?",
     "options": [
-      "1776",
-      "1789",
-      "1804",
-      "1750"
+      "Sun Tzu",
+      "Lao-Tsé",
+      "Confucio",
+      "Mencio"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 119,
-    "text": "¿Quién fue el primer presidente de los Estados Unidos?",
+    "text": "¿Qué famoso tratado militar de la Antigua China se atribuye a Sun Tzu?",
     "options": [
-      "George Washington",
-      "Thomas Jefferson",
-      "Benjamin Franklin",
-      "John Adams"
+      "Las analectas",
+      "El arte de la guerra",
+      "El camino del guerrero",
+      "El libro de los cambios"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 120,
-    "text": "¿Qué presidente de EE.UU. abolió la esclavitud en 1863?",
+    "text": "¿Qué civilización urbana floreció en el subcontinente indio hacia el 2500 a.C. con ciudades como Mohenjo-Daro y Harappa?",
     "options": [
-      "Abraham Lincoln",
-      "Ulysses S. Grant",
-      "Andrew Jackson",
-      "Theodore Roosevelt"
+      "Reino de Magadha",
+      "Imperio Maurya",
+      "Imperio Gupta",
+      "Civilización del valle del Indo"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 121,
-    "text": "¿En qué año cayó el Imperio Romano de Occidente?",
+    "text": "¿Qué emperador indio de la dinastía Maurya abrazó el budismo y promovió la no violencia en el siglo III a.C.?",
     "options": [
-      "476 d.C.",
-      "1453 d.C.",
-      "395 d.C.",
-      "800 d.C."
+      "Harsha",
+      "Kanishka",
+      "Ashoka el Grande",
+      "Chandragupta Maurya"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 122,
-    "text": "¿En qué año cayó Constantinopla en manos de los otomanos?",
+    "text": "¿En qué región nació Siddhartha Gautama, conocido como Buda, hacia el siglo VI-V a.C.?",
     "options": [
-      "1453",
-      "1492",
-      "1204",
-      "1350"
+      "Lumbini (actual Nepal)",
+      "Varanasi (India)",
+      "Lhasa (Tíbet)",
+      "Anuradhapura (Sri Lanka)"
     ],
     "answerIndex": 0
   },
   {
     "id": 123,
-    "text": "¿En qué año llegó Cristóbal Colón a América?",
+    "text": "¿Qué cultura mesoamericana es considerada la 'cultura madre' por sus cabezas colosales de piedra?",
     "options": [
-      "1492",
-      "1488",
-      "1500",
-      "1519"
+      "Cultura tolteca",
+      "Cultura mixteca",
+      "Cultura olmeca",
+      "Cultura zapoteca"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 124,
-    "text": "¿Qué conquistador español encabezó la caída del Imperio Azteca?",
+    "text": "¿Cuál era la gran metrópoli del Valle de México célebre por las pirámides del Sol y de la Luna?",
     "options": [
-      "Hernán Cortés",
-      "Francisco Pizarro",
-      "Diego de Almagro",
-      "Vasco Núñez"
+      "Chichén Itzá",
+      "Teotihuacán",
+      "Tenochtitlán",
+      "Monte Albán"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 125,
-    "text": "¿Qué conquistador español lideró la conquista del Imperio Inca?",
+    "text": "¿Qué civilización precolombina creó los famosos geoglifos gigantes en el desierto peruano?",
     "options": [
-      "Francisco Pizarro",
-      "Hernán Cortés",
-      "Pedro de Valdivia",
-      "Gonzalo Jiménez"
+      "Cultura chimú",
+      "Cultura tiahuanaco",
+      "Cultura chavín",
+      "Cultura nazca"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 126,
-    "text": "¿Quién completó la primera circunnavegación del globo en 1522?",
+    "text": "¿Cuál era la capital del Imperio Azteca fundada en una isla del lago de Texcoco en 1325?",
     "options": [
-      "Juan Sebastián Elcano",
-      "Fernando de Magallanes",
-      "Vasco da Gama",
-      "Amerigo Vespucci"
+      "Tenochtitlán",
+      "Tula",
+      "Cuzco",
+      "Tikal"
     ],
     "answerIndex": 0
   },
   {
     "id": 127,
-    "text": "¿Quién pintó la Gioconda y la Última Cena durante el Renacimiento?",
+    "text": "¿Cuál era la capital del Imperio Inca (Tahuantinsuyo)?",
     "options": [
-      "Leonardo da Vinci",
-      "Miguel Ángel",
-      "Rafael Sanzio",
-      "Botticelli"
+      "Cajamarca",
+      "Machu Picchu",
+      "Quito",
+      "Cuzco"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 128,
-    "text": "¿En qué año se fundó la Organización de las Naciones Unidas (ONU)?",
+    "text": "¿Cómo se llamaba el sistema de cuerdas con nudos usado por los incas para llevar registros y cuentas?",
     "options": [
-      "1945",
-      "1919",
-      "1950",
-      "1939"
+      "Códice",
+      "Ábaco",
+      "Quipu",
+      "Chasqui"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 129,
-    "text": "¿Quién construyó el famoso monumento Taj Mahal en la India?",
+    "text": "¿Qué periodo prehistórico se caracterizó por la aparición de la agricultura y la ganadería?",
     "options": [
-      "Shah Jahan",
-      "Akbar el Grande",
-      "Babur",
-      "Aurangzeb"
+      "Neolítico",
+      "Paleolítico",
+      "Edad del Hierro",
+      "Mesolítico"
     ],
     "answerIndex": 0
   },
   {
     "id": 130,
-    "text": "¿Qué reina gobernó el Reino Unido durante 63 años en el siglo XIX?",
+    "text": "¿En qué país actual se encuentra el famoso complejo megalítico de Stonehenge?",
     "options": [
-      "Reina Victoria",
-      "Reina Isabel I",
-      "Reina Ana",
-      "Reina María I"
+      "Irlanda",
+      "Reino Unido",
+      "Francia",
+      "España"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 131,
-    "text": "¿Quién redactó las 95 Tesis de la Reforma Protestante en 1517?",
+    "text": "¿Qué cueva española es célebre por sus pinturas rupestres paleolíticas de bisontes?",
     "options": [
-      "Martín Lutero",
-      "Juan Calvino",
-      "Enrique VIII",
-      "Ulrico Zwinglio"
+      "Cueva de Altamira",
+      "Cueva de Chauvet",
+      "Cueva de Nerja",
+      "Cueva de Lascaux"
     ],
     "answerIndex": 0
   },
   {
     "id": 132,
-    "text": "¿Qué guerra duró de 1337 a 1453 entre Inglaterra y Francia?",
+    "text": "¿Qué sitio arqueológico de Turquía, datado hacia el 9600 a.C., alberga los pilares megalíticos más antiguos conocidos?",
     "options": [
-      "Guerra de los Cien Años",
-      "Guerra de los Treinta Años",
-      "Guerra de las Rosas",
-      "Guerra de los 7 Años"
+      "Éfeso",
+      "Çatalhöyük",
+      "Troya",
+      "Göbekli Tepe"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 133,
-    "text": "¿Qué heroína francesa lideró a las tropas en el Sitio de Orleans en 1429?",
+    "text": "¿Qué ciudad de Jordania fue la capital del antiguo reino nabateo, tallada en roca rosada?",
     "options": [
-      "Juana de Arco",
-      "María Antonieta",
-      "Eleonor de Aquitania",
-      "Catalina de Médici"
+      "Babilonia",
+      "Petra",
+      "Jerash",
+      "Palmira"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 134,
-    "text": "¿Qué imperio construyó la ciudadela amurallada de Machu Picchu?",
+    "text": "¿Qué líder gala encabezó la resistencia contra Julio César y fue derrotado en la Batalla de Alesia en el 52 a.C.?",
     "options": [
-      "Imperio Inca",
-      "Imperio Azteca",
-      "Cultura Maya",
-      "Cultura Moche"
+      "Ambiorix",
+      "Arminio",
+      "Vercingétorix",
+      "Breno"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 135,
-    "text": "¿Qué gran epidemia redujo un tercio de Europa en el siglo XIV?",
+    "text": "¿En qué batalla del año 9 d.C. las tribus germánicas de Arminio destruyeron tres legiones romanas?",
     "options": [
-      "La Peste Negra",
-      "La Fiebre Amarilla",
-      "La Gripe Española",
-      "El Cólera"
+      "Batalla de Adrianópolis",
+      "Batalla del bosque de Teutoburgo",
+      "Batalla de Carras",
+      "Batalla de Cannas"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 136,
-    "text": "¿En qué año comenzó la Revolución Mexicana?",
+    "text": "¿Qué emperador bizantino recopiló el Corpus Iuris Civilis y construyó Santa Sofía en el siglo VI?",
     "options": [
-      "1910",
-      "1810",
-      "1920",
-      "1857"
+      "Basilio II",
+      "Heraclio",
+      "Alejo I Comneno",
+      "Justiniano I"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 137,
-    "text": "¿Quién fue conocido como 'El Libertador' de América del Sur?",
+    "text": "¿En qué año se produjo la Hégira de Mahoma de La Meca a Medina, inicio del calendario islámico?",
     "options": [
-      "Simón Bolívar",
-      "José de San Martín",
-      "Bernardo O'Higgins",
-      "Sucre"
+      "632",
+      "711",
+      "622",
+      "570"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 138,
-    "text": "¿En qué año proclamó Chile su independencia oficial?",
+    "text": "¿Qué califato islámico tuvo su capital en Bagdad durante la Edad de Oro islámica?",
     "options": [
-      "1818",
-      "1810",
-      "1821",
-      "1808"
+      "Califato Abasí",
+      "Califato de Córdoba",
+      "Califato Omeya",
+      "Califato Fatimí"
     ],
     "answerIndex": 0
   },
   {
     "id": 139,
-    "text": "¿Qué batalla de 1824 selló la independencia del Perú y Sudamérica?",
+    "text": "¿En qué batalla del año 732 los francos de Carlos Martel frenaron el avance musulmán en Europa Occidental?",
     "options": [
-      "Batalla de Ayacucho",
-      "Batalla de Junín",
-      "Batalla de Maipú",
-      "Batalla de Boyacá"
+      "Batalla de Roncesvalles",
+      "Batalla de Guadalete",
+      "Batalla de Poitiers (Tours)",
+      "Batalla de Covadonga"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 140,
-    "text": "¿Qué canal interoceánico fue inaugurado en agosto de 1914?",
+    "text": "¿En qué año fue coronado Carlomagno como emperador de los romanos por el papa León III?",
     "options": [
-      "Canal de Panamá",
-      "Canal de Suez",
-      "Canal de Kiel",
-      "Canal de Corinto"
+      "768",
+      "800",
+      "843",
+      "962"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 141,
-    "text": "¿En qué año comenzó la Primera Guerra Mundial?",
+    "text": "¿Qué tratado del año 843 dividió el Imperio Carolingio entre los tres nietos de Carlomagno?",
     "options": [
-      "1914",
-      "1918",
-      "1939",
-      "1912"
+      "Tratado de Tordesillas",
+      "Tratado de Troyes",
+      "Paz de Westfalia",
+      "Tratado de Verdún"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 142,
-    "text": "¿En qué año finalizó la Primera Guerra Mundial?",
+    "text": "¿Qué navegante vikingo fundó los primeros asentamientos nórdicos en Groenlandia hacia el 982?",
     "options": [
-      "1918",
-      "1914",
-      "1920",
-      "1917"
+      "Erik el Rojo",
+      "Ragnar Lodbrok",
+      "Leif Erikson",
+      "Harald Hardrada"
     ],
     "answerIndex": 0
   },
   {
     "id": 143,
-    "text": "¿Qué evento detonó la Primera Guerra Mundial?",
+    "text": "¿Qué explorador nórdico llegó a Norteamérica (Vinland) alrededor del año 1000?",
     "options": [
-      "El asesinato del archiduque Francisco Fernando",
-      "La invasión de Polonia",
-      "El ataque a Pearl Harbor",
-      "El tratado de Versalles"
+      "Bjarni Herjólfsson",
+      "Canuto el Grande",
+      "Erik el Rojo",
+      "Leif Erikson"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 144,
-    "text": "¿En qué ciudad ocurrió el asesinato del archiduque Francisco Fernando?",
+    "text": "¿Qué batalla de 1066 permitió a Guillermo el Conquistador apoderarse del trono de Inglaterra?",
     "options": [
-      "Sarajevo",
-      "Viena",
-      "Belgrado",
-      "Berlín"
+      "Batalla de Bannockburn",
+      "Batalla de Stamford Bridge",
+      "Batalla de Hastings",
+      "Batalla de Agincourt"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 145,
-    "text": "¿Qué imperio se disolvió tras la Primera Guerra Mundial?",
+    "text": "¿En qué año ocurrió el Gran Cisma que dividió a la Iglesia católica romana y la Iglesia ortodoxa?",
     "options": [
-      "Imperio Austro-Húngaro",
-      "Imperio Británico",
-      "Imperio Español",
-      "Imperio Japonés"
+      "1054",
+      "1517",
+      "1204",
+      "1095"
     ],
     "answerIndex": 0
   },
   {
     "id": 146,
-    "text": "¿Qué tratado oficializó el fin de la Primera Guerra Mundial?",
+    "text": "¿Qué papa convocó la Primera Cruzada en el Concilio de Clermont en 1095?",
     "options": [
-      "Tratado de Versalles",
-      "Tratado de Tordesillas",
-      "Tratado de París",
-      "Tratado de Utrecht"
+      "Gregorio VII",
+      "Urbano II",
+      "Inocencio III",
+      "León IX"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 147,
-    "text": "¿En qué país se libró la sangrienta Batalla del Somme en 1916?",
+    "text": "¿Qué líder musulmán recuperó Jerusalén para el islam tras la Batalla de los Cuernos de Hattin en 1187?",
     "options": [
-      "Francia",
-      "Alemania",
-      "Bélgica",
-      "Rusia"
+      "Saladino",
+      "Baibars",
+      "Nur al-Din",
+      "Solimán el Magnífico"
     ],
     "answerIndex": 0
   },
   {
     "id": 148,
-    "text": "¿Qué país entró a la Primera Guerra Mundial en 1917 a favor de los Aliados?",
+    "text": "¿Qué documento firmado por el rey Juan Sin Tierra en 1215 limitó el poder real en Inglaterra?",
     "options": [
-      "Estados Unidos",
-      "Japón",
-      "España",
-      "Suiza"
+      "Edicto de Nantes",
+      "Declaración de Derechos",
+      "Bula de Oro",
+      "Carta Magna"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 149,
-    "text": "¿Qué tipo de combate caracterizó al Frente Occidental en la PGM?",
+    "text": "¿Quién fundó el Imperio Mongol unificando a las tribus nómadas de las estepas en 1206?",
     "options": [
-      "Guerra de trincheras",
-      "Guerra relámpago",
-      "Guerra de guerrillas",
-      "Guerra naval masiva"
+      "Tamerlán",
+      "Gengis Kan",
+      "Ogodei Kan",
+      "Kublai Kan"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 150,
-    "text": "¿En qué año se utilizó por primera vez el tanque de guerra en combate?",
+    "text": "¿Qué nieto de Gengis Kan fundó la dinastía Yuan en China?",
     "options": [
-      "1916",
-      "1914",
-      "1918",
-      "1922"
+      "Chagatai",
+      "Batu Kan",
+      "Kublai Kan",
+      "Hulagu Kan"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 151,
-    "text": "¿Qué zar gobernaba Rusia al inicio de la Primera Guerra Mundial?",
+    "text": "¿Qué mercader veneciano viajó a Asia y relató su estancia en la corte de Kublai Kan?",
     "options": [
-      "Nicolás II",
-      "Alejandro III",
-      "Pedro el Grande",
-      "Iván IV"
+      "Matteo Ricci",
+      "Marco Polo",
+      "Juan Caboto",
+      "Américo Vespucio"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 152,
-    "text": "¿En qué año ocurrió la Revolución Rusa durante la PGM?",
+    "text": "¿Qué viajero marroquí del siglo XIV recorrió más de 117.000 km por África, Asia y Europa?",
     "options": [
-      "1917",
-      "1915",
-      "1919",
-      "1921"
+      "Al-Idrisi",
+      "Averroes",
+      "Ibn Jaldún",
+      "Ibn Battuta"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 153,
-    "text": "¿Quién fue el legendario aviador alemán apodado el 'Barón Rojo'?",
+    "text": "¿Qué emperador del Imperio de Malí en el siglo XIV es recordado por su legendaria riqueza y su peregrinación a La Meca?",
     "options": [
-      "Manfred von Richthofen",
-      "Hermann Göring",
-      "Erich Hartmann",
-      "Ernst Udet"
+      "Sundiata Keita",
+      "Sonni Alí",
+      "Mansa Musa",
+      "Askia Mohamed"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 154,
-    "text": "¿Qué famosa batalla naval enfrentó a Gran Bretaña y Alemania en 1916?",
+    "text": "¿Qué ciudad de Malí fue un famoso centro medieval de saber islámico y manuscritos?",
     "options": [
-      "Batalla de Jutlandia",
-      "Batalla de Trafalgar",
-      "Batalla de Midway",
-      "Batalla de Galípoli"
+      "Tombuctú",
+      "Yenné",
+      "Gao",
+      "Kumbi Saleh"
     ],
     "answerIndex": 0
   },
   {
     "id": 155,
-    "text": "¿En qué fecha exacta se firmó el Armisticio de Compiègne en 1918?",
+    "text": "¿Qué dinastía china desarrolló la brújula magnética, la pólvora y el papel moneda entre los siglos X y XIII?",
     "options": [
-      "11 de noviembre",
-      "4 de julio",
-      "1 de enero",
-      "25 de diciembre"
+      "Dinastía Qing",
+      "Dinastía Tang",
+      "Dinastía Song",
+      "Dinastía Ming"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 156,
-    "text": "¿En qué año comenzó la Segunda Guerra Mundial?",
+    "text": "¿Qué almirante chino comandó siete grandes expediciones marítimas por el océano Índico en el siglo XV?",
     "options": [
-      "1939",
-      "1945",
-      "1914",
-      "1936"
+      "Koxinga",
+      "Zheng He",
+      "Sun Tzu",
+      "Yue Fei"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 157,
-    "text": "¿En qué año concluyó la Segunda Guerra Mundial?",
+    "text": "¿Qué sistema político-militar japonés del siglo XII al XIX era dirigido por un jefe militar llamado shogún?",
     "options": [
-      "1945",
-      "1939",
-      "1948",
-      "1950"
+      "Virreinato",
+      "Califato",
+      "Mandarinato",
+      "Shogunato"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 158,
-    "text": "¿Qué país fue invadido por Alemania el 1 de septiembre de 1939?",
+    "text": "¿Qué batalla de 1212 marcó un punto de inflexión decisivo en la Reconquista cristiana en la península ibérica?",
     "options": [
-      "Polonia",
-      "Francia",
-      "Rusia",
-      "Dinamarca"
+      "Batalla de las Navas de Tolosa",
+      "Batalla de Guadalete",
+      "Batalla de Lepanto",
+      "Batalla de Bailén"
     ],
     "answerIndex": 0
   },
   {
     "id": 159,
-    "text": "¿En qué año ocurrió el ataque japonés a Pearl Harbor?",
+    "text": "¿Qué último reino musulmán de la península ibérica se rindió ante los Reyes Católicos en 1492?",
     "options": [
-      "1941",
-      "1939",
-      "1944",
-      "1945"
+      "Califato de Córdoba",
+      "Reino de Zaragoza",
+      "Reino taifa de Sevilla",
+      "Reino nazarí de Granada"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 160,
-    "text": "¿Qué nombre clave tuvo el desembarco aliado en Normandía en 1944?",
+    "text": "¿Qué batalla de 1415 durante la Guerra de los Cien Años dio una célebre victoria al rey inglés Enrique V?",
     "options": [
-      "Operación Overlord",
-      "Operación Barbarroja",
-      "Operación Antropos",
-      "Operación Dragoon"
+      "Batalla de Poitiers",
+      "Batalla de Crécy",
+      "Batalla de Agincourt",
+      "Batalla de Castillon"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 161,
-    "text": "¿Cómo se llamó la invasión alemana a la Unión Soviética en 1941?",
+    "text": "¿Qué sultán otomano conquistó Constantinopla en 1453?",
     "options": [
-      "Operación Barbarroja",
-      "Operación Marita",
-      "Operación Félix",
-      "Operación Ciudadela"
+      "Mehmed II",
+      "Selim I",
+      "Osmán I",
+      "Solimán el Magnífico"
     ],
     "answerIndex": 0
   },
   {
     "id": 162,
-    "text": "¿En qué batalla de 1942 EE.UU. frenó la expansión naval japonesa en el Pacífico?",
+    "text": "¿Qué universidad europea, fundada tradicionalmente en 1088, es considerada la más antigua en funcionamiento continuo?",
     "options": [
-      "Batalla de Midway",
-      "Batalla de Iwo Jima",
-      "Batalla del Mar del Coral",
-      "Batalla de Okinawa"
+      "Universidad de París",
+      "Universidad de Bolonia",
+      "Universidad de Oxford",
+      "Universidad de Salamanca"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 163,
-    "text": "¿Qué batalla soviética de 1942-1943 marcó el giro decisivo de la SGM?",
+    "text": "¿Qué complejo de templos fue construido en el siglo XII por el Imperio Jemer en la actual Camboya?",
     "options": [
-      "Batalla de Stalingrado",
-      "Batalla de Moscú",
-      "Batalla de Leningrado",
-      "Batalla de Kursk"
+      "Angkor Wat",
+      "Prambanan",
+      "Bagan",
+      "Borobudur"
     ],
     "answerIndex": 0
   },
   {
     "id": 164,
-    "text": "¿Quién fue el Primer Ministro británico durante la mayor parte de la SGM?",
+    "text": "¿Qué gobernante escocés derrotó a los ingleses en la Batalla de Bannockburn en 1314?",
     "options": [
-      "Winston Churchill",
-      "Neville Chamberlain",
-      "Clement Attlee",
-      "Anthony Eden"
+      "William Wallace",
+      "Macbeth",
+      "Jacobo I",
+      "Roberto I (Robert the Bruce)"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 165,
-    "text": "¿En qué dos ciudades de Japón se arrojaron bombas atómicas en 1945?",
+    "text": "¿Qué conquistador turco-mongol del siglo XIV fundó el Imperio Timúrida con capital en Samarcanda?",
     "options": [
-      "Hiroshima y Nagasaki",
-      "Tokio y Osaka",
-      "Kyoto y Yokohama",
-      "Kobe y Nagoya"
+      "Babur",
+      "Tamerlán (Timur)",
+      "Atila",
+      "Gengis Kan"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 166,
-    "text": "¿Quién fue el dictador fascista de Italia en la Segunda Guerra Mundial?",
+    "text": "¿Qué conflicto civil inglés enfrentó a las casas de Lancaster y York entre 1455 y 1487?",
     "options": [
-      "Benito Mussolini",
-      "Victor Manuel III",
-      "Galeazzo Ciano",
-      "Pietro Badoglio"
+      "Guerra Civil Inglesa",
+      "Guerra de los Cien Años",
+      "Guerra de las Dos Rosas",
+      "Guerra de Sucesión"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 167,
-    "text": "¿Qué término alemán definía la estrategia de 'guerra relámpago'?",
+    "text": "¿Qué príncipe de Kiev impulsó la cristianización de la Rus de Kiev en el año 988?",
     "options": [
-      "Blitzkrieg",
-      "Kriegsmarine",
-      "Luftwaffe",
-      "Panzerlied"
+      "Yaroslav el Sabio",
+      "Vladimiro I",
+      "Iván III",
+      "Rúrik"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 168,
-    "text": "¿Qué cumbre de 1945 reunió a Churchill, Roosevelt y Stalin?",
+    "text": "¿Qué liga comercial de ciudades del norte de Europa dominó el comercio del mar Báltico en la Baja Edad Media?",
     "options": [
-      "Conferencia de Yalta",
-      "Conferencia de Potsdam",
-      "Conferencia de Teherán",
-      "Conferencia de Casablanca"
+      "Compañía de las Indias",
+      "Liga Lombarda",
+      "República de Venecia",
+      "Liga Hanseática"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 169,
-    "text": "¿En qué año se produjo la toma de Berlín por el Ejército Rojo?",
+    "text": "¿Qué obra arquitectónica medieval de Granada fue la residencia de los sultanes nazaríes?",
     "options": [
-      "1945",
-      "1944",
-      "1946",
-      "1943"
+      "La Giralda",
+      "El Alcázar de Sevilla",
+      "La Alhambra",
+      "La Mezquita de Córdoba"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 170,
-    "text": "¿Qué pacto de no agresión se firmó entre Hitler y Stalin en 1939?",
+    "text": "¿Qué poeta italiano escribió 'La Divina Comedia' a comienzos del siglo XIV?",
     "options": [
-      "Pacto Molotov-Ribbentrop",
-      "Pacto de Acero",
-      "Pacto Antikomintern",
-      "Pacto Tripartito"
+      "Dante Alighieri",
+      "Francesco Petrarca",
+      "Giovanni Boccaccio",
+      "Ludovico Ariosto"
     ],
     "answerIndex": 0
   },
   {
     "id": 171,
-    "text": "¿En qué año cayó el Muro de Berlín?",
+    "text": "¿Quién inventó la imprenta de tipos móviles en Europa hacia 1440?",
     "options": [
-      "1989",
-      "1991",
-      "1975",
-      "1985"
+      "Galileo Galilei",
+      "Erasmo de Róterdam",
+      "Johannes Gutenberg",
+      "Leonardo da Vinci"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 172,
-    "text": "¿En qué año se disolvió la Unión Soviética (URSS)?",
+    "text": "¿En qué ciudad italiana surgió con mayor fuerza el Renacimiento bajo el mecenazgo de la familia Médici?",
     "options": [
-      "1991",
-      "1989",
-      "1995",
-      "1980"
+      "Milán",
+      "Florencia",
+      "Venecia",
+      "Nápoles"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 173,
-    "text": "¿Qué conflicto enfrentó a EE.UU. y la URSS entre 1947 y 1991?",
+    "text": "¿Qué artista renacentista pintó los frescos del techo de la Capilla Sixtina?",
     "options": [
-      "Guerra Fría",
-      "Guerra de los Cien Años",
-      "Guerra de Secesión",
-      "Guerra del Golfo"
+      "Donatello",
+      "Tiziano",
+      "Rafael Sanzio",
+      "Miguel Ángel"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 174,
-    "text": "¿En qué año ocurrió la Crisis de los Misiles en Cuba?",
+    "text": "¿Qué pensador florentino escribió el tratado político 'El Príncipe' en 1513?",
     "options": [
-      "1962",
-      "1959",
-      "1965",
-      "1970"
+      "Nicolás Maquiavelo",
+      "Marsilio Ficino",
+      "Tomás Moro",
+      "Erasmo de Róterdam"
     ],
     "answerIndex": 0
   },
   {
     "id": 175,
-    "text": "¿Entre qué años se libró la Guerra de Corea?",
+    "text": "¿Qué tratado de 1494 dividió las tierras recién descubiertas entre España y Portugal?",
     "options": [
-      "1950 - 1953",
-      "1945 - 1948",
-      "1960 - 1963",
-      "1970 - 1973"
+      "Tratado de Alcáçovas",
+      "Tratado de Utrecht",
+      "Tratado de Zaragoza",
+      "Tratado de Tordesillas"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 176,
-    "text": "¿En qué año finalizó la Guerra de Vietnam?",
+    "text": "¿Qué navegante portugués fue el primero en doblar el cabo de Buena Esperanza en 1488?",
     "options": [
-      "1975",
-      "1968",
-      "1972",
-      "1980"
+      "Vasco da Gama",
+      "Pedro Álvares Cabral",
+      "Bartolomé Díaz",
+      "Enrique el Navegante"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 177,
-    "text": "¿Qué líder soviético introdujo la Perestroika y la Glásnost?",
+    "text": "¿Qué explorador portugués llegó a la India por vía marítima en 1498?",
     "options": [
-      "Mijaíl Gorbachov",
-      "Nikita Jruschov",
-      "Leonid Brézhnev",
-      "Boris Yeltsin"
+      "Vasco da Gama",
+      "Fernando de Magallanes",
+      "Afonso de Albuquerque",
+      "Bartolomé Díaz"
     ],
     "answerIndex": 0
   },
   {
     "id": 178,
-    "text": "¿En qué año llegó el hombre a la Luna con la misión Apolo 11?",
+    "text": "¿Qué navegante portugués llegó a las costas de Brasil en abril de 1500?",
     "options": [
-      "1969",
-      "1971",
-      "1965",
-      "1959"
+      "Américo Vespucio",
+      "Pedro Álvares Cabral",
+      "Vasco da Gama",
+      "Diogo Cão"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 179,
-    "text": "¿Quién fue el primer ser humano en viajar al espacio en 1961?",
+    "text": "¿Qué explorador español avistó el océano Pacífico desde Panamá en 1513?",
     "options": [
-      "Yuri Gagarin",
-      "Neil Armstrong",
-      "Alan Shepard",
-      "John Glenn"
+      "Vasco Núñez de Balboa",
+      "Hernando de Soto",
+      "Álvar Núñez Cabeza de Vaca",
+      "Juan Ponce de León"
     ],
     "answerIndex": 0
   },
   {
     "id": 180,
-    "text": "¿Qué satélite ruso lanzado en 1957 inició la Era Espacial?",
+    "text": "¿De qué navegante italiano deriva el nombre del continente americano?",
     "options": [
-      "Sputnik 1",
-      "Vostok 1",
-      "Explorer 1",
-      "Soyuz 1"
+      "Juan Caboto",
+      "Cristóbal Colón",
+      "Giovanni da Verrazzano",
+      "Américo Vespucio"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 181,
-    "text": "¿En qué año se creó la alianza OTAN?",
+    "text": "¿Cómo se llamaban las tres embarcaciones del primer viaje de Cristóbal Colón en 1492?",
     "options": [
-      "1949",
-      "1945",
-      "1955",
-      "1960"
+      "Golden Hind, Revenge y Ark Royal",
+      "La Niña, La Pinta y La Santa María",
+      "San Gabriel, San Rafael y Berrio",
+      "Victoria, Trinidad y Concepción"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 182,
-    "text": "¿En qué año ocurrió el desastre nuclear de Chernóbil?",
+    "text": "¿Qué emperador azteca gobernaba Tenochtitlán cuando llegó Hernán Cortés en 1519?",
     "options": [
-      "1986",
-      "1979",
-      "1990",
-      "1982"
+      "Cuauhtémoc",
+      "Ahuitzotl",
+      "Moctezuma II",
+      "Nezahualcóyotl"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 183,
-    "text": "¿En qué año se inició la Revolución Francesa?",
+    "text": "¿Qué gobernante inca fue capturado y ejecutado por Francisco Pizarro en Cajamarca en 1533?",
     "options": [
-      "1789",
-      "1799",
-      "1776",
-      "1812"
+      "Huáscar",
+      "Atahualpa",
+      "Manco Inca",
+      "Pachacútec"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 184,
-    "text": "¿Qué prisión fue tomada el 14 de julio de 1789 en París?",
+    "text": "¿Qué concilio católico (1545-1563) lideró la Contrarreforma frente al protestantismo?",
     "options": [
-      "La Bastilla",
-      "La Conciergerie",
-      "Château d'If",
-      "El Louvre"
+      "Concilio de Constanza",
+      "Concilio de Nicea",
+      "Concilio de Letrán",
+      "Concilio de Trento"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 185,
-    "text": "¿Quién fue el rey francés ejecutado en 1793 durante la Revolución?",
+    "text": "¿Qué monarca inglés rompió con Roma en 1534 creando la Iglesia Anglicana?",
     "options": [
-      "Luis XVI",
-      "Luis XIV",
-      "Luis XV",
-      "Carlos X"
+      "Jacobo I",
+      "Carlos I",
+      "Enrique VIII",
+      "Eduardo VI"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 186,
-    "text": "¿Qué militar francés se autocoronó emperador en 1804?",
+    "text": "¿Qué rey de España y emperador del Sacro Imperio gobernó el imperio donde 'no se ponía el sol' en la primera mitad del siglo XVI?",
     "options": [
-      "Napoleón Bonaparte",
-      "Charles de Gaulle",
-      "Mariscal Ney",
-      "Robespierre"
+      "Carlos I (Carlos V)",
+      "Carlos II",
+      "Felipe II",
+      "Fernando el Católico"
     ],
     "answerIndex": 0
   },
   {
     "id": 187,
-    "text": "¿En qué batalla de 1815 fue derrotado definitivamente Napoleón?",
+    "text": "¿En qué batalla naval de 1571 la Liga Santa derrotó a la flota del Imperio Otomano?",
     "options": [
-      "Batalla de Waterloo",
-      "Batalla de Leipzig",
-      "Batalla de Austerlitz",
-      "Batalla de Borodino"
+      "Batalla de Préveza",
+      "Batalla de Gravelinas",
+      "Batalla de Lepanto",
+      "Batalla de Trafalgar"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 188,
-    "text": "¿En qué año se firmó la Declaración de Independencia de EE.UU.?",
+    "text": "¿En qué año fue derrotada la Armada Invencible española enviada por Felipe II contra Inglaterra?",
     "options": [
-      "1776",
-      "1789",
-      "1804",
-      "1750"
+      "1571",
+      "1588",
+      "1604",
+      "1558"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 189,
-    "text": "¿Quién fue el primer presidente de los Estados Unidos?",
+    "text": "¿Qué astrónomo polaco propuso el modelo heliocéntrico del sistema solar en 1543?",
     "options": [
-      "George Washington",
-      "Thomas Jefferson",
-      "Benjamin Franklin",
-      "John Adams"
+      "Johannes Kepler",
+      "Galileo Galilei",
+      "Tycho Brahe",
+      "Nicolás Copérnico"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 190,
-    "text": "¿Qué presidente de EE.UU. abolió la esclavitud en 1863?",
+    "text": "¿Qué fundador de la Compañía de Jesús (jesuitas) obtuvo la aprobación papal en 1540?",
     "options": [
-      "Abraham Lincoln",
-      "Ulysses S. Grant",
-      "Andrew Jackson",
-      "Theodore Roosevelt"
+      "Ignacio de Loyola",
+      "Domingo de Guzmán",
+      "Francisco Javier",
+      "Tomás de Aquino"
     ],
     "answerIndex": 0
   },
   {
     "id": 191,
-    "text": "¿En qué año cayó el Imperio Romano de Occidente?",
+    "text": "¿Qué sultán otomano del siglo XVI llevó al Imperio Otomano a su apogeo territorial y cultural?",
     "options": [
-      "476 d.C.",
-      "1453 d.C.",
-      "395 d.C.",
-      "800 d.C."
+      "Bayezid II",
+      "Murad IV",
+      "Mehmed II",
+      "Solimán el Magnífico"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 192,
-    "text": "¿En qué año cayó Constantinopla en manos de los otomanos?",
+    "text": "¿Qué emperador fundó el Imperio Mogol en la India tras la Batalla de Panipat en 1526?",
     "options": [
-      "1453",
-      "1492",
-      "1204",
-      "1350"
+      "Aurangzeb",
+      "Akbar el Grande",
+      "Babur",
+      "Shah Jahan"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 193,
-    "text": "¿En qué año llegó Cristóbal Colón a América?",
+    "text": "¿Qué primer zar de Rusia fue conocido por su apodo de 'el Terrible'?",
     "options": [
-      "1492",
-      "1488",
-      "1500",
-      "1519"
+      "Iván IV",
+      "Boris Godunov",
+      "Miguel I",
+      "Pedro el Grande"
     ],
     "answerIndex": 0
   },
   {
     "id": 194,
-    "text": "¿Qué conquistador español encabezó la caída del Imperio Azteca?",
+    "text": "¿Qué reina gobernó Inglaterra entre 1558 y 1603 durante una época de auge cultural y marítimo?",
     "options": [
-      "Hernán Cortés",
-      "Francisco Pizarro",
-      "Diego de Almagro",
-      "Vasco Núñez"
+      "María I",
+      "Isabel I",
+      "Ana Estuardo",
+      "Victoria"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 195,
-    "text": "¿Qué conquistador español lideró la conquista del Imperio Inca?",
+    "text": "¿Qué corsario inglés completó la segunda circunnavegación del mundo entre 1577 y 1580?",
     "options": [
-      "Francisco Pizarro",
-      "Hernán Cortés",
-      "Pedro de Valdivia",
-      "Gonzalo Jiménez"
+      "Francis Drake",
+      "Walter Raleigh",
+      "John Hawkins",
+      "Henry Morgan"
     ],
     "answerIndex": 0
   },
   {
     "id": 196,
-    "text": "¿Quién completó la primera circunnavegación del globo en 1522?",
+    "text": "¿Qué edicto de 1598 otorgó libertad de culto a los protestantes hugonotes en Francia?",
     "options": [
-      "Juan Sebastián Elcano",
-      "Fernando de Magallanes",
-      "Vasco da Gama",
-      "Amerigo Vespucci"
+      "Edicto de Tesalónica",
+      "Edicto de Worms",
+      "Edicto de Fontainebleau",
+      "Edicto de Nantes"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 197,
-    "text": "¿Quién pintó la Gioconda y la Última Cena durante el Renacimiento?",
+    "text": "¿Qué ciudad de Bolivia se convirtió en uno de los mayores centros mineros de plata del mundo colonial en el siglo XVI?",
     "options": [
-      "Leonardo da Vinci",
-      "Miguel Ángel",
-      "Rafael Sanzio",
-      "Botticelli"
+      "Sucre",
+      "Potosí",
+      "Oruro",
+      "La Paz"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 198,
-    "text": "¿En qué año se fundó la Organización de las Naciones Unidas (ONU)?",
+    "text": "¿Qué fraile dominico español defendió los derechos de los pueblos indígenas en América durante el siglo XVI?",
     "options": [
-      "1945",
-      "1919",
-      "1950",
-      "1939"
+      "Bernardino de Sahagún",
+      "Toribio de Benavente",
+      "Bartolomé de las Casas",
+      "Junípero Serra"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 199,
-    "text": "¿Quién construyó el famoso monumento Taj Mahal en la India?",
+    "text": "¿Qué dramaturgo inglés escribió obras como 'Hamlet' y 'Romeo y Julieta' entre finales del siglo XVI y principios del XVII?",
     "options": [
-      "Shah Jahan",
-      "Akbar el Grande",
-      "Babur",
-      "Aurangzeb"
+      "John Milton",
+      "William Shakespeare",
+      "Ben Jonson",
+      "Christopher Marlowe"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 200,
-    "text": "¿Qué reina gobernó el Reino Unido durante 63 años en el siglo XIX?",
+    "text": "¿Qué escritor español publicó la primera parte de 'Don Quijote de la Mancha' en 1605?",
     "options": [
-      "Reina Victoria",
-      "Reina Isabel I",
-      "Reina Ana",
-      "Reina María I"
+      "Lope de Vega",
+      "Francisco de Quevedo",
+      "Calderón de la Barca",
+      "Miguel de Cervantes"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 201,
-    "text": "¿Quién redactó las 95 Tesis de la Reforma Protestante en 1517?",
+    "text": "¿Qué guerra europea devastó Europa Central entre 1618 y 1648?",
     "options": [
-      "Martín Lutero",
-      "Juan Calvino",
-      "Enrique VIII",
-      "Ulrico Zwinglio"
+      "Guerra de los Siete Años",
+      "Guerra de los Cien Años",
+      "Guerra de los Treinta Años",
+      "Guerra de Sucesión Española"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 202,
-    "text": "¿Qué guerra duró de 1337 a 1453 entre Inglaterra y Francia?",
+    "text": "¿Qué tratados de 1648 pusieron fin a la Guerra de los Treinta Años y sentaron bases del derecho internacional?",
     "options": [
-      "Guerra de los Cien Años",
-      "Guerra de los Treinta Años",
-      "Guerra de las Rosas",
-      "Guerra de los 7 Años"
+      "Paz de Westfalia",
+      "Paz de Augsburgo",
+      "Paz de Utrecht",
+      "Paz de los Pirineos"
     ],
     "answerIndex": 0
   },
   {
     "id": 203,
-    "text": "¿Qué heroína francesa lideró a las tropas en el Sitio de Orleans en 1429?",
+    "text": "¿Qué astrónomo italiano perfeccionó el telescopio y descubrió cuatro lunas de Júpiter en 1610?",
     "options": [
-      "Juana de Arco",
-      "María Antonieta",
-      "Eleonor de Aquitania",
-      "Catalina de Médici"
+      "Christiaan Huygens",
+      "Isaac Newton",
+      "Galileo Galilei",
+      "Johannes Kepler"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 204,
-    "text": "¿Qué imperio construyó la ciudadela amurallada de Machu Picchu?",
+    "text": "¿Qué científico inglés publicó 'Principia Mathematica' en 1687 formulando las leyes del movimiento y la gravitación?",
     "options": [
-      "Imperio Inca",
-      "Imperio Azteca",
-      "Cultura Maya",
-      "Cultura Moche"
+      "Michael Faraday",
+      "Isaac Newton",
+      "Robert Boyle",
+      "Edmond Halley"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 205,
-    "text": "¿Qué gran epidemia redujo un tercio de Europa en el siglo XIV?",
+    "text": "¿Qué rey de Francia fue apodado el 'Rey Sol' y construyó el Palacio de Versalles?",
     "options": [
-      "La Peste Negra",
-      "La Fiebre Amarilla",
-      "La Gripe Española",
-      "El Cólera"
+      "Luis XVI",
+      "Luis XV",
+      "Luis XIII",
+      "Luis XIV"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 206,
-    "text": "¿En qué año comenzó la Revolución Mexicana?",
+    "text": "¿Qué líder parlamentario gobernó Inglaterra como Lord Protector tras la Guerra Civil Inglesa?",
     "options": [
-      "1910",
-      "1810",
-      "1920",
-      "1857"
+      "Oliver Cromwell",
+      "Carlos II",
+      "Guillermo de Orange",
+      "Robert Walpole"
     ],
     "answerIndex": 0
   },
   {
     "id": 207,
-    "text": "¿Quién fue conocido como 'El Libertador' de América del Sur?",
+    "text": "¿Qué barco llevó a los colonos peregrinos ingleses a Plymouth, Norteamérica, en 1620?",
     "options": [
-      "Simón Bolívar",
-      "José de San Martín",
-      "Bernardo O'Higgins",
-      "Sucre"
+      "Santa María",
+      "Beagle",
+      "Endeavour",
+      "Mayflower"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 208,
-    "text": "¿En qué año proclamó Chile su independencia oficial?",
+    "text": "¿Qué gran incendio destruyó gran parte del centro medieval de Londres en septiembre de 1666?",
     "options": [
-      "1818",
-      "1810",
-      "1821",
-      "1808"
+      "El Blitz de Londres",
+      "El Incendio de Roma",
+      "El Gran Incendio de Londres",
+      "El Incendio de Chicago"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 209,
-    "text": "¿Qué batalla de 1824 selló la independencia del Perú y Sudamérica?",
+    "text": "¿Qué zar modernizó Rusia y fundó la ciudad de San Petersburgo en 1703?",
     "options": [
-      "Batalla de Ayacucho",
-      "Batalla de Junín",
-      "Batalla de Maipú",
-      "Batalla de Boyacá"
+      "Pedro el Grande",
+      "Alejandro I",
+      "Pablo I",
+      "Iván IV"
     ],
     "answerIndex": 0
   },
   {
     "id": 210,
-    "text": "¿Qué canal interoceánico fue inaugurado en agosto de 1914?",
+    "text": "¿Qué tratado de 1713 puso fin a la Guerra de Sucesión Española y cedió Gibraltar a Gran Bretaña?",
     "options": [
-      "Canal de Panamá",
-      "Canal de Suez",
-      "Canal de Kiel",
-      "Canal de Corinto"
+      "Tratado de Fontainebleau",
+      "Tratado de Utrecht",
+      "Tratado de París",
+      "Tratado de Rastatt"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 211,
-    "text": "¿En qué año comenzó la Primera Guerra Mundial?",
+    "text": "¿Qué movimiento intelectual del siglo XVIII promovió la razón, la ciencia y los derechos individuales?",
     "options": [
-      "1914",
-      "1918",
-      "1939",
-      "1912"
+      "La Ilustración",
+      "La Escolástica",
+      "El Barroco",
+      "El Romanticismo"
     ],
     "answerIndex": 0
   },
   {
     "id": 212,
-    "text": "¿En qué año finalizó la Primera Guerra Mundial?",
+    "text": "¿Qué filósofo francés propuso la separación de poderes en 'El espíritu de las leyes' (1748)?",
     "options": [
-      "1918",
-      "1914",
-      "1920",
-      "1917"
+      "Voltaire",
+      "Jean-Jacques Rousseau",
+      "Denis Diderot",
+      "Montesquieu"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 213,
-    "text": "¿Qué evento detonó la Primera Guerra Mundial?",
+    "text": "¿Qué filósofo ginebrino escribió 'El contrato social' en 1762?",
     "options": [
-      "El asesinato del archiduque Francisco Fernando",
-      "La invasión de Polonia",
-      "El ataque a Pearl Harbor",
-      "El tratado de Versalles"
+      "Montesquieu",
+      "Jean-Jacques Rousseau",
+      "Thomas Hobbes",
+      "John Locke"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 214,
-    "text": "¿En qué ciudad ocurrió el asesinato del archiduque Francisco Fernando?",
+    "text": "¿Qué economista escocés publicó 'La riqueza de las naciones' en 1776?",
     "options": [
-      "Sarajevo",
-      "Viena",
-      "Belgrado",
-      "Berlín"
+      "John Maynard Keynes",
+      "David Ricardo",
+      "Adam Smith",
+      "Karl Marx"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 215,
-    "text": "¿Qué imperio se disolvió tras la Primera Guerra Mundial?",
+    "text": "¿En qué país comenzó la Revolución Industrial a mediados del siglo XVIII?",
     "options": [
-      "Imperio Austro-Húngaro",
-      "Imperio Británico",
-      "Imperio Español",
-      "Imperio Japonés"
+      "Alemania",
+      "Gran Bretaña",
+      "Estados Unidos",
+      "Francia"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 216,
-    "text": "¿Qué tratado oficializó el fin de la Primera Guerra Mundial?",
+    "text": "¿Qué ingeniero escocés perfeccionó la máquina de vapor en la década de 1760 impulsando la Revolución Industrial?",
     "options": [
-      "Tratado de Versalles",
-      "Tratado de Tordesillas",
-      "Tratado de París",
-      "Tratado de Utrecht"
+      "Thomas Newcomen",
+      "George Stephenson",
+      "Richard Arkwright",
+      "James Watt"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 217,
-    "text": "¿En qué país se libró la sangrienta Batalla del Somme en 1916?",
+    "text": "¿Qué emperatriz de Rusia gobernó entre 1762 y 1796 siendo ejemplo del despotismo ilustrado?",
     "options": [
-      "Francia",
-      "Alemania",
-      "Bélgica",
-      "Rusia"
+      "Alejandra Fiódorovna",
+      "Ana de Rusia",
+      "Catalina la Grande",
+      "Isabel I de Rusia"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 218,
-    "text": "¿Qué país entró a la Primera Guerra Mundial en 1917 a favor de los Aliados?",
+    "text": "¿Qué protesta de 1773 en Boston contra los impuestos británicos precedió a la Revolución Americana?",
     "options": [
-      "Estados Unidos",
-      "Japón",
-      "España",
-      "Suiza"
+      "El Motín del Té de Boston",
+      "La Masacre de Boston",
+      "La Batalla de Bunker Hill",
+      "El Congreso de Albany"
     ],
     "answerIndex": 0
   },
   {
     "id": 219,
-    "text": "¿Qué tipo de combate caracterizó al Frente Occidental en la PGM?",
+    "text": "¿Quién redactó principalmente la Declaración de Independencia de Estados Unidos en 1776?",
     "options": [
-      "Guerra de trincheras",
-      "Guerra relámpago",
-      "Guerra de guerrillas",
-      "Guerra naval masiva"
+      "George Washington",
+      "James Madison",
+      "Thomas Jefferson",
+      "Alexander Hamilton"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 220,
-    "text": "¿En qué año se utilizó por primera vez el tanque de guerra en combate?",
+    "text": "¿Qué batalla de 1781 selló la victoria estadounidense en la Guerra de Independencia?",
     "options": [
-      "1916",
-      "1914",
-      "1918",
-      "1922"
+      "Batalla de Lexington",
+      "Batalla de Yorktown",
+      "Batalla de Saratoga",
+      "Batalla de Gettysburg"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 221,
-    "text": "¿Qué zar gobernaba Rusia al inicio de la Primera Guerra Mundial?",
+    "text": "¿Qué navegante británico cartografió Nueva Zelanda y la costa oriental de Australia en 1770?",
     "options": [
-      "Nicolás II",
-      "Alejandro III",
-      "Pedro el Grande",
-      "Iván IV"
+      "Matthew Flinders",
+      "William Bligh",
+      "Abel Tasman",
+      "James Cook"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 222,
-    "text": "¿En qué año ocurrió la Revolución Rusa durante la PGM?",
+    "text": "¿Qué documento fundamental fue aprobado por la Asamblea Nacional Constituyente de Francia en agosto de 1789?",
     "options": [
-      "1917",
-      "1915",
-      "1919",
-      "1921"
+      "Declaración de los Derechos del Hombre y del Ciudadano",
+      "Declaración de Derechos",
+      "Código Napoleónico",
+      "Carta Magna"
     ],
     "answerIndex": 0
   },
   {
     "id": 223,
-    "text": "¿Quién fue el legendario aviador alemán apodado el 'Barón Rojo'?",
+    "text": "¿Qué líder jacobino encabezó el periodo conocido como 'El Terror' durante la Revolución Francesa?",
     "options": [
-      "Manfred von Richthofen",
-      "Hermann Göring",
-      "Erich Hartmann",
-      "Ernst Udet"
+      "Marqués de Lafayette",
+      "Jean-Paul Marat",
+      "Georges Danton",
+      "Maximilien Robespierre"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 224,
-    "text": "¿Qué famosa batalla naval enfrentó a Gran Bretaña y Alemania en 1916?",
+    "text": "¿En qué batalla naval de 1805 el almirante británico Horatio Nelson derrotó a la flota franco-española?",
     "options": [
-      "Batalla de Jutlandia",
+      "Batalla del Nilo",
+      "Batalla de Copenhague",
       "Batalla de Trafalgar",
-      "Batalla de Midway",
-      "Batalla de Galípoli"
+      "Batalla de Aboukir"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 225,
-    "text": "¿En qué fecha exacta se firmó el Armisticio de Compiègne en 1918?",
+    "text": "¿Qué gran victoria de Napoleón en diciembre de 1805 es conocida como la 'Batalla de los Tres Emperadores'?",
     "options": [
-      "11 de noviembre",
-      "4 de julio",
-      "1 de enero",
-      "25 de diciembre"
+      "Batalla de Austerlitz",
+      "Batalla de Jena",
+      "Batalla de Marengo",
+      "Batalla de Wagram"
     ],
     "answerIndex": 0
   },
   {
     "id": 226,
-    "text": "¿En qué año comenzó la Segunda Guerra Mundial?",
+    "text": "¿En qué año emprendió Napoleón su desastrosa invasión a Rusia?",
     "options": [
-      "1939",
-      "1945",
-      "1914",
-      "1936"
+      "1814",
+      "1812",
+      "1808",
+      "1805"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 227,
-    "text": "¿En qué año concluyó la Segunda Guerra Mundial?",
+    "text": "¿A qué isla del Atlántico Sur fue exiliado Napoleón Bonaparte tras su derrota en Waterloo?",
     "options": [
-      "1945",
-      "1939",
-      "1948",
-      "1950"
+      "Santa Elena",
+      "Córcega",
+      "Madeira",
+      "Elba"
     ],
     "answerIndex": 0
   },
   {
     "id": 228,
-    "text": "¿Qué país fue invadido por Alemania el 1 de septiembre de 1939?",
+    "text": "¿Qué congreso europeo de 1814-1815 redibujó el mapa de Europa tras la caída de Napoleón?",
     "options": [
-      "Polonia",
-      "Francia",
-      "Rusia",
-      "Dinamarca"
+      "Congreso de Aquisgrán",
+      "Congreso de Berlín",
+      "Conferencia de París",
+      "Congreso de Viena"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 229,
-    "text": "¿En qué año ocurrió el ataque japonés a Pearl Harbor?",
+    "text": "¿Qué código legal promulgado en 1804 por Napoleón influyó en los sistemas jurídicos de gran parte del mundo?",
     "options": [
-      "1941",
-      "1939",
-      "1944",
-      "1945"
+      "Las Siete Partidas",
+      "Código Civil (Código Napoleónico)",
+      "Corpus Iuris Civilis",
+      "Código de Hammurabi"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 230,
-    "text": "¿Qué nombre clave tuvo el desembarco aliado en Normandía en 1944?",
+    "text": "¿Qué levantamiento madrileño de 1808 dio inicio a la Guerra de la Independencia Española contra Napoleón?",
     "options": [
-      "Operación Overlord",
-      "Operación Barbarroja",
-      "Operación Antropos",
-      "Operación Dragoon"
+      "Motín de Aranjuez",
+      "Batalla de Bailén",
+      "Levantamiento del 2 de mayo",
+      "Sitio de Zaragoza"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 231,
-    "text": "¿Cómo se llamó la invasión alemana a la Unión Soviética en 1941?",
+    "text": "¿Qué primera constitución española fue promulgada en 1812 y apodada 'La Pepa'?",
     "options": [
-      "Operación Barbarroja",
-      "Operación Marita",
-      "Operación Félix",
-      "Operación Ciudadela"
+      "Constitución de Bayona",
+      "Constitución de Cádiz",
+      "Constitución de 1876",
+      "Estatuto Real"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 232,
-    "text": "¿En qué batalla de 1942 EE.UU. frenó la expansión naval japonesa en el Pacífico?",
+    "text": "¿Qué dinastía gobernó China desde 1644 hasta la caída del imperio en 1912?",
     "options": [
-      "Batalla de Midway",
-      "Batalla de Iwo Jima",
-      "Batalla del Mar del Coral",
-      "Batalla de Okinawa"
+      "Dinastía Tang",
+      "Dinastía Ming",
+      "Dinastía Yuan",
+      "Dinastía Qing"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 233,
-    "text": "¿Qué batalla soviética de 1942-1943 marcó el giro decisivo de la SGM?",
+    "text": "¿Qué shogunato unificó Japón y mantuvo el país en relativo aislamiento desde 1603 hasta 1868?",
     "options": [
-      "Batalla de Stalingrado",
-      "Batalla de Moscú",
-      "Batalla de Leningrado",
-      "Batalla de Kursk"
+      "Shogunato Ashikaga",
+      "Restauración Meiji",
+      "Shogunato Tokugawa",
+      "Shogunato Kamakura"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 234,
-    "text": "¿Quién fue el Primer Ministro británico durante la mayor parte de la SGM?",
+    "text": "¿Qué ciudad de la antigua Persia fue la capital esplendorosa del Imperio Safávida bajo el sha Abás I?",
     "options": [
-      "Winston Churchill",
-      "Neville Chamberlain",
-      "Clement Attlee",
-      "Anthony Eden"
+      "Isfahán",
+      "Tabriz",
+      "Teherán",
+      "Shiraz"
     ],
     "answerIndex": 0
   },
   {
     "id": 235,
-    "text": "¿En qué dos ciudades de Japón se arrojaron bombas atómicas en 1945?",
+    "text": "¿Qué médico inglés desarrolló en 1796 la primera vacuna contra la viruela?",
     "options": [
-      "Hiroshima y Nagasaki",
-      "Tokio y Osaka",
-      "Kyoto y Yokohama",
-      "Kobe y Nagoya"
+      "Alexander Fleming",
+      "Robert Koch",
+      "Edward Jenner",
+      "Louis Pasteur"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 236,
-    "text": "¿Quién fue el dictador fascista de Italia en la Segunda Guerra Mundial?",
+    "text": "¿Qué hermanos franceses realizaron el primer vuelo exitoso en globo aerostático en 1783?",
     "options": [
-      "Benito Mussolini",
-      "Victor Manuel III",
-      "Galeazzo Ciano",
-      "Pietro Badoglio"
+      "Hermanos Wright",
+      "Hermanos Montgolfier",
+      "Hermanos Lumière",
+      "Hermanos Grimm"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 237,
-    "text": "¿Qué término alemán definía la estrategia de 'guerra relámpago'?",
+    "text": "¿En qué año se proclamó la independencia de Haití, primera república negra independiente del mundo?",
     "options": [
-      "Blitzkrieg",
-      "Kriegsmarine",
-      "Luftwaffe",
-      "Panzerlied"
+      "1791",
+      "1821",
+      "1810",
+      "1804"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 238,
-    "text": "¿Qué cumbre de 1945 reunió a Churchill, Roosevelt y Stalin?",
+    "text": "¿Qué líder revolucionario encabezó la rebelión de esclavos que condujo a la independencia de Haití?",
     "options": [
-      "Conferencia de Yalta",
-      "Conferencia de Potsdam",
-      "Conferencia de Teherán",
-      "Conferencia de Casablanca"
+      "Toussaint Louverture",
+      "José Martí",
+      "Simón Bolívar",
+      "Benito Juárez"
     ],
     "answerIndex": 0
   },
   {
     "id": 239,
-    "text": "¿En qué año se produjo la toma de Berlín por el Ejército Rojo?",
+    "text": "¿Qué evento de 1755 destruyó gran parte de la capital portuguesa e influyó profundamente en el pensamiento ilustrado?",
     "options": [
-      "1945",
-      "1944",
-      "1946",
-      "1943"
+      "La Erupción del Krakatoa",
+      "La Peste de Marsella",
+      "El Incendio de Londres",
+      "El Terremoto de Lisboa"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 240,
-    "text": "¿Qué pacto de no agresión se firmó entre Hitler y Stalin en 1939?",
+    "text": "¿Qué conflicto global de 1756 a 1763 enfrentó a Gran Bretaña y Prusia contra Francia, Austria y Rusia?",
     "options": [
-      "Pacto Molotov-Ribbentrop",
-      "Pacto de Acero",
-      "Pacto Antikomintern",
-      "Pacto Tripartito"
+      "Guerra de Crimea",
+      "Guerra de los Treinta Años",
+      "Guerra de los Siete Años",
+      "Guerra de Sucesión Austriaca"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 241,
-    "text": "¿En qué año cayó el Muro de Berlín?",
+    "text": "¿Qué rey de Prusia del siglo XVIII fue un destacado estratega militar y mecenas de la Ilustración?",
     "options": [
-      "1989",
-      "1991",
-      "1975",
-      "1985"
+      "Federico II el Grande",
+      "Federico Guillermo IV",
+      "Otto von Bismarck",
+      "Guillermo I"
     ],
     "answerIndex": 0
   },
   {
     "id": 242,
-    "text": "¿En qué año se disolvió la Unión Soviética (URSS)?",
+    "text": "¿Qué territorio compró Estados Unidos a Francia en 1803 duplicando su tamaño?",
     "options": [
-      "1991",
-      "1989",
-      "1995",
-      "1980"
+      "Alaska",
+      "Luisiana",
+      "Florida",
+      "Texas"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 243,
-    "text": "¿Qué conflicto enfrentó a EE.UU. y la URSS entre 1947 y 1991?",
+    "text": "¿Qué ciudad fue la primera capital federal de los Estados Unidos antes de Filadelfia y Washington D.C.?",
     "options": [
-      "Guerra Fría",
-      "Guerra de los Cien Años",
-      "Guerra de Secesión",
-      "Guerra del Golfo"
+      "Nueva York",
+      "Boston",
+      "Baltimore",
+      "Richmond"
     ],
     "answerIndex": 0
   },
   {
     "id": 244,
-    "text": "¿En qué año ocurrió la Crisis de los Misiles en Cuba?",
+    "text": "¿Qué astrónomo alemán formuló las tres leyes del movimiento planetario a principios del siglo XVII?",
     "options": [
-      "1962",
-      "1959",
-      "1965",
-      "1970"
+      "Galileo Galilei",
+      "Nicolás Copérnico",
+      "Tycho Brahe",
+      "Johannes Kepler"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 245,
-    "text": "¿Entre qué años se libró la Guerra de Corea?",
+    "text": "¿Qué filósofo francés escribió el 'Discurso del método' (1637) con la célebre frase 'Pienso, luego existo'?",
     "options": [
-      "1950 - 1953",
-      "1945 - 1948",
-      "1960 - 1963",
-      "1970 - 1973"
+      "Baruch Spinoza",
+      "René Descartes",
+      "Gottfried Leibniz",
+      "Blaise Pascal"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 246,
-    "text": "¿En qué año finalizó la Guerra de Vietnam?",
+    "text": "¿Qué capital europea fue sitiada por última vez sin éxito por el Imperio Otomano en 1683?",
     "options": [
-      "1975",
-      "1968",
-      "1972",
-      "1980"
+      "Atenas",
+      "Budapest",
+      "Viena",
+      "Belgrado"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 247,
-    "text": "¿Qué líder soviético introdujo la Perestroika y la Glásnost?",
+    "text": "¿Qué imperio africano del actual Etiopía resistió históricamente la colonización europea en siglos posteriores y tenía raíces en Aksum?",
     "options": [
-      "Mijaíl Gorbachov",
-      "Nikita Jruschov",
-      "Leonid Brézhnev",
-      "Boris Yeltsin"
+      "Imperio Songhai",
+      "Imperio de Abisinia (Etiopía)",
+      "Reino del Congo",
+      "Imperio de Ghana"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 248,
-    "text": "¿En qué año llegó el hombre a la Luna con la misión Apolo 11?",
+    "text": "¿Qué físico italiano inventó la pila eléctrica en el año 1800?",
     "options": [
-      "1969",
-      "1971",
-      "1965",
-      "1959"
+      "Michael Faraday",
+      "André-Marie Ampère",
+      "Georg Ohm",
+      "Alessandro Volta"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 249,
-    "text": "¿Quién fue el primer ser humano en viajar al espacio en 1961?",
+    "text": "¿Qué compositor austríaco del Clasicismo fue un niño prodigio y creó 'La flauta mágica' y 'Don Giovanni'?",
     "options": [
-      "Yuri Gagarin",
-      "Neil Armstrong",
-      "Alan Shepard",
-      "John Glenn"
+      "Ludwig van Beethoven",
+      "Johann Sebastian Bach",
+      "Wolfgang Amadeus Mozart",
+      "Joseph Haydn"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 250,
-    "text": "¿Qué satélite ruso lanzado en 1957 inició la Era Espacial?",
+    "text": "¿Qué compositor alemán marcó la transición entre el Clasicismo y el Romanticismo y compuso la Novena Sinfonía?",
     "options": [
-      "Sputnik 1",
-      "Vostok 1",
-      "Explorer 1",
-      "Soyuz 1"
+      "Ludwig van Beethoven",
+      "Franz Schubert",
+      "Wolfgang Amadeus Mozart",
+      "Richard Wagner"
     ],
     "answerIndex": 0
   },
   {
     "id": 251,
-    "text": "¿En qué año se creó la alianza OTAN?",
+    "text": "¿Qué sacerdote dio el 'Grito de Dolores' el 16 de septiembre de 1810 iniciando la independencia de México?",
     "options": [
-      "1949",
-      "1945",
-      "1955",
-      "1960"
+      "Agustín de Iturbide",
+      "Vicente Guerrero",
+      "Miguel Hidalgo",
+      "José María Morelos"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 252,
-    "text": "¿En qué año ocurrió el desastre nuclear de Chernóbil?",
+    "text": "¿En qué año se consumó oficialmente la independencia de México con el Ejército Trigarante?",
     "options": [
-      "1986",
-      "1979",
-      "1990",
-      "1982"
+      "1824",
+      "1821",
+      "1810",
+      "1815"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 253,
-    "text": "¿En qué año se inició la Revolución Francesa?",
+    "text": "¿Qué general argentino lideró el Cruce de los Andes para liberar Chile y Perú?",
     "options": [
-      "1789",
-      "1799",
-      "1776",
-      "1812"
+      "Mariano Moreno",
+      "Simón Bolívar",
+      "Manuel Belgrano",
+      "José de San Martín"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 254,
-    "text": "¿Qué prisión fue tomada el 14 de julio de 1789 en París?",
+    "text": "¿En qué ciudad se declaró formalmente la independencia de las Provincias Unidas del Río de la Plata el 9 de julio de 1816?",
     "options": [
-      "La Bastilla",
-      "La Conciergerie",
-      "Château d'If",
-      "El Louvre"
+      "San Miguel de Tucumán",
+      "Buenos Aires",
+      "Córdoba",
+      "Mendoza"
     ],
     "answerIndex": 0
   },
   {
     "id": 255,
-    "text": "¿Quién fue el rey francés ejecutado en 1793 durante la Revolución?",
+    "text": "¿Qué prócer chileno es considerado el Padre de la Patria y fue Director Supremo de Chile?",
     "options": [
-      "Luis XVI",
-      "Luis XIV",
-      "Luis XV",
-      "Carlos X"
+      "José Miguel Carrera",
+      "Arturo Prat",
+      "Manuel Rodríguez",
+      "Bernardo O'Higgins"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 256,
-    "text": "¿Qué militar francés se autocoronó emperador en 1804?",
+    "text": "¿Qué batalla de abril de 1818 aseguró definitivamente la independencia de Chile?",
     "options": [
-      "Napoleón Bonaparte",
-      "Charles de Gaulle",
-      "Mariscal Ney",
-      "Robespierre"
+      "Batalla de Rancagua",
+      "Batalla de Chacabuco",
+      "Batalla de Maipú",
+      "Batalla de Cancha Rayada"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 257,
-    "text": "¿En qué batalla de 1815 fue derrotado definitivamente Napoleón?",
+    "text": "¿Qué batalla de agosto de 1819 fue decisiva para la independencia de Colombia?",
     "options": [
-      "Batalla de Waterloo",
-      "Batalla de Leipzig",
-      "Batalla de Austerlitz",
-      "Batalla de Borodino"
+      "Batalla de Boyacá",
+      "Batalla de Pichincha",
+      "Batalla de Junín",
+      "Batalla de Carabobo"
     ],
     "answerIndex": 0
   },
   {
     "id": 258,
-    "text": "¿En qué año se firmó la Declaración de Independencia de EE.UU.?",
+    "text": "¿Qué batalla de junio de 1821 selló la independencia de Venezuela?",
     "options": [
-      "1776",
-      "1789",
-      "1804",
-      "1750"
+      "Batalla de Pichincha",
+      "Batalla de Carabobo",
+      "Batalla de Boyacá",
+      "Batalla de Ayacucho"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 259,
-    "text": "¿Quién fue el primer presidente de los Estados Unidos?",
+    "text": "¿Qué batalla de mayo de 1822 liderada por Antonio José de Sucre liberó a Quito (actual Ecuador)?",
     "options": [
-      "George Washington",
-      "Thomas Jefferson",
-      "Benjamin Franklin",
-      "John Adams"
+      "Batalla de Pichincha",
+      "Batalla de Tucumán",
+      "Batalla de Maipú",
+      "Batalla de Junín"
     ],
     "answerIndex": 0
   },
   {
     "id": 260,
-    "text": "¿Qué presidente de EE.UU. abolió la esclavitud en 1863?",
+    "text": "¿En qué año declaró Brasil su independencia de Portugal con el Grito de Ipiranga?",
     "options": [
-      "Abraham Lincoln",
-      "Ulysses S. Grant",
-      "Andrew Jackson",
-      "Theodore Roosevelt"
+      "1810",
+      "1816",
+      "1825",
+      "1822"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 261,
-    "text": "¿En qué año cayó el Imperio Romano de Occidente?",
+    "text": "¿Quién proclamó la independencia de Brasil y se convirtió en su primer emperador?",
     "options": [
-      "476 d.C.",
-      "1453 d.C.",
-      "395 d.C.",
-      "800 d.C."
+      "Juan VI",
+      "Pedro I",
+      "Tiradentes",
+      "Pedro II"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 262,
-    "text": "¿En qué año cayó Constantinopla en manos de los otomanos?",
+    "text": "¿En qué año se abolió definitivamente la esclavitud en Brasil mediante la Ley Áurea?",
     "options": [
-      "1453",
-      "1492",
-      "1204",
-      "1350"
+      "1854",
+      "1865",
+      "1888",
+      "1899"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 263,
-    "text": "¿En qué año llegó Cristóbal Colón a América?",
+    "text": "¿Qué líder uruguayo es considerado el prócer nacional de Uruguay?",
     "options": [
-      "1492",
-      "1488",
-      "1500",
-      "1519"
+      "Fructuoso Rivera",
+      "José Gervasio Artigas",
+      "Manuel Oribe",
+      "Juan Antonio Lavalleja"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 264,
-    "text": "¿Qué conquistador español encabezó la caída del Imperio Azteca?",
+    "text": "¿Qué país centroamericano declaró su independencia de España junto con la Capitanía General de Guatemala en 1821?",
     "options": [
-      "Hernán Cortés",
-      "Francisco Pizarro",
-      "Diego de Almagro",
-      "Vasco Núñez"
+      "Puerto Rico",
+      "Panamá",
+      "Cuba",
+      "Guatemala"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 265,
-    "text": "¿Qué conquistador español lideró la conquista del Imperio Inca?",
+    "text": "¿En qué año se independizó Cuba de España tras la Guerra Hispano-Estadounidense?",
     "options": [
-      "Francisco Pizarro",
-      "Hernán Cortés",
-      "Pedro de Valdivia",
-      "Gonzalo Jiménez"
+      "1902",
+      "1895",
+      "1898",
+      "1868"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 266,
-    "text": "¿Quién completó la primera circunnavegación del globo en 1522?",
+    "text": "¿Qué poeta y pensador cubano es considerado el apóstol de la independencia de Cuba?",
     "options": [
-      "Juan Sebastián Elcano",
-      "Fernando de Magallanes",
-      "Vasco da Gama",
-      "Amerigo Vespucci"
+      "José Martí",
+      "Antonio Maceo",
+      "Máximo Gómez",
+      "Carlos Manuel de Céspedes"
     ],
     "answerIndex": 0
   },
   {
     "id": 267,
-    "text": "¿Quién pintó la Gioconda y la Última Cena durante el Renacimiento?",
+    "text": "¿Qué conflicto enfrentó a Chile contra la alianza de Perú y Bolivia entre 1879 y 1884?",
     "options": [
-      "Leonardo da Vinci",
-      "Miguel Ángel",
-      "Rafael Sanzio",
-      "Botticelli"
+      "Guerra de la Triple Alianza",
+      "Guerra de los Mil Días",
+      "Guerra del Pacífico",
+      "Guerra del Chaco"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 268,
-    "text": "¿En qué año se fundó la Organización de las Naciones Unidas (ONU)?",
+    "text": "¿Qué guerra sudamericana de 1864 a 1870 enfrentó a Paraguay contra Brasil, Argentina y Uruguay?",
     "options": [
-      "1945",
-      "1919",
-      "1950",
-      "1939"
+      "Guerra del Chaco",
+      "Guerra de la Triple Alianza",
+      "Guerra del Pacífico",
+      "Guerra Cisplatina"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 269,
-    "text": "¿Quién construyó el famoso monumento Taj Mahal en la India?",
+    "text": "¿Qué presidente mexicano de origen zapoteca lideró las Leyes de Reforma y la resistencia contra el Segundo Imperio?",
     "options": [
-      "Shah Jahan",
-      "Akbar el Grande",
-      "Babur",
-      "Aurangzeb"
+      "Antonio López de Santa Anna",
+      "Francisco I. Madero",
+      "Porfirio Díaz",
+      "Benito Juárez"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 270,
-    "text": "¿Qué reina gobernó el Reino Unido durante 63 años en el siglo XIX?",
+    "text": "¿Qué batalla del 5 de mayo de 1862 dio una célebre victoria al ejército mexicano sobre las tropas francesas?",
     "options": [
-      "Reina Victoria",
-      "Reina Isabel I",
-      "Reina Ana",
-      "Reina María I"
+      "Batalla de Puebla",
+      "Batalla de Querétaro",
+      "Batalla de Chapultepec",
+      "Batalla de Veracruz"
     ],
     "answerIndex": 0
   },
   {
     "id": 271,
-    "text": "¿Quién redactó las 95 Tesis de la Reforma Protestante en 1517?",
+    "text": "¿Qué conflicto de 1861 a 1865 enfrentó a los estados del Norte y del Sur de Estados Unidos?",
     "options": [
-      "Martín Lutero",
-      "Juan Calvino",
-      "Enrique VIII",
-      "Ulrico Zwinglio"
+      "Guerra Mexicano-Estadounidense",
+      "Guerra de 1812",
+      "Guerra de Independencia",
+      "Guerra de Secesión (Guerra Civil)"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 272,
-    "text": "¿Qué guerra duró de 1337 a 1453 entre Inglaterra y Francia?",
+    "text": "¿En qué batalla de julio de 1863 se produjo el punto de inflexión de la Guerra de Secesión estadounidense?",
     "options": [
-      "Guerra de los Cien Años",
-      "Guerra de los Treinta Años",
-      "Guerra de las Rosas",
-      "Guerra de los 7 Años"
+      "Batalla de Antietam",
+      "Batalla de Bull Run",
+      "Batalla de Gettysburg",
+      "Batalla de Yorktown"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 273,
-    "text": "¿Qué heroína francesa lideró a las tropas en el Sitio de Orleans en 1429?",
+    "text": "¿A qué país compró Estados Unidos el territorio de Alaska en 1867?",
     "options": [
-      "Juana de Arco",
-      "María Antonieta",
-      "Eleonor de Aquitania",
-      "Catalina de Médici"
+      "Rusia",
+      "Reino Unido",
+      "Francia",
+      "España"
     ],
     "answerIndex": 0
   },
   {
     "id": 274,
-    "text": "¿Qué imperio construyó la ciudadela amurallada de Machu Picchu?",
+    "text": "¿Qué estadista prusiano fue el principal artífice de la unificación alemana en 1871?",
     "options": [
-      "Imperio Inca",
-      "Imperio Azteca",
-      "Cultura Maya",
-      "Cultura Moche"
+      "Federico II",
+      "Otto von Bismarck",
+      "Guillermo II",
+      "Helmuth von Moltke"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 275,
-    "text": "¿Qué gran epidemia redujo un tercio de Europa en el siglo XIV?",
+    "text": "¿Qué guerra de 1870-1871 culminó con la proclamación del Imperio Alemán en Versalles?",
     "options": [
-      "La Peste Negra",
-      "La Fiebre Amarilla",
-      "La Gripe Española",
-      "El Cólera"
+      "Guerra Franco-Prusiana",
+      "Guerra de Crimea",
+      "Guerra de los Siete Años",
+      "Guerra Austro-Prusiana"
     ],
     "answerIndex": 0
   },
   {
     "id": 276,
-    "text": "¿En qué año comenzó la Revolución Mexicana?",
+    "text": "¿Qué líder militar italiano comandó a los 'Camisas Rojas' durante la unificación de Italia?",
     "options": [
-      "1910",
-      "1810",
-      "1920",
-      "1857"
+      "Víctor Manuel II",
+      "Camillo di Cavour",
+      "Giuseppe Mazzini",
+      "Giuseppe Garibaldi"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 277,
-    "text": "¿Quién fue conocido como 'El Libertador' de América del Sur?",
+    "text": "¿En qué año se inauguró el Canal de Suez conectando el mar Mediterráneo con el mar Rojo?",
     "options": [
-      "Simón Bolívar",
-      "José de San Martín",
-      "Bernardo O'Higgins",
-      "Sucre"
+      "1914",
+      "1869",
+      "1889",
+      "1859"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 278,
-    "text": "¿En qué año proclamó Chile su independencia oficial?",
+    "text": "¿Qué conferencia de 1884-1885 reguló el reparto colonial de África entre las potencias europeas?",
     "options": [
-      "1818",
-      "1810",
-      "1821",
-      "1808"
+      "Conferencia de Viena",
+      "Conferencia de Algeciras",
+      "Conferencia de Berlín",
+      "Conferencia de Yalta"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 279,
-    "text": "¿Qué batalla de 1824 selló la independencia del Perú y Sudamérica?",
+    "text": "¿Qué proceso iniciado en Japón en 1868 puso fin al shogunato y modernizó rápidamente al país?",
     "options": [
-      "Batalla de Ayacucho",
-      "Batalla de Junín",
-      "Batalla de Maipú",
-      "Batalla de Boyacá"
+      "Era Edo",
+      "Restauración Meiji",
+      "Reforma Taika",
+      "Periodo Heian"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 280,
-    "text": "¿Qué canal interoceánico fue inaugurado en agosto de 1914?",
+    "text": "¿Qué conflicto entre Gran Bretaña y China entre 1839 y 1842 culminó con la cesión de Hong Kong?",
     "options": [
-      "Canal de Panamá",
-      "Canal de Suez",
-      "Canal de Kiel",
-      "Canal de Corinto"
+      "Rebelión de los Bóxers",
+      "Rebelión Taiping",
+      "Guerra Sino-Japonesa",
+      "Primera Guerra del Opio"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 281,
-    "text": "¿En qué año comenzó la Primera Guerra Mundial?",
+    "text": "¿Qué naturalista inglés publicó 'El origen de las especies' en 1859 proponiendo la evolución por selección natural?",
     "options": [
-      "1914",
-      "1918",
-      "1939",
-      "1912"
+      "Alfred Russel Wallace",
+      "Jean-Baptiste Lamarck",
+      "Charles Darwin",
+      "Gregor Mendel"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 282,
-    "text": "¿En qué año finalizó la Primera Guerra Mundial?",
+    "text": "¿Qué filósofos alemanes publicaron el 'Manifiesto Comunista' en 1848?",
     "options": [
-      "1918",
-      "1914",
-      "1920",
-      "1917"
+      "Karl Marx y Friedrich Engels",
+      "Max Weber y Émile Durkheim",
+      "Georg Hegel y Ludwig Feuerbach",
+      "Friedrich Nietzsche y Arthur Schopenhauer"
     ],
     "answerIndex": 0
   },
   {
     "id": 283,
-    "text": "¿Qué evento detonó la Primera Guerra Mundial?",
+    "text": "¿Qué oleada revolucionaria sacudió gran parte de Europa en 1848 exigiendo constituciones y libertades?",
     "options": [
-      "El asesinato del archiduque Francisco Fernando",
-      "La invasión de Polonia",
-      "El ataque a Pearl Harbor",
-      "El tratado de Versalles"
+      "La Reforma Protestante",
+      "La Revolución Gloriosa",
+      "La Primavera de los Pueblos",
+      "La Comuna de París"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 284,
-    "text": "¿En qué ciudad ocurrió el asesinato del archiduque Francisco Fernando?",
+    "text": "¿Qué guerra de 1853 a 1856 enfrentó al Imperio Ruso contra una coalición formada por el Imperio Otomano, Francia y Gran Bretaña?",
     "options": [
-      "Sarajevo",
-      "Viena",
-      "Belgrado",
-      "Berlín"
+      "Guerra Ruso-Japonesa",
+      "Guerra de Crimea",
+      "Guerra de los Balcanes",
+      "Guerra de los Treinta Años"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 285,
-    "text": "¿Qué imperio se disolvió tras la Primera Guerra Mundial?",
+    "text": "¿Qué enfermera británica sentó las bases de la enfermería moderna durante la Guerra de Crimea?",
     "options": [
-      "Imperio Austro-Húngaro",
-      "Imperio Británico",
-      "Imperio Español",
-      "Imperio Japonés"
+      "Clara Barton",
+      "Edith Cavell",
+      "Marie Curie",
+      "Florence Nightingale"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 286,
-    "text": "¿Qué tratado oficializó el fin de la Primera Guerra Mundial?",
+    "text": "¿En qué año abolió el zar Alejandro II la servidumbre en el Imperio Ruso?",
     "options": [
-      "Tratado de Versalles",
-      "Tratado de Tordesillas",
-      "Tratado de París",
-      "Tratado de Utrecht"
+      "1861",
+      "1881",
+      "1848",
+      "1905"
     ],
     "answerIndex": 0
   },
   {
     "id": 287,
-    "text": "¿En qué país se libró la sangrienta Batalla del Somme en 1916?",
+    "text": "¿Qué monumento metálico fue inaugurado en París para la Exposición Universal de 1889?",
     "options": [
-      "Francia",
-      "Alemania",
-      "Bélgica",
-      "Rusia"
+      "El Panteón",
+      "La Estatua de la Libertad",
+      "El Arco del Triunfo",
+      "La Torre Eiffel"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 288,
-    "text": "¿Qué país entró a la Primera Guerra Mundial en 1917 a favor de los Aliados?",
+    "text": "¿Qué país regaló la Estatua de la Libertad a Estados Unidos en 1886?",
     "options": [
-      "Estados Unidos",
-      "Japón",
-      "España",
-      "Suiza"
+      "Italia",
+      "Reino Unido",
+      "Francia",
+      "España"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 289,
-    "text": "¿Qué tipo de combate caracterizó al Frente Occidental en la PGM?",
+    "text": "¿Qué volcán indonesio protagonizó en 1883 una de las erupciones más violentas registradas en la historia?",
     "options": [
-      "Guerra de trincheras",
-      "Guerra relámpago",
-      "Guerra de guerrillas",
-      "Guerra naval masiva"
+      "Krakatoa",
+      "Pinatubo",
+      "Monte Fuji",
+      "Tambora"
     ],
     "answerIndex": 0
   },
   {
     "id": 290,
-    "text": "¿En qué año se utilizó por primera vez el tanque de guerra en combate?",
+    "text": "¿Qué país fue el primero del mundo en otorgar el derecho al voto femenino a nivel nacional en 1893?",
     "options": [
-      "1916",
-      "1914",
-      "1918",
-      "1922"
+      "Australia",
+      "Nueva Zelanda",
+      "Finlandia",
+      "Estados Unidos"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 291,
-    "text": "¿Qué zar gobernaba Rusia al inicio de la Primera Guerra Mundial?",
+    "text": "¿Qué conflicto africano de 1899 a 1902 enfrentó al Imperio Británico con los colonos de origen neerlandés en Sudáfrica?",
     "options": [
-      "Nicolás II",
-      "Alejandro III",
-      "Pedro el Grande",
-      "Iván IV"
+      "Segunda Guerra de los Bóeres",
+      "Guerra Anglo-Zulú",
+      "Guerra del Rif",
+      "Guerra de Independencia de Argelia"
     ],
     "answerIndex": 0
   },
   {
     "id": 292,
-    "text": "¿En qué año ocurrió la Revolución Rusa durante la PGM?",
+    "text": "¿Qué imperio africano derrotó a Italia en la Batalla de Adua en 1896 preservando su independencia?",
     "options": [
-      "1917",
-      "1915",
-      "1919",
-      "1921"
+      "Egipto",
+      "Marruecos",
+      "Liberia",
+      "Etiopía"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 293,
-    "text": "¿Quién fue el legendario aviador alemán apodado el 'Barón Rojo'?",
+    "text": "¿Qué tratado de 1848 puso fin a la guerra entre México y Estados Unidos cediendo extensos territorios al norte?",
     "options": [
-      "Manfred von Richthofen",
-      "Hermann Göring",
-      "Erich Hartmann",
-      "Ernst Udet"
+      "Tratado de Adams-Onís",
+      "Tratado de Guadalupe Hidalgo",
+      "Tratado de Mesilla",
+      "Tratado de Córdoba"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 294,
-    "text": "¿Qué famosa batalla naval enfrentó a Gran Bretaña y Alemania en 1916?",
+    "text": "¿Qué inventor estadounidense patentó el telégrafo eléctrico y dio nombre al código de puntos y rayas?",
     "options": [
-      "Batalla de Jutlandia",
-      "Batalla de Trafalgar",
-      "Batalla de Midway",
-      "Batalla de Galípoli"
+      "Guglielmo Marconi",
+      "Alexander Graham Bell",
+      "Samuel Morse",
+      "Thomas Edison"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 295,
-    "text": "¿En qué fecha exacta se firmó el Armisticio de Compiègne en 1918?",
+    "text": "¿En qué año se celebraron en Atenas los primeros Juegos Olímpicos de la era moderna?",
     "options": [
-      "11 de noviembre",
-      "4 de julio",
-      "1 de enero",
-      "25 de diciembre"
+      "1904",
+      "1896",
+      "1892",
+      "1900"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 296,
-    "text": "¿En qué año comenzó la Segunda Guerra Mundial?",
+    "text": "¿Qué barón francés impulsó la restauración de los Juegos Olímpicos modernos y fundó el COI?",
     "options": [
-      "1939",
-      "1945",
-      "1914",
-      "1936"
+      "Jules Rimet",
+      "Henri Dunant",
+      "Ferdinand de Lesseps",
+      "Pierre de Coubertin"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 297,
-    "text": "¿En qué año concluyó la Segunda Guerra Mundial?",
+    "text": "¿Qué filántropo suizo fundó la Cruz Roja Internacional en 1863 y recibió el primer Premio Nobel de la Paz?",
     "options": [
-      "1945",
-      "1939",
-      "1948",
-      "1950"
+      "Alfred Nobel",
+      "Albert Schweitzer",
+      "Henri Dunant",
+      "Jean-Jacques Rousseau"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 298,
-    "text": "¿Qué país fue invadido por Alemania el 1 de septiembre de 1939?",
+    "text": "¿Qué químico sueco inventó la dinamita y estableció los premios que llevan su nombre?",
     "options": [
-      "Polonia",
-      "Francia",
-      "Rusia",
-      "Dinamarca"
+      "Alfred Nobel",
+      "Svante Arrhenius",
+      "Carl von Linneo",
+      "Jöns Jacob Berzelius"
     ],
     "answerIndex": 0
   },
   {
     "id": 299,
-    "text": "¿En qué año ocurrió el ataque japonés a Pearl Harbor?",
+    "text": "¿Qué transatlántico británico se hundió en su viaje inaugural en abril de 1912 tras chocar con un iceberg?",
     "options": [
-      "1941",
-      "1939",
-      "1944",
-      "1945"
+      "HMHS Britannic",
+      "SS Andrea Doria",
+      "RMS Titanic",
+      "RMS Lusitania"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 300,
-    "text": "¿Qué nombre clave tuvo el desembarco aliado en Normandía en 1944?",
+    "text": "¿Qué guerra de 1904-1905 fue la primera gran victoria de una potencia asiática moderna sobre una potencia europea?",
     "options": [
-      "Operación Overlord",
-      "Operación Barbarroja",
-      "Operación Antropos",
-      "Operación Dragoon"
+      "Rebelión de los Bóxers",
+      "Guerra Ruso-Japonesa",
+      "Guerra Sino-Japonesa",
+      "Guerra de Corea"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 301,
-    "text": "¿Cómo se llamó la invasión alemana a la Unión Soviética en 1941?",
+    "text": "¿Qué líder revolucionario fundó la República de China en 1912 tras el fin de la dinastía Qing?",
     "options": [
-      "Operación Barbarroja",
-      "Operación Marita",
-      "Operación Félix",
-      "Operación Ciudadela"
+      "Deng Xiaoping",
+      "Chiang Kai-shek",
+      "Mao Zedong",
+      "Sun Yat-sen"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 302,
-    "text": "¿En qué batalla de 1942 EE.UU. frenó la expansión naval japonesa en el Pacífico?",
+    "text": "¿Qué pandemia viral de 1918-1920 causó decenas de millones de muertes en todo el mundo?",
     "options": [
-      "Batalla de Midway",
-      "Batalla de Iwo Jima",
-      "Batalla del Mar del Coral",
-      "Batalla de Okinawa"
+      "La Gripe Española",
+      "La Peste Negra",
+      "La Gripe Asiática",
+      "La Viruela"
     ],
     "answerIndex": 0
   },
   {
     "id": 303,
-    "text": "¿Qué batalla soviética de 1942-1943 marcó el giro decisivo de la SGM?",
+    "text": "¿Qué líder bolchevique encabezó la Revolución de Octubre de 1917 en Rusia?",
     "options": [
-      "Batalla de Stalingrado",
-      "Batalla de Moscú",
-      "Batalla de Leningrado",
-      "Batalla de Kursk"
+      "Iósif Stalin",
+      "Aleksandr Kérenski",
+      "León Trotski",
+      "Vladímir Lenin"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 304,
-    "text": "¿Quién fue el Primer Ministro británico durante la mayor parte de la SGM?",
+    "text": "¿Qué tratado de 1918 selló la salida de la Rusia soviética de la Primera Guerra Mundial?",
     "options": [
-      "Winston Churchill",
-      "Neville Chamberlain",
-      "Clement Attlee",
-      "Anthony Eden"
+      "Tratado de Rapallo",
+      "Tratado de Versalles",
+      "Tratado de Brest-Litovsk",
+      "Tratado de Trianon"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 305,
-    "text": "¿En qué dos ciudades de Japón se arrojaron bombas atómicas en 1945?",
+    "text": "¿Qué telegrama interceptado en 1917 proponía una alianza entre Alemania y México contra EE.UU.?",
     "options": [
-      "Hiroshima y Nagasaki",
-      "Tokio y Osaka",
-      "Kyoto y Yokohama",
-      "Kobe y Nagoya"
+      "Telegrama Zimmermann",
+      "Cable de Kiel",
+      "Nota de Balfour",
+      "Telegrama Ems"
     ],
     "answerIndex": 0
   },
   {
     "id": 306,
-    "text": "¿Quién fue el dictador fascista de Italia en la Segunda Guerra Mundial?",
+    "text": "¿Qué campaña militar aliada de 1915-1916 fracasó en el estrecho de los Dardanelos frente al Imperio Otomano?",
     "options": [
-      "Benito Mussolini",
-      "Victor Manuel III",
-      "Galeazzo Ciano",
-      "Pietro Badoglio"
+      "Batalla de Caporetto",
+      "Campaña de Galípoli",
+      "Batalla de Verdún",
+      "Batalla del Marne"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 307,
-    "text": "¿Qué término alemán definía la estrategia de 'guerra relámpago'?",
+    "text": "¿Qué estadista fundó la República de Turquía en 1923 tras la disolución del Imperio Otomano?",
     "options": [
-      "Blitzkrieg",
-      "Kriegsmarine",
-      "Luftwaffe",
-      "Panzerlied"
+      "Mustafa Kemal Atatürk",
+      "Mehmed VI",
+      "İsmet İnönü",
+      "Enver Pachá"
     ],
     "answerIndex": 0
   },
   {
     "id": 308,
-    "text": "¿Qué cumbre de 1945 reunió a Churchill, Roosevelt y Stalin?",
+    "text": "¿Qué organismo internacional fue creado en 1919 tras la Primera Guerra Mundial como precursor de la ONU?",
     "options": [
-      "Conferencia de Yalta",
-      "Conferencia de Potsdam",
-      "Conferencia de Teherán",
-      "Conferencia de Casablanca"
+      "Comunidad Europea",
+      "Pacto de Varsovia",
+      "Consejo de Europa",
+      "Sociedad de las Naciones"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 309,
-    "text": "¿En qué año se produjo la toma de Berlín por el Ejército Rojo?",
+    "text": "¿En qué año se produjo el crac bursátil de Wall Street que dio inicio a la Gran Depresión?",
     "options": [
-      "1945",
-      "1944",
-      "1946",
-      "1943"
+      "1924",
+      "1929",
+      "1921",
+      "1933"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 310,
-    "text": "¿Qué pacto de no agresión se firmó entre Hitler y Stalin en 1939?",
+    "text": "¿Qué presidente estadounidense impulsó el programa económico del 'New Deal' para combatir la Gran Depresión?",
     "options": [
-      "Pacto Molotov-Ribbentrop",
-      "Pacto de Acero",
-      "Pacto Antikomintern",
-      "Pacto Tripartito"
+      "Woodrow Wilson",
+      "Herbert Hoover",
+      "Franklin D. Roosevelt",
+      "Harry S. Truman"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 311,
-    "text": "¿En qué año cayó el Muro de Berlín?",
+    "text": "¿Entre qué años se libró la Guerra Civil Española?",
     "options": [
-      "1989",
-      "1991",
-      "1975",
-      "1985"
+      "1939 - 1945",
+      "1936 - 1939",
+      "1934 - 1937",
+      "1931 - 1936"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 312,
-    "text": "¿En qué año se disolvió la Unión Soviética (URSS)?",
+    "text": "¿Qué ciudad vasca fue bombardeada en abril de 1937 inspirando un célebre cuadro de Pablo Picasso?",
     "options": [
-      "1991",
-      "1989",
-      "1995",
-      "1980"
+      "Pamplona",
+      "Bilbao",
+      "San Sebastián",
+      "Guernica"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 313,
-    "text": "¿Qué conflicto enfrentó a EE.UU. y la URSS entre 1947 y 1991?",
+    "text": "¿En qué año asumió Adolf Hitler el cargo de canciller de Alemania?",
     "options": [
-      "Guerra Fría",
-      "Guerra de los Cien Años",
-      "Guerra de Secesión",
-      "Guerra del Golfo"
+      "1939",
+      "1936",
+      "1933",
+      "1929"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 314,
-    "text": "¿En qué año ocurrió la Crisis de los Misiles en Cuba?",
+    "text": "¿Qué acuerdo de septiembre de 1938 cedió los Sudetes de Checoslovaquia a la Alemania nazi?",
     "options": [
-      "1962",
-      "1959",
-      "1965",
-      "1970"
+      "Acuerdos de Múnich",
+      "Pacto de Acero",
+      "Tratado de Locarno",
+      "Pacto Briand-Kellogg"
     ],
     "answerIndex": 0
   },
   {
     "id": 315,
-    "text": "¿Entre qué años se libró la Guerra de Corea?",
+    "text": "¿Qué evacuación masiva de soldados aliados tuvo lugar en las playas de Francia entre mayo y junio de 1940?",
     "options": [
-      "1950 - 1953",
-      "1945 - 1948",
-      "1960 - 1963",
-      "1970 - 1973"
+      "Desembarco de Salerno",
+      "Retirada de Narvik",
+      "Evacuación de Dunkerque",
+      "Operación Market Garden"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 316,
-    "text": "¿En qué año finalizó la Guerra de Vietnam?",
+    "text": "¿Cómo se llamó la campaña aérea de 1940 en la que la RAF defendió el Reino Unido de la Luftwaffe?",
     "options": [
-      "1975",
-      "1968",
-      "1972",
-      "1980"
+      "Batalla de Creta",
+      "Batalla de Inglaterra",
+      "Batalla del Atlántico",
+      "Operación León Marino"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 317,
-    "text": "¿Qué líder soviético introdujo la Perestroika y la Glásnost?",
+    "text": "¿Qué batalla de 1942 en Egipto frenó el avance del Afrika Korps alemán hacia el Canal de Suez?",
     "options": [
-      "Mijaíl Gorbachov",
-      "Nikita Jruschov",
-      "Leonid Brézhnev",
-      "Boris Yeltsin"
+      "Batalla de Kasserine",
+      "Batalla de Túnez",
+      "Batalla de Tobruk",
+      "Batalla de El Alamein"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 318,
-    "text": "¿En qué año llegó el hombre a la Luna con la misión Apolo 11?",
+    "text": "¿Qué enfrentamiento de julio de 1943 en la URSS es considerado la mayor batalla de tanques de la historia?",
     "options": [
-      "1969",
-      "1971",
-      "1965",
-      "1959"
+      "Batalla de Kursk",
+      "Batalla de Berlín",
+      "Batalla de Stalingrado",
+      "Batalla de Moscú"
     ],
     "answerIndex": 0
   },
   {
     "id": 319,
-    "text": "¿Quién fue el primer ser humano en viajar al espacio en 1961?",
+    "text": "¿Qué matemático británico desempeñó un papel clave en el descifrado del código alemán Enigma en Bletchley Park?",
     "options": [
-      "Yuri Gagarin",
-      "Neil Armstrong",
-      "Alan Shepard",
-      "John Glenn"
+      "Kurt Gödel",
+      "Claude Shannon",
+      "John von Neumann",
+      "Alan Turing"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 320,
-    "text": "¿Qué satélite ruso lanzado en 1957 inició la Era Espacial?",
+    "text": "¿Qué proyecto secreto estadounidense desarrolló las primeras bombas atómicas durante la Segunda Guerra Mundial?",
     "options": [
-      "Sputnik 1",
-      "Vostok 1",
-      "Explorer 1",
-      "Soyuz 1"
+      "Proyecto Apolo",
+      "Proyecto Ultra",
+      "Proyecto Manhattan",
+      "Proyecto Paperclip"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 321,
-    "text": "¿En qué año se creó la alianza OTAN?",
+    "text": "¿Qué físico dirigió el laboratorio de Los Álamos dentro del Proyecto Manhattan?",
     "options": [
-      "1949",
-      "1945",
-      "1955",
-      "1960"
+      "J. Robert Oppenheimer",
+      "Enrico Fermi",
+      "Niels Bohr",
+      "Richard Feynman"
     ],
     "answerIndex": 0
   },
   {
     "id": 322,
-    "text": "¿En qué año ocurrió el desastre nuclear de Chernóbil?",
+    "text": "¿Qué presidente de Estados Unidos autorizó el lanzamiento de las bombas atómicas sobre Japón en 1945?",
     "options": [
-      "1986",
-      "1979",
-      "1990",
-      "1982"
+      "Dwight D. Eisenhower",
+      "Harry S. Truman",
+      "Franklin D. Roosevelt",
+      "Herbert Hoover"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 323,
-    "text": "¿En qué año se inició la Revolución Francesa?",
+    "text": "¿En qué fecha exacta se produjo el Día D, desembarco aliado en Normandía?",
     "options": [
-      "1789",
-      "1799",
-      "1776",
-      "1812"
+      "6 de junio de 1944",
+      "7 de diciembre de 1941",
+      "2 de septiembre de 1945",
+      "8 de mayo de 1945"
     ],
     "answerIndex": 0
   },
   {
     "id": 324,
-    "text": "¿Qué prisión fue tomada el 14 de julio de 1789 en París?",
+    "text": "¿En qué fecha se celebró el Día de la Victoria en Europa (rendición incondicional alemana en 1945)?",
     "options": [
-      "La Bastilla",
-      "La Conciergerie",
-      "Château d'If",
-      "El Louvre"
+      "30 de abril de 1945",
+      "11 de noviembre de 1945",
+      "15 de agosto de 1945",
+      "8 de mayo de 1945"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 325,
-    "text": "¿Quién fue el rey francés ejecutado en 1793 durante la Revolución?",
+    "text": "¿Qué acorazado estadounidense fue el escenario de la firma formal de la rendición de Japón el 2 de septiembre de 1945?",
     "options": [
-      "Luis XVI",
-      "Luis XIV",
-      "Luis XV",
-      "Carlos X"
+      "USS Yorktown",
+      "USS Missouri",
+      "USS Enterprise",
+      "USS Arizona"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 326,
-    "text": "¿Qué militar francés se autocoronó emperador en 1804?",
+    "text": "¿Qué juicios internacionales de 1945-1946 procesaron a los principales dirigentes del régimen nazi?",
     "options": [
-      "Napoleón Bonaparte",
-      "Charles de Gaulle",
-      "Mariscal Ney",
-      "Robespierre"
+      "Juicios de Tokio",
+      "Tribunal de La Haya",
+      "Juicios de Núremberg",
+      "Procesos de Moscú"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 327,
-    "text": "¿En qué batalla de 1815 fue derrotado definitivamente Napoleón?",
+    "text": "¿Qué ciudad alemana fue el nombre de la conferencia de julio-agosto de 1945 entre Truman, Stalin y Churchill/Attlee?",
     "options": [
-      "Batalla de Waterloo",
-      "Batalla de Leipzig",
-      "Batalla de Austerlitz",
-      "Batalla de Borodino"
+      "Yalta",
+      "Potsdam",
+      "Casablanca",
+      "Teherán"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 328,
-    "text": "¿En qué año se firmó la Declaración de Independencia de EE.UU.?",
+    "text": "¿Qué líder de la Resistencia francesa encabezó la Francia Libre durante la Segunda Guerra Mundial?",
     "options": [
-      "1776",
-      "1789",
-      "1804",
-      "1750"
+      "Jean Moulin",
+      "Philippe Pétain",
+      "Georges Clemenceau",
+      "Charles de Gaulle"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 329,
-    "text": "¿Quién fue el primer presidente de los Estados Unidos?",
+    "text": "¿Qué líder mexicano lideró la División del Norte durante la Revolución Mexicana?",
     "options": [
-      "George Washington",
-      "Thomas Jefferson",
-      "Benjamin Franklin",
-      "John Adams"
+      "Venustiano Carranza",
+      "Álvaro Obregón",
+      "Pancho Villa",
+      "Emiliano Zapata"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 330,
-    "text": "¿Qué presidente de EE.UU. abolió la esclavitud en 1863?",
+    "text": "¿Qué caudillo agrario mexicano proclamó el Plan de Ayala bajo el lema 'Tierra y Libertad'?",
     "options": [
-      "Abraham Lincoln",
-      "Ulysses S. Grant",
-      "Andrew Jackson",
-      "Theodore Roosevelt"
+      "Emiliano Zapata",
+      "Lázaro Cárdenas",
+      "Pancho Villa",
+      "Porfirio Díaz"
     ],
     "answerIndex": 0
   },
   {
     "id": 331,
-    "text": "¿En qué año cayó el Imperio Romano de Occidente?",
+    "text": "¿Qué guerra de 1932 a 1935 enfrentó a Bolivia y Paraguay por una extensa región fronteriza?",
     "options": [
-      "476 d.C.",
-      "1453 d.C.",
-      "395 d.C.",
-      "800 d.C."
+      "Guerra del Acre",
+      "Guerra de la Triple Alianza",
+      "Guerra del Chaco",
+      "Guerra del Pacífico"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 332,
-    "text": "¿En qué año cayó Constantinopla en manos de los otomanos?",
+    "text": "¿Qué aviador estadounidense realizó en 1927 el primer vuelo solitario sin escalas a través del Atlántico?",
     "options": [
-      "1453",
-      "1492",
-      "1204",
-      "1350"
+      "Amelia Earhart",
+      "Charles Lindbergh",
+      "Howard Hughes",
+      "Orville Wright"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 333,
-    "text": "¿En qué año llegó Cristóbal Colón a América?",
+    "text": "¿Qué aviadora estadounidense fue la primera mujer en cruzar en solitario el océano Atlántico en 1932?",
     "options": [
-      "1492",
-      "1488",
-      "1500",
-      "1519"
+      "Valentina Tereshkova",
+      "Jacqueline Cochran",
+      "Bessie Coleman",
+      "Amelia Earhart"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 334,
-    "text": "¿Qué conquistador español encabezó la caída del Imperio Azteca?",
+    "text": "¿En qué año logró la India su independencia del Imperio Británico?",
     "options": [
-      "Hernán Cortés",
-      "Francisco Pizarro",
-      "Diego de Almagro",
-      "Vasco Núñez"
+      "1947",
+      "1950",
+      "1945",
+      "1942"
     ],
     "answerIndex": 0
   },
   {
     "id": 335,
-    "text": "¿Qué conquistador español lideró la conquista del Imperio Inca?",
+    "text": "¿Qué líder indio impulsó la independencia mediante la resistencia pacífica y la desobediencia civil?",
     "options": [
-      "Francisco Pizarro",
-      "Hernán Cortés",
-      "Pedro de Valdivia",
-      "Gonzalo Jiménez"
+      "Subhas Chandra Bose",
+      "Muhammad Ali Jinnah",
+      "Jawaharlal Nehru",
+      "Mahatma Gandhi"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 336,
-    "text": "¿Quién completó la primera circunnavegación del globo en 1522?",
+    "text": "¿Quién fue el primer primer ministro de la India independiente en 1947?",
     "options": [
-      "Juan Sebastián Elcano",
-      "Fernando de Magallanes",
-      "Vasco da Gama",
-      "Amerigo Vespucci"
+      "Sardar Patel",
+      "Mahatma Gandhi",
+      "Jawaharlal Nehru",
+      "Indira Gandhi"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 337,
-    "text": "¿Quién pintó la Gioconda y la Última Cena durante el Renacimiento?",
+    "text": "¿En qué año se proclamó la creación del Estado de Israel?",
     "options": [
-      "Leonardo da Vinci",
-      "Miguel Ángel",
-      "Rafael Sanzio",
-      "Botticelli"
+      "1948",
+      "1967",
+      "1956",
+      "1945"
     ],
     "answerIndex": 0
   },
   {
     "id": 338,
-    "text": "¿En qué año se fundó la Organización de las Naciones Unidas (ONU)?",
+    "text": "¿En qué año proclamó Mao Zedong la fundación de la República Popular China?",
     "options": [
       "1945",
-      "1919",
-      "1950",
-      "1939"
+      "1949",
+      "1953",
+      "1937"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 339,
-    "text": "¿Quién construyó el famoso monumento Taj Mahal en la India?",
+    "text": "¿Qué plan económico estadounidense de 1948 financió la reconstrucción de Europa Occidental tras la SGM?",
     "options": [
-      "Shah Jahan",
-      "Akbar el Grande",
-      "Babur",
-      "Aurangzeb"
+      "Plan Marshall",
+      "Plan Dawes",
+      "Plan Molotov",
+      "Alianza para el Progreso"
     ],
     "answerIndex": 0
   },
   {
     "id": 340,
-    "text": "¿Qué reina gobernó el Reino Unido durante 63 años en el siglo XIX?",
+    "text": "¿Qué operación aliada de 1948-1949 abasteció por aire a Berlín Occidental durante el bloqueo soviético?",
     "options": [
-      "Reina Victoria",
-      "Reina Isabel I",
-      "Reina Ana",
-      "Reina María I"
+      "Operación Cóndor",
+      "Operación Overlord",
+      "Operación Valkiria",
+      "Puente Aéreo de Berlín"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 341,
-    "text": "¿Quién redactó las 95 Tesis de la Reforma Protestante en 1517?",
+    "text": "¿Qué alianza militar liderada por la URSS se fundó en 1955 en respuesta a la OTAN?",
     "options": [
-      "Martín Lutero",
-      "Juan Calvino",
-      "Enrique VIII",
-      "Ulrico Zwinglio"
+      "SEATO",
+      "Pacto de Varsovia",
+      "COMECON",
+      "Pacto de Bagdad"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 342,
-    "text": "¿Qué guerra duró de 1337 a 1453 entre Inglaterra y Francia?",
+    "text": "¿En qué año se construyó el Muro de Berlín dividiendo la ciudad en dos sectores?",
     "options": [
-      "Guerra de los Cien Años",
-      "Guerra de los Treinta Años",
-      "Guerra de las Rosas",
-      "Guerra de los 7 Años"
+      "1968",
+      "1949",
+      "1961",
+      "1956"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 343,
-    "text": "¿Qué heroína francesa lideró a las tropas en el Sitio de Orleans en 1429?",
+    "text": "¿En qué año triunfó la Revolución Cubana encabezada por Fidel Castro?",
     "options": [
-      "Juana de Arco",
-      "María Antonieta",
-      "Eleonor de Aquitania",
-      "Catalina de Médici"
+      "1965",
+      "1959",
+      "1962",
+      "1953"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 344,
-    "text": "¿Qué imperio construyó la ciudadela amurallada de Machu Picchu?",
+    "text": "¿Qué fallida invasión de exiliados cubanos apoyados por EE.UU. ocurrió en abril de 1961?",
     "options": [
-      "Imperio Inca",
-      "Imperio Azteca",
-      "Cultura Maya",
-      "Cultura Moche"
+      "Crisis de los Misiles",
+      "Asalto al Cuartel Moncada",
+      "Operación Mangosta",
+      "Invasión de Bahía de Cochinos"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 345,
-    "text": "¿Qué gran epidemia redujo un tercio de Europa en el siglo XIV?",
+    "text": "¿En qué año fue asesinado el presidente estadounidense John F. Kennedy en Dallas?",
     "options": [
-      "La Peste Negra",
-      "La Fiebre Amarilla",
-      "La Gripe Española",
-      "El Cólera"
+      "1961",
+      "1968",
+      "1963",
+      "1965"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 346,
-    "text": "¿En qué año comenzó la Revolución Mexicana?",
+    "text": "¿Qué líder de los derechos civiles pronunció el discurso 'Tengo un sueño' en Washington en 1963?",
     "options": [
-      "1910",
-      "1810",
-      "1920",
-      "1857"
+      "Martin Luther King Jr.",
+      "Rosa Parks",
+      "Malcolm X",
+      "Nelson Mandela"
     ],
     "answerIndex": 0
   },
   {
     "id": 347,
-    "text": "¿Quién fue conocido como 'El Libertador' de América del Sur?",
+    "text": "¿Qué activista afroamericana se negó a ceder su asiento en un autobús en Montgomery en 1955?",
     "options": [
-      "Simón Bolívar",
-      "José de San Martín",
-      "Bernardo O'Higgins",
-      "Sucre"
+      "Angela Davis",
+      "Coretta Scott King",
+      "Rosa Parks",
+      "Harriet Tubman"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 348,
-    "text": "¿En qué año proclamó Chile su independencia oficial?",
+    "text": "¿Qué movimiento reformista de Checoslovaquia en 1968 fue aplastado por tanques del Pacto de Varsovia?",
     "options": [
-      "1818",
-      "1810",
-      "1821",
-      "1808"
+      "La Revolución de Terciopelo",
+      "La Primavera de Praga",
+      "La Revolución Húngara",
+      "Solidaridad"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 349,
-    "text": "¿Qué batalla de 1824 selló la independencia del Perú y Sudamérica?",
+    "text": "¿Qué guerra árabe-israelí de junio de 1967 duró menos de una semana y modificó el mapa de Oriente Medio?",
     "options": [
-      "Batalla de Ayacucho",
-      "Batalla de Junín",
-      "Batalla de Maipú",
-      "Batalla de Boyacá"
+      "Guerra del Líbano",
+      "Crisis de Suez",
+      "Guerra de Yom Kipur",
+      "Guerra de los Seis Días"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 350,
-    "text": "¿Qué canal interoceánico fue inaugurado en agosto de 1914?",
+    "text": "¿Qué escándalo político de 1972-1974 provocó la renuncia del presidente estadounidense Richard Nixon?",
     "options": [
-      "Canal de Panamá",
-      "Canal de Suez",
-      "Canal de Kiel",
-      "Canal de Corinto"
+      "Escándalo Watergate",
+      "Escándalo Irán-Contra",
+      "Crisis de los Rehenes",
+      "Caso Teapot Dome"
     ],
     "answerIndex": 0
   },
   {
     "id": 351,
-    "text": "¿En qué año comenzó la Primera Guerra Mundial?",
+    "text": "¿Qué revolución de 1974 en Portugal puso fin a la dictadura del Estado Nuevo casi sin derramamiento de sangre?",
     "options": [
-      "1914",
-      "1918",
-      "1939",
-      "1912"
+      "Revolución de Terciopelo",
+      "Revolución de los Jazmines",
+      "Revolución Naranja",
+      "Revolución de los Claveles"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 352,
-    "text": "¿En qué año finalizó la Primera Guerra Mundial?",
+    "text": "¿Qué año marcó la Revolución Islámica en Irán que derrocó al sha Mohammad Reza Pahlaví?",
     "options": [
-      "1918",
-      "1914",
-      "1920",
-      "1917"
+      "1982",
+      "1973",
+      "1979",
+      "1989"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 353,
-    "text": "¿Qué evento detonó la Primera Guerra Mundial?",
+    "text": "¿Qué país invadió la Unión Soviética en diciembre de 1979 iniciando una guerra de diez años?",
     "options": [
-      "El asesinato del archiduque Francisco Fernando",
-      "La invasión de Polonia",
-      "El ataque a Pearl Harbor",
-      "El tratado de Versalles"
+      "Afganistán",
+      "Polonia",
+      "Irak",
+      "Irán"
     ],
     "answerIndex": 0
   },
   {
     "id": 354,
-    "text": "¿En qué ciudad ocurrió el asesinato del archiduque Francisco Fernando?",
+    "text": "¿Qué sindicato polaco liderado por Lech Wałęsa en 1980 impulsó la caída del comunismo en Polonia?",
     "options": [
-      "Sarajevo",
-      "Viena",
-      "Belgrado",
-      "Berlín"
+      "Frente Popular",
+      "Solidaridad (Solidarność)",
+      "Perestroika",
+      "Carta 77"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 355,
-    "text": "¿Qué imperio se disolvió tras la Primera Guerra Mundial?",
+    "text": "¿En qué año se libró la Guerra de las Malvinas entre Argentina y el Reino Unido?",
     "options": [
-      "Imperio Austro-Húngaro",
-      "Imperio Británico",
-      "Imperio Español",
-      "Imperio Japonés"
+      "1982",
+      "1989",
+      "1985",
+      "1978"
     ],
     "answerIndex": 0
   },
   {
     "id": 356,
-    "text": "¿Qué tratado oficializó el fin de la Primera Guerra Mundial?",
+    "text": "¿Qué primera ministra británica gobernó entre 1979 y 1990 y fue apodada la 'Dama de Hierro'?",
     "options": [
-      "Tratado de Versalles",
-      "Tratado de Tordesillas",
-      "Tratado de París",
-      "Tratado de Utrecht"
+      "Theresa May",
+      "Angela Merkel",
+      "Indira Gandhi",
+      "Margaret Thatcher"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 357,
-    "text": "¿En qué país se libró la sangrienta Batalla del Somme en 1916?",
+    "text": "¿Qué presidente chileno democráticamente elegido fue derrocado por el golpe de Estado de 1973?",
     "options": [
-      "Francia",
-      "Alemania",
-      "Bélgica",
-      "Rusia"
+      "Eduardo Frei Montalva",
+      "Salvador Allende",
+      "Jorge Alessandri",
+      "Patricio Aylwin"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 358,
-    "text": "¿Qué país entró a la Primera Guerra Mundial en 1917 a favor de los Aliados?",
+    "text": "¿Qué tratado de 1957 dio origen a la Comunidad Económica Europea, precursora de la Unión Europea?",
     "options": [
-      "Estados Unidos",
-      "Japón",
-      "España",
-      "Suiza"
+      "Tratado de Lisboa",
+      "Tratado de Maastricht",
+      "Tratado de Roma",
+      "Tratado de Schengen"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 359,
-    "text": "¿Qué tipo de combate caracterizó al Frente Occidental en la PGM?",
+    "text": "¿Qué país africano logró su independencia de Francia en 1962 tras una larga guerra de liberación?",
     "options": [
-      "Guerra de trincheras",
-      "Guerra relámpago",
-      "Guerra de guerrillas",
-      "Guerra naval masiva"
+      "Kenia",
+      "Argelia",
+      "Senegal",
+      "Marruecos"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 360,
-    "text": "¿En qué año se utilizó por primera vez el tanque de guerra en combate?",
+    "text": "¿Qué líder vietnamita encabezó la lucha por la independencia de Vietnam contra Francia y Estados Unidos?",
     "options": [
-      "1916",
-      "1914",
-      "1918",
-      "1922"
+      "Kim Il-sung",
+      "Pol Pot",
+      "Sukarno",
+      "Ho Chi Minh"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 361,
-    "text": "¿Qué zar gobernaba Rusia al inicio de la Primera Guerra Mundial?",
+    "text": "¿Qué batalla de 1954 marcó la derrota decisiva de Francia en la Guerra de Indochina?",
     "options": [
-      "Nicolás II",
-      "Alejandro III",
-      "Pedro el Grande",
-      "Iván IV"
+      "Caída de Saigón",
+      "Batalla de Huế",
+      "Batalla de Dien Bien Phu",
+      "Ofensiva del Tet"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 362,
-    "text": "¿En qué año ocurrió la Revolución Rusa durante la PGM?",
+    "text": "¿Qué sistema de segregación racial rigió oficialmente en Sudáfrica entre 1948 y principios de los años 90?",
     "options": [
-      "1917",
-      "1915",
-      "1919",
-      "1921"
+      "Apartheid",
+      "Jim Crow",
+      "Casta",
+      "Feudalismo"
     ],
     "answerIndex": 0
   },
   {
     "id": 363,
-    "text": "¿Quién fue el legendario aviador alemán apodado el 'Barón Rojo'?",
+    "text": "¿En qué año fue liberado Nelson Mandela tras 27 años de prisión en Sudáfrica?",
     "options": [
-      "Manfred von Richthofen",
-      "Hermann Göring",
-      "Erich Hartmann",
-      "Ernst Udet"
+      "1985",
+      "1989",
+      "1990",
+      "1994"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 364,
-    "text": "¿Qué famosa batalla naval enfrentó a Gran Bretaña y Alemania en 1916?",
+    "text": "¿En qué año se convirtió Nelson Mandela en el primer presidente negro de Sudáfrica?",
     "options": [
-      "Batalla de Jutlandia",
-      "Batalla de Trafalgar",
-      "Batalla de Midway",
-      "Batalla de Galípoli"
+      "1992",
+      "1994",
+      "1990",
+      "1996"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 365,
-    "text": "¿En qué fecha exacta se firmó el Armisticio de Compiègne en 1918?",
+    "text": "¿Qué revolución pacífica de noviembre de 1989 puso fin al régimen comunista en Checoslovaquia?",
     "options": [
-      "11 de noviembre",
-      "4 de julio",
-      "1 de enero",
-      "25 de diciembre"
+      "Revolución Húngara",
+      "Primavera Árabe",
+      "Revolución de los Claveles",
+      "Revolución de Terciopelo"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 366,
-    "text": "¿En qué año comenzó la Segunda Guerra Mundial?",
+    "text": "¿En qué fecha se oficializó la reunificación de Alemania Occidental y Alemania Oriental?",
     "options": [
-      "1939",
-      "1945",
-      "1914",
-      "1936"
+      "3 de octubre de 1990",
+      "1 de enero de 1993",
+      "9 de noviembre de 1989",
+      "25 de diciembre de 1991"
     ],
     "answerIndex": 0
   },
   {
     "id": 367,
-    "text": "¿En qué año concluyó la Segunda Guerra Mundial?",
+    "text": "¿Qué país fue invadido por Irak en agosto de 1990 desencadenando la Guerra del Golfo?",
     "options": [
-      "1945",
-      "1939",
-      "1948",
-      "1950"
+      "Siria",
+      "Arabia Saudita",
+      "Irán",
+      "Kuwait"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 368,
-    "text": "¿Qué país fue invadido por Alemania el 1 de septiembre de 1939?",
+    "text": "¿Qué organización internacional adoptó la Declaración Universal de los Derechos Humanos el 10 de diciembre de 1948?",
     "options": [
-      "Polonia",
-      "Francia",
-      "Rusia",
-      "Dinamarca"
+      "Sociedad de las Naciones",
+      "Consejo de Europa",
+      "Organización de las Naciones Unidas (ONU)",
+      "Amnistía Internacional"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 369,
-    "text": "¿En qué año ocurrió el ataque japonés a Pearl Harbor?",
+    "text": "¿Qué tratado de 1977 acordó la devolución gradual del Canal de Panamá a la soberanía panameña?",
     "options": [
-      "1941",
-      "1939",
-      "1944",
-      "1945"
+      "Tratados Torrijos-Carter",
+      "Tratado Hay-Bunau-Varilla",
+      "Acuerdos de Camp David",
+      "Tratado de Tlatelolco"
     ],
     "answerIndex": 0
   },
   {
     "id": 370,
-    "text": "¿Qué nombre clave tuvo el desembarco aliado en Normandía en 1944?",
+    "text": "¿Qué acuerdos de paz de 1978, mediados por Jimmy Carter, firmaron Egipto e Israel?",
     "options": [
-      "Operación Overlord",
-      "Operación Barbarroja",
-      "Operación Antropos",
-      "Operación Dragoon"
+      "Acuerdos de Dayton",
+      "Acuerdos de Camp David",
+      "Acuerdos de Oslo",
+      "Acuerdos de Ginebra"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 371,
-    "text": "¿Cómo se llamó la invasión alemana a la Unión Soviética en 1941?",
+    "text": "¿Qué líder chino impulsó las reformas económicas de apertura de China a finales de los años 70?",
     "options": [
-      "Operación Barbarroja",
-      "Operación Marita",
-      "Operación Félix",
-      "Operación Ciudadela"
+      "Deng Xiaoping",
+      "Zhou Enlai",
+      "Xi Jinping",
+      "Mao Zedong"
     ],
     "answerIndex": 0
   },
   {
     "id": 372,
-    "text": "¿En qué batalla de 1942 EE.UU. frenó la expansión naval japonesa en el Pacífico?",
+    "text": "¿Qué régimen totalitario liderado por Pol Pot gobernó Camboya entre 1975 y 1979?",
     "options": [
-      "Batalla de Midway",
-      "Batalla de Iwo Jima",
-      "Batalla del Mar del Coral",
-      "Batalla de Okinawa"
+      "Sendero Luminoso",
+      "El Viet Cong",
+      "El Kuomintang",
+      "Los Jemeres Rojos"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 373,
-    "text": "¿Qué batalla soviética de 1942-1943 marcó el giro decisivo de la SGM?",
+    "text": "¿Qué conferencia de 1955 en Indonesia dio impulso al Movimiento de Países No Alineados?",
     "options": [
-      "Batalla de Stalingrado",
-      "Batalla de Moscú",
-      "Batalla de Leningrado",
-      "Batalla de Kursk"
+      "Conferencia de Helsinki",
+      "Conferencia de Bandung",
+      "Conferencia de San Francisco",
+      "Conferencia de Bretton Woods"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 374,
-    "text": "¿Quién fue el Primer Ministro británico durante la mayor parte de la SGM?",
+    "text": "¿Qué perra soviética se convirtió en 1957 en el primer ser vivo en orbitar la Tierra a bordo del Sputnik 2?",
     "options": [
-      "Winston Churchill",
-      "Neville Chamberlain",
-      "Clement Attlee",
-      "Anthony Eden"
+      "Belka",
+      "Strelka",
+      "Laika",
+      "Ham"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 375,
-    "text": "¿En qué dos ciudades de Japón se arrojaron bombas atómicas en 1945?",
+    "text": "¿Quién fue la primera mujer en viajar al espacio en 1963 a bordo de la nave Vostok 6?",
     "options": [
-      "Hiroshima y Nagasaki",
-      "Tokio y Osaka",
-      "Kyoto y Yokohama",
-      "Kobe y Nagoya"
+      "Sally Ride",
+      "Valentina Tereshkova",
+      "Mae Jemison",
+      "Svetlana Savitskaya"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 376,
-    "text": "¿Quién fue el dictador fascista de Italia en la Segunda Guerra Mundial?",
+    "text": "¿Qué cosmonauta soviético realizó la primera caminata espacial de la historia en 1965?",
     "options": [
-      "Benito Mussolini",
-      "Victor Manuel III",
-      "Galeazzo Ciano",
-      "Pietro Badoglio"
+      "Guerman Titov",
+      "Yuri Gagarin",
+      "Vladímir Komarov",
+      "Alekséi Leónov"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 377,
-    "text": "¿Qué término alemán definía la estrategia de 'guerra relámpago'?",
+    "text": "¿Qué astronauta fue el segundo ser humano en pisar la Luna justo después de Neil Armstrong?",
     "options": [
-      "Blitzkrieg",
-      "Kriegsmarine",
-      "Luftwaffe",
-      "Panzerlied"
+      "Pete Conrad",
+      "Jim Lovell",
+      "Buzz Aldrin",
+      "Michael Collins"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 378,
-    "text": "¿Qué cumbre de 1945 reunió a Churchill, Roosevelt y Stalin?",
+    "text": "¿Qué misión de la NASA de 1970 sufrió una explosión en ruta a la Luna pero logró regresar sana y salva?",
     "options": [
-      "Conferencia de Yalta",
-      "Conferencia de Potsdam",
-      "Conferencia de Teherán",
-      "Conferencia de Casablanca"
+      "Apolo 13",
+      "Apolo 17",
+      "Apolo 12",
+      "Apolo 1"
     ],
     "answerIndex": 0
   },
   {
     "id": 379,
-    "text": "¿En qué año se produjo la toma de Berlín por el Ejército Rojo?",
+    "text": "¿En qué año se realizó la última misión tripulada a la Luna hasta la fecha, el Apolo 17?",
     "options": [
-      "1945",
-      "1944",
-      "1946",
-      "1943"
+      "1978",
+      "1975",
+      "1972",
+      "1969"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 380,
-    "text": "¿Qué pacto de no agresión se firmó entre Hitler y Stalin en 1939?",
+    "text": "¿Qué sonda de la NASA lanzada en 1977 se convirtió en el primer objeto humano en alcanzar el espacio interestelar?",
     "options": [
-      "Pacto Molotov-Ribbentrop",
-      "Pacto de Acero",
-      "Pacto Antikomintern",
-      "Pacto Tripartito"
+      "Pioneer 10",
+      "Voyager 1",
+      "New Horizons",
+      "Cassini"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 381,
-    "text": "¿En qué año cayó el Muro de Berlín?",
+    "text": "¿En qué año fue puesto en órbita el Telescopio Espacial Hubble?",
     "options": [
-      "1989",
-      "1991",
-      "1975",
-      "1985"
+      "1986",
+      "2001",
+      "1995",
+      "1990"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 382,
-    "text": "¿En qué año se disolvió la Unión Soviética (URSS)?",
+    "text": "¿En qué año se lanzó el primer módulo (Zaryá) de la Estación Espacial Internacional?",
     "options": [
-      "1991",
-      "1989",
-      "1995",
-      "1980"
+      "1998",
+      "2003",
+      "1990",
+      "1986"
     ],
     "answerIndex": 0
   },
   {
     "id": 383,
-    "text": "¿Qué conflicto enfrentó a EE.UU. y la URSS entre 1947 y 1991?",
+    "text": "¿Qué telescopio espacial infrarrojo lanzado en diciembre de 2021 sucedió al Hubble como observatorio principal?",
     "options": [
-      "Guerra Fría",
-      "Guerra de los Cien Años",
-      "Guerra de Secesión",
-      "Guerra del Golfo"
+      "Telescopio Kepler",
+      "Telescopio Chandra",
+      "Telescopio Spitzer",
+      "Telescopio Espacial James Webb"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 384,
-    "text": "¿En qué año ocurrió la Crisis de los Misiles en Cuba?",
+    "text": "¿Qué hermanos estadounidenses realizaron el primer vuelo controlado de un avión con motor en 1903?",
     "options": [
-      "1962",
-      "1959",
-      "1965",
-      "1970"
+      "Hermanos Curtiss",
+      "Hermanos Montgolfier",
+      "Hermanos Wright",
+      "Hermanos Lumière"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 385,
-    "text": "¿Entre qué años se libró la Guerra de Corea?",
+    "text": "¿Qué físico alemán publicó la teoría de la relatividad especial en 1905 y la general en 1915?",
     "options": [
-      "1950 - 1953",
-      "1945 - 1948",
-      "1960 - 1963",
-      "1970 - 1973"
+      "Albert Einstein",
+      "Werner Heisenberg",
+      "Niels Bohr",
+      "Max Planck"
     ],
     "answerIndex": 0
   },
   {
     "id": 386,
-    "text": "¿En qué año finalizó la Guerra de Vietnam?",
+    "text": "¿Qué científica polaco-francesa fue la primera persona en ganar dos Premios Nobel en distintas disciplinas científicas?",
     "options": [
-      "1975",
-      "1968",
-      "1972",
-      "1980"
+      "Rosalind Franklin",
+      "Marie Curie",
+      "Lise Meitner",
+      "Dorothy Hodgkin"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 387,
-    "text": "¿Qué líder soviético introdujo la Perestroika y la Glásnost?",
+    "text": "¿Qué bacteriólogo escocés descubrió la penicilina en 1928?",
     "options": [
-      "Mijaíl Gorbachov",
-      "Nikita Jruschov",
-      "Leonid Brézhnev",
-      "Boris Yeltsin"
+      "Alexander Fleming",
+      "Louis Pasteur",
+      "Jonas Salk",
+      "Robert Koch"
     ],
     "answerIndex": 0
   },
   {
     "id": 388,
-    "text": "¿En qué año llegó el hombre a la Luna con la misión Apolo 11?",
+    "text": "¿Qué biólogos describieron en 1953 la estructura de doble hélice del ADN con aportes clave de Rosalind Franklin?",
     "options": [
-      "1969",
-      "1971",
-      "1965",
-      "1959"
+      "Louis Pasteur y Robert Koch",
+      "Charles Darwin y Gregor Mendel",
+      "Linus Pauling y Erwin Schrödinger",
+      "James Watson y Francis Crick"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 389,
-    "text": "¿Quién fue el primer ser humano en viajar al espacio en 1961?",
+    "text": "¿Qué médico estadounidense desarrolló en 1955 la primera vacuna eficaz contra la poliomielitis?",
     "options": [
-      "Yuri Gagarin",
-      "Neil Armstrong",
-      "Alan Shepard",
-      "John Glenn"
+      "Albert Sabin",
+      "Jonas Salk",
+      "Alexander Fleming",
+      "Edward Jenner"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 390,
-    "text": "¿Qué satélite ruso lanzado en 1957 inició la Era Espacial?",
+    "text": "¿Qué cirujano sudafricano realizó el primer trasplante de corazón humano exitoso en 1967?",
     "options": [
-      "Sputnik 1",
-      "Vostok 1",
-      "Explorer 1",
-      "Soyuz 1"
+      "Michael DeBakey",
+      "René Favaloro",
+      "Christiaan Barnard",
+      "Joseph Murray"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 391,
-    "text": "¿En qué año se creó la alianza OTAN?",
+    "text": "¿Qué cardiocirujano argentino desarrolló en 1967 la técnica del bypass aortocoronario?",
     "options": [
-      "1949",
-      "1945",
-      "1955",
-      "1960"
+      "Luis Federico Leloir",
+      "René Favaloro",
+      "Bernardo Houssay",
+      "Christiaan Barnard"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 392,
-    "text": "¿En qué año ocurrió el desastre nuclear de Chernóbil?",
+    "text": "¿Qué científico británico inventó la World Wide Web en el CERN en 1989?",
     "options": [
-      "1986",
-      "1979",
-      "1990",
-      "1982"
+      "Vint Cerf",
+      "Alan Turing",
+      "Linus Torvalds",
+      "Tim Berners-Lee"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 393,
-    "text": "¿En qué año se inició la Revolución Francesa?",
+    "text": "¿Qué red militar y académica estadounidense creada en 1969 fue la precursora directa de Internet?",
     "options": [
-      "1789",
-      "1799",
-      "1776",
-      "1812"
+      "Ethernet",
+      "Minitel",
+      "ARPANET",
+      "Usenet"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 394,
-    "text": "¿Qué prisión fue tomada el 14 de julio de 1789 en París?",
+    "text": "¿Qué oveja nacida en Escocia en 1996 fue el primer mamífero clonado a partir de una célula adulta?",
     "options": [
-      "La Bastilla",
-      "La Conciergerie",
-      "Château d'If",
-      "El Louvre"
+      "Dolly",
+      "Polly",
+      "Molly",
+      "Daisy"
     ],
     "answerIndex": 0
   },
   {
     "id": 395,
-    "text": "¿Quién fue el rey francés ejecutado en 1793 durante la Revolución?",
+    "text": "¿En qué año se completó oficialmente la secuenciación principal del Proyecto Genoma Humano?",
     "options": [
-      "Luis XVI",
-      "Luis XIV",
-      "Luis XV",
-      "Carlos X"
+      "2010",
+      "1999",
+      "2003",
+      "1995"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 396,
-    "text": "¿Qué militar francés se autocoronó emperador en 1804?",
+    "text": "¿Qué partícula subatómica fue descubierta experimentalmente en el CERN en 2012?",
     "options": [
-      "Napoleón Bonaparte",
-      "Charles de Gaulle",
-      "Mariscal Ney",
-      "Robespierre"
+      "El neutrino",
+      "El bosón de Higgs",
+      "El quark cima",
+      "El positrón"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 397,
-    "text": "¿En qué batalla de 1815 fue derrotado definitivamente Napoleón?",
+    "text": "¿Qué científico italiano realizó la primera transmisión de radio transatlántica en 1901?",
     "options": [
-      "Batalla de Waterloo",
-      "Batalla de Leipzig",
-      "Batalla de Austerlitz",
-      "Batalla de Borodino"
+      "Heinrich Hertz",
+      "Thomas Edison",
+      "Nikola Tesla",
+      "Guglielmo Marconi"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 398,
-    "text": "¿En qué año se firmó la Declaración de Independencia de EE.UU.?",
+    "text": "¿Qué ingeniero serbio-estadounidense fue pionero en el desarrollo de la corriente alterna?",
     "options": [
-      "1776",
-      "1789",
-      "1804",
-      "1750"
+      "Nikola Tesla",
+      "Thomas Edison",
+      "George Westinghouse",
+      "Michael Faraday"
     ],
     "answerIndex": 0
   },
   {
     "id": 399,
-    "text": "¿Quién fue el primer presidente de los Estados Unidos?",
+    "text": "¿Qué dispositivo electrónico inventado en los Laboratorios Bell en 1947 revolucionó la informática moderna?",
     "options": [
-      "George Washington",
-      "Thomas Jefferson",
-      "Benjamin Franklin",
-      "John Adams"
+      "El tubo de vacío",
+      "La fibra óptica",
+      "El láser",
+      "El transistor"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 400,
-    "text": "¿Qué presidente de EE.UU. abolió la esclavitud en 1863?",
+    "text": "¿En qué año presentó Apple el primer iPhone, transformando la industria de los teléfonos inteligentes?",
     "options": [
-      "Abraham Lincoln",
-      "Ulysses S. Grant",
-      "Andrew Jackson",
-      "Theodore Roosevelt"
+      "2009",
+      "2004",
+      "2007",
+      "2001"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 401,
-    "text": "¿En qué año cayó el Imperio Romano de Occidente?",
+    "text": "¿Qué rover de la NASA aterrizó en Marte en febrero de 2021 llevando el helicóptero Ingenuity?",
     "options": [
-      "476 d.C.",
-      "1453 d.C.",
-      "395 d.C.",
-      "800 d.C."
+      "Perseverance",
+      "Opportunity",
+      "Sojourner",
+      "Curiosity"
     ],
     "answerIndex": 0
   },
   {
     "id": 402,
-    "text": "¿En qué año cayó Constantinopla en manos de los otomanos?",
+    "text": "¿En qué año se publicó la primera imagen directa de un agujero negro obtenida por el Event Horizon Telescope?",
     "options": [
-      "1453",
-      "1492",
-      "1204",
-      "1350"
+      "2012",
+      "2019",
+      "2015",
+      "2022"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 403,
-    "text": "¿En qué año llegó Cristóbal Colón a América?",
+    "text": "¿Qué astrónomo estadounidense demostró en la década de 1920 que el universo se está expandiendo?",
     "options": [
-      "1492",
-      "1488",
-      "1500",
-      "1519"
+      "Edwin Hubble",
+      "Georges Lemaître",
+      "Stephen Hawking",
+      "Carl Sagan"
     ],
     "answerIndex": 0
   },
   {
     "id": 404,
-    "text": "¿Qué conquistador español encabezó la caída del Imperio Azteca?",
+    "text": "¿En qué tratado de 1992 se fundó formalmente la Unión Europea y se sentaron las bases del euro?",
     "options": [
-      "Hernán Cortés",
-      "Francisco Pizarro",
-      "Diego de Almagro",
-      "Vasco Núñez"
+      "Tratado de Roma",
+      "Tratado de Niza",
+      "Tratado de Ámsterdam",
+      "Tratado de Maastricht"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 405,
-    "text": "¿Qué conquistador español lideró la conquista del Imperio Inca?",
+    "text": "¿En qué año entraron en circulación física los billetes y monedas de euro en 12 países europeos?",
     "options": [
-      "Francisco Pizarro",
-      "Hernán Cortés",
-      "Pedro de Valdivia",
-      "Gonzalo Jiménez"
+      "1999",
+      "2002",
+      "2005",
+      "1995"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 406,
-    "text": "¿Quién completó la primera circunnavegación del globo en 1522?",
+    "text": "¿En qué año se produjo el genocidio de Ruanda contra la población tutsi?",
     "options": [
-      "Juan Sebastián Elcano",
-      "Fernando de Magallanes",
-      "Vasco da Gama",
-      "Amerigo Vespucci"
+      "1998",
+      "1991",
+      "1994",
+      "1989"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 407,
-    "text": "¿Quién pintó la Gioconda y la Última Cena durante el Renacimiento?",
+    "text": "¿Qué acuerdos de 1995 pusieron fin a la Guerra de Bosnia en los Balcanes?",
     "options": [
-      "Leonardo da Vinci",
-      "Miguel Ángel",
-      "Rafael Sanzio",
-      "Botticelli"
+      "Acuerdos de Minsk",
+      "Acuerdos de Dayton",
+      "Tratado de Bucarest",
+      "Acuerdos de Oslo"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 408,
-    "text": "¿En qué año se fundó la Organización de las Naciones Unidas (ONU)?",
+    "text": "¿En qué año devolvió el Reino Unido la soberanía de Hong Kong a China?",
     "options": [
-      "1945",
-      "1919",
-      "1950",
-      "1939"
+      "2000",
+      "1999",
+      "1991",
+      "1997"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 409,
-    "text": "¿Quién construyó el famoso monumento Taj Mahal en la India?",
+    "text": "¿En qué fecha ocurrieron los atentados terroristas contra las Torres Gemelas y el Pentágono en EE.UU.?",
     "options": [
-      "Shah Jahan",
-      "Akbar el Grande",
-      "Babur",
-      "Aurangzeb"
+      "19 de abril de 1995",
+      "7 de julio de 2005",
+      "11 de septiembre de 2001",
+      "11 de marzo de 2004"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 410,
-    "text": "¿Qué reina gobernó el Reino Unido durante 63 años en el siglo XIX?",
+    "text": "¿En qué año comenzó la invasión liderada por Estados Unidos a Irak que derrocó a Sadam Huseín?",
     "options": [
-      "Reina Victoria",
-      "Reina Isabel I",
-      "Reina Ana",
-      "Reina María I"
+      "2003",
+      "2001",
+      "1991",
+      "2005"
     ],
     "answerIndex": 0
   },
   {
     "id": 411,
-    "text": "¿Quién redactó las 95 Tesis de la Reforma Protestante en 1517?",
+    "text": "¿Qué crisis financiera global estalló en 2008 tras el colapso de las hipotecas subprime y Lehman Brothers?",
     "options": [
-      "Martín Lutero",
-      "Juan Calvino",
-      "Enrique VIII",
-      "Ulrico Zwinglio"
+      "La Gran Depresión",
+      "La Crisis del Petróleo",
+      "La Gran Recesión",
+      "El Efecto Tequila"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 412,
-    "text": "¿Qué guerra duró de 1337 a 1453 entre Inglaterra y Francia?",
+    "text": "¿Quién se convirtió en 2009 en el primer presidente afroamericano de los Estados Unidos?",
     "options": [
-      "Guerra de los Cien Años",
-      "Guerra de los Treinta Años",
-      "Guerra de las Rosas",
-      "Guerra de los 7 Años"
+      "Jesse Jackson",
+      "Barack Obama",
+      "Colin Powell",
+      "Joe Biden"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 413,
-    "text": "¿Qué heroína francesa lideró a las tropas en el Sitio de Orleans en 1429?",
+    "text": "¿Qué ola de protestas prodemocráticas sacudió Túnez, Egipto y otros países del mundo árabe a partir de finales de 2010?",
     "options": [
-      "Juana de Arco",
-      "María Antonieta",
-      "Eleonor de Aquitania",
-      "Catalina de Médici"
+      "La Revolución Naranja",
+      "La Intifada",
+      "La Revolución Verde",
+      "La Primavera Árabe"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 414,
-    "text": "¿Qué imperio construyó la ciudadela amurallada de Machu Picchu?",
+    "text": "¿Qué desastre nuclear ocurrió en Japón en marzo de 2011 tras un terremoto y tsunami de magnitud 9,0?",
     "options": [
-      "Imperio Inca",
-      "Imperio Azteca",
-      "Cultura Maya",
-      "Cultura Moche"
+      "Accidente de Fukushima Daiichi",
+      "Accidente de Tokaimura",
+      "Accidente de Three Mile Island",
+      "Desastre de Chernóbil"
     ],
     "answerIndex": 0
   },
   {
     "id": 415,
-    "text": "¿Qué gran epidemia redujo un tercio de Europa en el siglo XIV?",
+    "text": "¿Qué acuerdo climático internacional adoptado en diciembre de 2015 busca limitar el calentamiento global?",
     "options": [
-      "La Peste Negra",
-      "La Fiebre Amarilla",
-      "La Gripe Española",
-      "El Cólera"
+      "Cumbre de Río",
+      "Protocolo de Montreal",
+      "Protocolo de Kioto",
+      "Acuerdo de París"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 416,
-    "text": "¿En qué año comenzó la Revolución Mexicana?",
+    "text": "¿En qué año votó el Reino Unido en referéndum a favor de salir de la Unión Europea (Brexit)?",
     "options": [
-      "1910",
-      "1810",
-      "1920",
-      "1857"
+      "2018",
+      "2020",
+      "2016",
+      "2014"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 417,
-    "text": "¿Quién fue conocido como 'El Libertador' de América del Sur?",
+    "text": "¿En qué año declaró la OMS como pandemia global la enfermedad COVID-19 causada por el SARS-CoV-2?",
     "options": [
-      "Simón Bolívar",
-      "José de San Martín",
-      "Bernardo O'Higgins",
-      "Sucre"
+      "2020",
+      "2019",
+      "2018",
+      "2021"
     ],
     "answerIndex": 0
   },
   {
     "id": 418,
-    "text": "¿En qué año proclamó Chile su independencia oficial?",
+    "text": "¿En qué año inició Rusia la invasión militar a gran escala de Ucrania?",
     "options": [
-      "1818",
-      "1810",
-      "1821",
-      "1808"
+      "2020",
+      "2022",
+      "2014",
+      "2023"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 419,
-    "text": "¿Qué batalla de 1824 selló la independencia del Perú y Sudamérica?",
+    "text": "¿Qué monarca británica falleció en septiembre de 2022 tras 70 años de reinado, el más largo del Reino Unido?",
     "options": [
-      "Batalla de Ayacucho",
-      "Batalla de Junín",
-      "Batalla de Maipú",
-      "Batalla de Boyacá"
+      "Isabel II",
+      "Isabel I",
+      "Jorge VI",
+      "Victoria"
     ],
     "answerIndex": 0
   },
   {
     "id": 420,
-    "text": "¿Qué canal interoceánico fue inaugurado en agosto de 1914?",
+    "text": "¿En qué país se celebró la primera Copa Mundial de Fútbol de la FIFA en 1930?",
     "options": [
-      "Canal de Panamá",
-      "Canal de Suez",
-      "Canal de Kiel",
-      "Canal de Corinto"
+      "Argentina",
+      "Brasil",
+      "Italia",
+      "Uruguay"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 421,
-    "text": "¿En qué año comenzó la Primera Guerra Mundial?",
+    "text": "¿Qué selección ganó la primera Copa Mundial de Fútbol en 1930?",
     "options": [
-      "1914",
-      "1918",
-      "1939",
-      "1912"
+      "Italia",
+      "Uruguay",
+      "Brasil",
+      "Argentina"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 422,
-    "text": "¿En qué año finalizó la Primera Guerra Mundial?",
+    "text": "¿Qué atleta afroamericano ganó cuatro medallas de oro en los Juegos Olímpicos de Berlín 1936?",
     "options": [
-      "1918",
-      "1914",
-      "1920",
-      "1917"
+      "Carl Lewis",
+      "Usain Bolt",
+      "Jesse Owens",
+      "Jim Thorpe"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 423,
-    "text": "¿Qué evento detonó la Primera Guerra Mundial?",
+    "text": "¿Qué futbolista brasileño ganó tres Copas del Mundo (1958, 1962 y 1970)?",
     "options": [
-      "El asesinato del archiduque Francisco Fernando",
-      "La invasión de Polonia",
-      "El ataque a Pearl Harbor",
-      "El tratado de Versalles"
+      "Garrincha",
+      "Pelé",
+      "Zico",
+      "Ronaldo"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 424,
-    "text": "¿En qué ciudad ocurrió el asesinato del archiduque Francisco Fernando?",
+    "text": "¿En qué Mundial de Fútbol marcó Diego Maradona la 'Mano de Dios' y el 'Gol del Siglo' contra Inglaterra?",
     "options": [
-      "Sarajevo",
-      "Viena",
-      "Belgrado",
-      "Berlín"
+      "España 1982",
+      "Argentina 1978",
+      "Italia 1990",
+      "México 1986"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 425,
-    "text": "¿Qué imperio se disolvió tras la Primera Guerra Mundial?",
+    "text": "¿Qué selección ganó la Copa Mundial de Fútbol de Catar 2022?",
     "options": [
-      "Imperio Austro-Húngaro",
-      "Imperio Británico",
-      "Imperio Español",
-      "Imperio Japonés"
+      "Brasil",
+      "Croacia",
+      "Argentina",
+      "Francia"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 426,
-    "text": "¿Qué tratado oficializó el fin de la Primera Guerra Mundial?",
+    "text": "¿Qué cineastas franceses realizaron en 1895 la primera proyección pública comercial de cine en París?",
     "options": [
-      "Tratado de Versalles",
-      "Tratado de Tordesillas",
-      "Tratado de París",
-      "Tratado de Utrecht"
+      "Hermanos Lumière",
+      "Hermanos Warner",
+      "Georges Méliès",
+      "Thomas Edison"
     ],
     "answerIndex": 0
   },
   {
     "id": 427,
-    "text": "¿En qué país se libró la sangrienta Batalla del Somme en 1916?",
+    "text": "¿Qué banda británica de rock formada en Liverpool revolucionó la música popular en la década de 1960?",
     "options": [
-      "Francia",
-      "Alemania",
-      "Bélgica",
-      "Rusia"
+      "Pink Floyd",
+      "Queen",
+      "The Beatles",
+      "The Rolling Stones"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 428,
-    "text": "¿Qué país entró a la Primera Guerra Mundial en 1917 a favor de los Aliados?",
+    "text": "¿Qué festival de música celebrado en agosto de 1969 en Nueva York se convirtió en símbolo de la contracultura?",
     "options": [
-      "Estados Unidos",
-      "Japón",
-      "España",
-      "Suiza"
+      "Festival de Monterey",
+      "Festival de Woodstock",
+      "Live Aid",
+      "Glastonbury"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 429,
-    "text": "¿Qué tipo de combate caracterizó al Frente Occidental en la PGM?",
+    "text": "¿Qué concierto benéfico global organizado en 1985 por Bob Geldof recaudó fondos contra la hambruna en Etiopía?",
     "options": [
-      "Guerra de trincheras",
-      "Guerra relámpago",
-      "Guerra de guerrillas",
-      "Guerra naval masiva"
+      "Woodstock",
+      "We Are the World",
+      "Farm Aid",
+      "Live Aid"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 430,
-    "text": "¿En qué año se utilizó por primera vez el tanque de guerra en combate?",
+    "text": "¿Qué escritor colombiano ganó el Premio Nobel de Literatura en 1982 por obras como 'Cien años de soledad'?",
     "options": [
-      "1916",
-      "1914",
-      "1918",
-      "1922"
+      "Gabriel García Márquez",
+      "Pablo Neruda",
+      "Mario Vargas Llosa",
+      "Octavio Paz"
     ],
     "answerIndex": 0
   },
   {
     "id": 431,
-    "text": "¿Qué zar gobernaba Rusia al inicio de la Primera Guerra Mundial?",
+    "text": "¿Qué poetisa chilena fue la primera persona latinoamericana en recibir el Premio Nobel de Literatura en 1945?",
     "options": [
-      "Nicolás II",
-      "Alejandro III",
-      "Pedro el Grande",
-      "Iván IV"
+      "Alfonsina Storni",
+      "Juana de Ibarbourou",
+      "Pablo Neruda",
+      "Gabriela Mistral"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 432,
-    "text": "¿En qué año ocurrió la Revolución Rusa durante la PGM?",
+    "text": "¿Qué artista mexicana del siglo XX es célebre mundialmente por sus autorretratos y su vínculo con el surrealismo?",
     "options": [
-      "1917",
-      "1915",
-      "1919",
-      "1921"
+      "Tarsila do Amaral",
+      "Remedios Varo",
+      "Frida Kahlo",
+      "Leonora Carrington"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 433,
-    "text": "¿Quién fue el legendario aviador alemán apodado el 'Barón Rojo'?",
+    "text": "¿Qué joven activista paquistaní recibió el Premio Nobel de la Paz en 2014 por su defensa de la educación femenina?",
     "options": [
-      "Manfred von Richthofen",
-      "Hermann Göring",
-      "Erich Hartmann",
-      "Ernst Udet"
+      "Malala Yousafzai",
+      "Shirin Ebadi",
+      "Rigoberta Menchú",
+      "Greta Thunberg"
     ],
     "answerIndex": 0
   },
   {
     "id": 434,
-    "text": "¿Qué famosa batalla naval enfrentó a Gran Bretaña y Alemania en 1916?",
+    "text": "¿Qué líder indígena guatemalteca recibió el Premio Nobel de la Paz en 1992?",
     "options": [
-      "Batalla de Jutlandia",
-      "Batalla de Trafalgar",
-      "Batalla de Midway",
-      "Batalla de Galípoli"
+      "Berta Cáceres",
+      "Rigoberta Menchú",
+      "Frida Kahlo",
+      "Violeta Chamorro"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 435,
-    "text": "¿En qué fecha exacta se firmó el Armisticio de Compiègne en 1918?",
+    "text": "¿Qué tratado de 1994 creó el Tratado de Libre Comercio de América del Norte (TLCAN) entre México, EE.UU. y Canadá?",
     "options": [
-      "11 de noviembre",
-      "4 de julio",
-      "1 de enero",
-      "25 de diciembre"
+      "NAFTA / TLCAN",
+      "Mercosur",
+      "ALCA",
+      "Alianza del Pacífico"
     ],
     "answerIndex": 0
   },
   {
     "id": 436,
-    "text": "¿En qué año comenzó la Segunda Guerra Mundial?",
+    "text": "¿En qué año se inauguró la ampliación del Canal de Panamá con un tercer juego de esclusas?",
     "options": [
-      "1939",
-      "1945",
-      "1914",
-      "1936"
+      "2014",
+      "2010",
+      "2019",
+      "2016"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 437,
-    "text": "¿En qué año concluyó la Segunda Guerra Mundial?",
+    "text": "¿Qué país fue sede de los primeros Juegos Olímpicos celebrados en Sudamérica en 2016?",
     "options": [
-      "1945",
-      "1939",
-      "1948",
-      "1950"
+      "Chile (Santiago)",
+      "Brasil (Río de Janeiro)",
+      "Colombia (Bogotá)",
+      "Argentina (Buenos Aires)"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 438,
-    "text": "¿Qué país fue invadido por Alemania el 1 de septiembre de 1939?",
+    "text": "¿Qué enciclopedia colaborativa en línea fue lanzada en enero de 2001 por Jimmy Wales y Larry Sanger?",
     "options": [
-      "Polonia",
-      "Francia",
-      "Rusia",
-      "Dinamarca"
+      "Wikileaks",
+      "Encarta",
+      "Wikipedia",
+      "Britannica"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 439,
-    "text": "¿En qué año ocurrió el ataque japonés a Pearl Harbor?",
+    "text": "¿En qué año se celebraron en Pekín los primeros Juegos Olímpicos organizados por China?",
     "options": [
-      "1941",
-      "1939",
-      "1944",
-      "1945"
+      "2016",
+      "2008",
+      "2012",
+      "2004"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 440,
-    "text": "¿Qué nombre clave tuvo el desembarco aliado en Normandía en 1944?",
+    "text": "¿Qué líder religioso argentino fue elegido en 2013 como el primer papa latinoamericano de la historia?",
     "options": [
-      "Operación Overlord",
-      "Operación Barbarroja",
-      "Operación Antropos",
-      "Operación Dragoon"
+      "Papa Benedicto XVI",
+      "Papa Juan Pablo II",
+      "Papa Juan XXIII",
+      "Papa Francisco (Jorge Mario Bergoglio)"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 441,
-    "text": "¿Cómo se llamó la invasión alemana a la Unión Soviética en 1941?",
+    "text": "¿En qué ciudad se negoció durante cuatro años el acuerdo de paz de 2016 entre el gobierno de Colombia y las FARC?",
     "options": [
-      "Operación Barbarroja",
-      "Operación Marita",
-      "Operación Félix",
-      "Operación Ciudadela"
+      "Caracas",
+      "Ciudad de Panamá",
+      "La Habana",
+      "Lima"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 442,
-    "text": "¿En qué batalla de 1942 EE.UU. frenó la expansión naval japonesa en el Pacífico?",
+    "text": "¿Qué plataforma de videos fundada en 2005 transformó el consumo audiovisual global en Internet?",
     "options": [
-      "Batalla de Midway",
-      "Batalla de Iwo Jima",
-      "Batalla del Mar del Coral",
-      "Batalla de Okinawa"
+      "YouTube",
+      "Twitch",
+      "Vimeo",
+      "Dailymotion"
     ],
     "answerIndex": 0
   },
   {
     "id": 443,
-    "text": "¿Qué batalla soviética de 1942-1943 marcó el giro decisivo de la SGM?",
+    "text": "¿Qué emperador romano ordenó construir en el siglo II d.C. la gran muralla defensiva que cruza el norte de Inglaterra?",
     "options": [
-      "Batalla de Stalingrado",
-      "Batalla de Moscú",
-      "Batalla de Leningrado",
-      "Batalla de Kursk"
+      "Marco Aurelio",
+      "Septimio Severo",
+      "Adriano",
+      "Trajano"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 444,
-    "text": "¿Quién fue el Primer Ministro británico durante la mayor parte de la SGM?",
+    "text": "¿Qué país inauguró en 2010 el Burj Khalifa en Dubái, el edificio más alto del mundo?",
     "options": [
-      "Winston Churchill",
-      "Neville Chamberlain",
-      "Clement Attlee",
-      "Anthony Eden"
+      "Singapur",
+      "Emiratos Árabes Unidos",
+      "Catar",
+      "Arabia Saudita"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 445,
-    "text": "¿En qué dos ciudades de Japón se arrojaron bombas atómicas en 1945?",
+    "text": "¿Qué ciudad de Brasil, diseñada por Lúcio Costa y Oscar Niemeyer, fue inaugurada como nueva capital en 1960?",
     "options": [
-      "Hiroshima y Nagasaki",
-      "Tokio y Osaka",
-      "Kyoto y Yokohama",
-      "Kobe y Nagoya"
+      "Belo Horizonte",
+      "São Paulo",
+      "Río de Janeiro",
+      "Brasilia"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 446,
-    "text": "¿Quién fue el dictador fascista de Italia en la Segunda Guerra Mundial?",
+    "text": "¿Qué mariscal venezolano, héroe de Ayacucho, fue el primer presidente constitucional de Bolivia en 1826?",
     "options": [
-      "Benito Mussolini",
-      "Victor Manuel III",
-      "Galeazzo Ciano",
-      "Pietro Badoglio"
+      "Antonio José de Sucre",
+      "Andrés de Santa Cruz",
+      "Pedro Domingo Murillo",
+      "Simón Rodríguez"
     ],
     "answerIndex": 0
   },
   {
     "id": 447,
-    "text": "¿Qué término alemán definía la estrategia de 'guerra relámpago'?",
+    "text": "¿Qué famoso explorador noruego fue el primero en alcanzar el Polo Sur en diciembre de 1911?",
     "options": [
-      "Blitzkrieg",
-      "Kriegsmarine",
-      "Luftwaffe",
-      "Panzerlied"
+      "Robert Falcon Scott",
+      "Fridtjof Nansen",
+      "Ernest Shackleton",
+      "Roald Amundsen"
     ],
-    "answerIndex": 0
+    "answerIndex": 3
   },
   {
     "id": 448,
-    "text": "¿Qué cumbre de 1945 reunió a Churchill, Roosevelt y Stalin?",
+    "text": "¿Qué montañeros lograron la primera ascensión confirmada a la cima del Monte Everest en mayo de 1953?",
     "options": [
-      "Conferencia de Yalta",
-      "Conferencia de Potsdam",
-      "Conferencia de Teherán",
-      "Conferencia de Casablanca"
+      "Reinhold Messner y Peter Habeler",
+      "George Mallory y Andrew Irvine",
+      "Edmund Hillary y Tenzing Norgay",
+      "Maurice Herzog y Louis Lachenal"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 449,
-    "text": "¿En qué año se produjo la toma de Berlín por el Ejército Rojo?",
+    "text": "¿Qué líder de Ghana condujo a su país en 1957 a ser la primera nación del África subsahariana en independizarse del dominio colonial europeo?",
     "options": [
-      "1945",
-      "1944",
-      "1946",
-      "1943"
+      "Kwame Nkrumah",
+      "Patrice Lumumba",
+      "Julius Nyerere",
+      "Jomo Kenyatta"
     ],
     "answerIndex": 0
   },
   {
     "id": 450,
-    "text": "¿Qué pacto de no agresión se firmó entre Hitler y Stalin en 1939?",
+    "text": "¿En qué año se firmó el Tratado Antártico que reservó la Antártida exclusivamente para fines pacíficos y científicos?",
     "options": [
-      "Pacto Molotov-Ribbentrop",
-      "Pacto de Acero",
-      "Pacto Antikomintern",
-      "Pacto Tripartito"
+      "1985",
+      "1959",
+      "1945",
+      "1972"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   }
 ];
