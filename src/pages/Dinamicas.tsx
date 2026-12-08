@@ -16,6 +16,10 @@ const DinamicaCardVertical: React.FC<{ item: any, style?: React.CSSProperties }>
     };
 
     const isFinalizado = item.estado === 'terminado' || item.estado === 'finalizado';
+    const safeTitle = typeof item.titulo === 'string' ? item.titulo.slice(0, 140) : '';
+    const safeDesc = typeof item.descripcion === 'string'
+        ? (item.descripcion.length > 320 ? `${item.descripcion.slice(0, 320)}...` : item.descripcion)
+        : '';
 
     return (
         <div className="dinamica-card-vertical" style={style}>
@@ -23,8 +27,13 @@ const DinamicaCardVertical: React.FC<{ item: any, style?: React.CSSProperties }>
                 {item.imagen ? (
                     <img
                         src={getImageUrl(item.imagen)}
-                        alt={item.titulo}
-                        onError={(e) => (e.currentTarget.src = `${import.meta.env.VITE_R2_BASE_URL}/logo.png`)}
+                        alt={safeTitle}
+                        loading="lazy"
+                        onError={(e) => {
+                            if (e.currentTarget.dataset.fallbackApplied) return;
+                            e.currentTarget.dataset.fallbackApplied = '1';
+                            e.currentTarget.src = resolveAssetUrl('/Logo_2.png');
+                        }}
                     />
                 ) : (
                     <div className="dinamica-card-image-fallback">
@@ -34,8 +43,8 @@ const DinamicaCardVertical: React.FC<{ item: any, style?: React.CSSProperties }>
             </div>
             <div className="dinamica-card-body">
                 <div>
-                    <h3 className="dinamica-card-title">{item.titulo}</h3>
-                    <p className="dinamica-card-desc">{item.descripcion || ''}</p>
+                    <h3 className="dinamica-card-title">{safeTitle}</h3>
+                    <p className="dinamica-card-desc">{safeDesc}</p>
                 </div>
                 <div className="dinamica-card-footer">
                     <div style={{ minWidth: 0, overflow: 'hidden' }}>
@@ -200,7 +209,7 @@ const Dinamicas: React.FC = () => {
 
             const { data, error } = await supabase
                 .from('content_items')
-                .select('*')
+                .select('id,tipo,titulo,slug,descripcion,fecha,fecha_fin,imagen,estado,created_at')
                 .in('tipo', ['evento', 'sorteo'])
                 .order('created_at', { ascending: false });
 

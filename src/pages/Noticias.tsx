@@ -30,32 +30,60 @@ const Noticias = () => {
     }, [activeCategory]);
 
     useEffect(() => {
-        const fetchData = async () => {
+        let isMounted = true;
+
+        const fetchNews = async () => {
             try {
                 setLoading(true);
-                // 1. Obtener noticias exclusivamente desde WordPress
-                const wpPosts = await getWordPressNews({ perPage: 100 });
-                setPosts(wpPosts || []);
+                // Carga rápida inicial (20 noticias, ~1s o instantáneo desde caché)
+                const initialPosts = await getWordPressNews({ perPage: 20 });
+                if (!isMounted) return;
+                setPosts(initialPosts || []);
+                setLoading(false);
 
-                // 2. Obtener sorteos y eventos activos para el sidebar en vivo directamente desde Supabase
-                const [{ data: sorteosData }, { data: eventosData }] = await Promise.all([
-                    supabase.from('content_items').select('*').eq('tipo', 'sorteo').eq('estado', 'activo').order('created_at', { ascending: false }).limit(2),
-                    supabase.from('content_items').select('*').eq('tipo', 'evento').eq('estado', 'activo').order('created_at', { ascending: false }).limit(2)
-                ]);
-
-                setSideItems({
-                    sorteos: sorteosData || [],
-                    eventos: eventosData || []
-                });
+                // Cargar el resto del historial en segundo plano sin bloquear la pantalla
+                if (initialPosts && initialPosts.length >= 20) {
+                    const allPosts = await getWordPressNews({ perPage: 100 });
+                    if (isMounted && allPosts && allPosts.length > initialPosts.length) {
+                        setPosts(allPosts);
+                    }
+                }
             } catch (error) {
                 console.error('Error fetching news content:', error);
-                setPosts([]);
-            } finally {
-                setLoading(false);
+                if (isMounted) {
+                    setPosts([]);
+                    setLoading(false);
+                }
             }
         };
 
-        fetchData();
+        const fetchSidebar = async () => {
+            try {
+                // Solo columnas livianas necesarias para el sidebar (nunca select('*'))
+                const sidebarCols = 'id,tipo,titulo,slug,imagen,estado,created_at';
+                const [{ data: sorteosData }, { data: eventosData }] = await Promise.all([
+                    supabase.from('content_items').select(sidebarCols).eq('tipo', 'sorteo').eq('estado', 'activo').order('created_at', { ascending: false }).limit(2),
+                    supabase.from('content_items').select(sidebarCols).eq('tipo', 'evento').eq('estado', 'activo').order('created_at', { ascending: false }).limit(2)
+                ]);
+
+                if (isMounted) {
+                    setSideItems({
+                        sorteos: sorteosData || [],
+                        eventos: eventosData || []
+                    });
+                }
+            } catch (error) {
+                console.error('Error fetching sidebar items:', error);
+            }
+        };
+
+        // Ejecutar Noticias y Sidebar en paralelo e independientes
+        fetchNews();
+        fetchSidebar();
+
+        return () => {
+            isMounted = false;
+        };
     }, []);
 
     const formatDate = (dateStr: string) => {
