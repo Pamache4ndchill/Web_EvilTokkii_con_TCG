@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import AnalyticsTracker from './components/AnalyticsTracker';
+import ChristmasOverlay from './components/ChristmasOverlay';
 import Home from './pages/Home';
 import Dinamicas from './pages/Dinamicas';
 import Sobre from './pages/Sobre';
@@ -48,6 +49,7 @@ const App: React.FC = () => {
 
         <Footer />
       </div>
+      <ChristmasOverlay />
     </Router>
   );
 };
