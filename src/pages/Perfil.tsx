@@ -359,34 +359,47 @@ export default function Perfil() {
         throw new Error('Error al descontar tus puntos. Inténtalo de nuevo.');
       }
 
-      // 3. Acreditar +qty sobres en TCG Supabase (user_packs)
+      // 3. Acreditar +qty sobres en TCG Supabase vía RPC seguro (increment_user_pack)
       try {
-        const { data: existingPack } = await supabaseTcg
-          .from('user_packs')
-          .select('id, quantity')
-          .eq('user_id', tcgUserId)
-          .eq('pack_type', offer.type)
-          .maybeSingle();
+        const { error: rpcErr } = await supabaseTcg.rpc('increment_user_pack', {
+          p_user_id: tcgUserId,
+          p_pack_type: offer.type,
+          p_quantity: qty,
+        });
 
-        if (existingPack) {
-          const { error: updErr } = await supabaseTcg
-            .from('user_packs')
-            .update({
-              quantity: Number(existingPack.quantity || 0) + qty,
-              updated_at: new Date().toISOString(),
-            })
-            .eq('id', existingPack.id);
-          if (updErr) throw updErr;
-        } else {
-          const { error: insErr } = await supabaseTcg
-            .from('user_packs')
-            .insert({
-              user_id: tcgUserId,
-              pack_type: offer.type,
-              quantity: qty,
-              updated_at: new Date().toISOString(),
-            });
-          if (insErr) throw insErr;
+        if (rpcErr) {
+          // Fallback solo si el RPC aún no fue ejecutado en Supabase TCG
+          if (rpcErr.code === '42883' || rpcErr.code === 'PGRST202') {
+            const { data: existingPack } = await supabaseTcg
+              .from('user_packs')
+              .select('id, quantity')
+              .eq('user_id', tcgUserId)
+              .eq('pack_type', offer.type)
+              .maybeSingle();
+
+            if (existingPack) {
+              const { error: updErr } = await supabaseTcg
+                .from('user_packs')
+                .update({
+                  quantity: Number(existingPack.quantity || 0) + qty,
+                  updated_at: new Date().toISOString(),
+                })
+                .eq('id', existingPack.id);
+              if (updErr) throw updErr;
+            } else {
+              const { error: insErr } = await supabaseTcg
+                .from('user_packs')
+                .insert({
+                  user_id: tcgUserId,
+                  pack_type: offer.type,
+                  quantity: qty,
+                  updated_at: new Date().toISOString(),
+                });
+              if (insErr) throw insErr;
+            }
+          } else {
+            throw rpcErr;
+          }
         }
       } catch (tcgErr) {
         // Reembolso automático si falla la entrega del sobre en TCG
