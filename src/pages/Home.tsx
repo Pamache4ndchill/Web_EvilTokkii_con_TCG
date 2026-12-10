@@ -152,6 +152,7 @@ const Home: React.FC = () => {
             const { data, error } = await supabaseMinigames
                 .from('profiles')
                 .select('id, username, avatar_url, points, role')
+                .gt('points', 0)
                 .order('points', { ascending: false })
                 .limit(10);
             if (!error && data) {

@@ -1,8 +1,8 @@
 import { resolveAssetUrl } from '../utils/assets';
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { Sparkles, Volume2, VolumeX, ChevronLeft } from 'lucide-react';
+import { Sparkles, Volume2, VolumeX, ChevronLeft, Flame, Gift, ExternalLink, CheckCircle2, Lock } from 'lucide-react';
 import md5 from 'blueimp-md5';
-import { supabaseMinigames as supabase } from '../lib/supabase';
+import { supabaseMinigames as supabase, supabaseTcg } from '../lib/supabase';
 import { checkAndRotateMonthlyLeaderboard } from '../utils/monthlyRotation';
 import { OVERWATCH_QUESTIONS } from '../data/OverwatchQuestions';
 import { GAMES_QUESTIONS } from '../data/GamesQuestions';
@@ -38,6 +38,31 @@ type QuizType = typeof QUIZ_TYPES[number];
 
 const DAILY_CHALLENGE_TYPES: QuizType[] = [...QUIZ_TYPES];
 const DAILY_QUIZ_BLOCK_SIZE = 15;
+const STREAK_DAILY_GOAL = 5; // 5 minijuegos diarios para activar/mantener la racha
+const DAILY_FULL_BONUS_POINTS = 50; // Bonus extra por completar los 11/11 minijuegos en el día
+const DAILY_BET_LIMIT = 10; // Límite diario de jugadas en Ruleta y Mayor o Menor
+const TCG_OPEN_URL = `${(import.meta.env.VITE_TCG_URL || 'https://tcg.eviltokkii.online').replace(/\/$/, '')}/AbrirSobre`;
+
+const STREAK_MILESTONE_POINTS: Record<number, number> = {
+  3: 25,
+  7: 75,
+  14: 150,
+  21: 200,
+  30: 400,
+};
+
+const STREAK_PACK_MILESTONES = [
+  { days: 7, packs: 1, key: 'streak_pack_7', label: '7 Días' },
+  { days: 14, packs: 1, key: 'streak_pack_14', label: '14 Días' },
+  { days: 21, packs: 1, key: 'streak_pack_21', label: '21 Días' },
+  { days: 30, packs: 2, key: 'streak_pack_30', label: '30 Días' },
+] as const;
+
+const getDailyStreakRewardPoints = (streakDays: number): number => {
+  const base = Math.min(50, 10 + Math.max(0, streakDays - 1) * 5);
+  const milestoneBonus = STREAK_MILESTONE_POINTS[streakDays] || 0;
+  return base + milestoneBonus;
+};
 
 const GAME_NAMES: Record<string, string> = {
   overwatch: 'Overwatch Quiz',
@@ -236,8 +261,16 @@ export default function Minijuegos() {
   // User state
   const [userId, setUserId] = useState<string | null>(null);
   const [username, setUsername] = useState<string | null>(null);
+  const [userTwitchId, setUserTwitchId] = useState<string | null>(null);
   const [completionsToday, setCompletionsToday] = useState<string[]>([]);
-  const [streakAwardInfo, setStreakAwardInfo] = useState<{ show: boolean; days: number; points: number } | null>(null);
+  const [userStreak, setUserStreak] = useState<number>(0);
+  const [streakCompletedToday, setStreakCompletedToday] = useState<boolean>(false);
+  const [claimedStreakPacks, setClaimedStreakPacks] = useState<string[]>([]);
+  const [claimingMilestoneKey, setClaimingMilestoneKey] = useState<string | null>(null);
+  const [streakClaimMsg, setStreakClaimMsg] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+  const [ruletaPlaysToday, setRuletaPlaysToday] = useState<number>(0);
+  const [mmPlaysToday, setMmPlaysToday] = useState<number>(0);
+  const [streakAwardInfo, setStreakAwardInfo] = useState<{ show: boolean; days: number; points: number; extraNote?: string } | null>(null);
   const [showExitConfirm, setShowExitConfirm] = useState<boolean>(false);
   const [abandonedQuizInfo, setAbandonedQuizInfo] = useState<string | null>(null);
   const isExitingRef = useRef<boolean>(false);
@@ -259,17 +292,49 @@ export default function Minijuegos() {
 
   const fetchUserPoints = useCallback(async () => {
     if (!userId) {
-      setUserPoints(1000); // Puntos de prueba locales si no hay sesión iniciada
+      setUserPoints(0);
+      setUserStreak(0);
+      setStreakCompletedToday(false);
+      setClaimedStreakPacks([]);
       return;
     }
     const { data } = await supabase
       .from('profiles')
-      .select('points')
+      .select('points, current_streak, last_streak_date')
       .eq('id', userId)
       .single();
     if (data) {
-      setUserPoints(data.points ?? 1000);
+      setUserPoints(data.points ?? 0);
+      const today = new Date();
+      const todayStr = getLocalDateStr(today);
+      const yesterday = new Date(today);
+      yesterday.setDate(today.getDate() - 1);
+      const yesterdayStr = getLocalDateStr(yesterday);
+      const lastDate = data.last_streak_date ? String(data.last_streak_date).slice(0, 10) : '';
+      const isStreakAlive = lastDate === todayStr || lastDate === yesterdayStr;
+      setUserStreak(isStreakAlive ? Number(data.current_streak || 0) : 0);
+      setStreakCompletedToday(lastDate === todayStr);
     }
+
+    const now = new Date();
+    const monthAnchor = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-01`;
+    const { data: claimedRows } = await supabase
+      .from('user_quiz_completions')
+      .select('quiz_type')
+      .eq('user_id', userId)
+      .eq('completed_date', monthAnchor)
+      .in('quiz_type', STREAK_PACK_MILESTONES.map(m => m.key));
+    if (claimedRows) {
+      setClaimedStreakPacks(claimedRows.map((r: any) => r.quiz_type));
+    }
+
+    const todayKey = getLocalDateStr();
+    try {
+      const savedRuleta = parseInt(localStorage.getItem(`tokkii_ruleta_plays_${userId}_${todayKey}`) || '0', 10);
+      const savedMm = parseInt(localStorage.getItem(`tokkii_mm_plays_${userId}_${todayKey}`) || '0', 10);
+      setRuletaPlaysToday(isNaN(savedRuleta) ? 0 : savedRuleta);
+      setMmPlaysToday(isNaN(savedMm) ? 0 : savedMm);
+    } catch {}
   }, [userId]);
 
   // Scoreboard & Daily Stats States
@@ -292,10 +357,11 @@ export default function Minijuegos() {
     } catch (e) {
       console.error("Monthly rotation check error:", e);
     }
-    // 1. Fetch general leaderboard (all profiles ordered by points)
+    // 1. Fetch general leaderboard (only profiles with points > 0, ordered by points)
     const { data: boardData } = await supabase
       .from('profiles')
       .select('id, username, avatar_url, points, role')
+      .gt('points', 0)
       .order('points', { ascending: false });
 
     if (boardData) {
@@ -310,12 +376,16 @@ export default function Minijuegos() {
       .eq('completed_date', todayStr);
 
     if (completionsTodayData) {
-      const minigamesCompletedToday = completionsTodayData.length;
+      // Filtrar solo minijuegos reales (excluir registros internos de bonus/hitos de racha)
+      const realGameCompletions = completionsTodayData.filter(
+        (c: any) => (DAILY_CHALLENGE_TYPES as readonly string[]).includes(c.quiz_type) || c.quiz_type === 'ruleta' || c.quiz_type === 'mayor_menor'
+      );
+      const minigamesCompletedToday = realGameCompletions.length;
       const pointsToday = completionsTodayData.reduce((acc, curr) => acc + (curr.score || 0), 0);
 
       // Calculate most popular minigame today
       const gameCounts: Record<string, number> = {};
-      completionsTodayData.forEach((c) => {
+      realGameCompletions.forEach((c: any) => {
         gameCounts[c.quiz_type] = (gameCounts[c.quiz_type] || 0) + 1;
       });
 
@@ -399,39 +469,37 @@ export default function Minijuegos() {
 
   const triggerStreakAward = async () => {
     if (!userId) return;
-    
-    // Fetch profile to get current streak, last streak date, and points
+
     const { data: profile, error } = await supabase
       .from('profiles')
       .select('points, current_streak, last_streak_date')
       .eq('id', userId)
       .single();
-      
+
     if (error || !profile) return;
-    
+
     const todayStr = getLocalDateStr();
-    
-    // Prevent double streak awards on the same day
     if (profile.last_streak_date === todayStr) {
+      setStreakCompletedToday(true);
       return;
     }
-    
+
     let newStreak = 1;
     if (profile.last_streak_date) {
       const today = new Date();
       const yesterday = new Date(today);
       yesterday.setDate(yesterday.getDate() - 1);
       const yesterdayStr = getLocalDateStr(yesterday);
-      
+
       if (profile.last_streak_date === yesterdayStr) {
-        newStreak = profile.current_streak + 1;
+        newStreak = Number(profile.current_streak || 0) + 1;
       }
     }
-    
-    // Streak reward formula: 3 base + 1 point per consecutive day after the first (e.g. 1st=3, 2nd=4, 3rd=5)
-    const streakReward = 3 + (newStreak - 1);
-    
-    // Update profile in database
+
+    // Recompensa diaria escalada: +10 base + 5 por día consecutivo (tope +50/día) + bonus por hito (3, 7, 14, 21, 30)
+    const streakReward = getDailyStreakRewardPoints(newStreak);
+    const packMilestone = STREAK_PACK_MILESTONES.find(m => m.days === newStreak);
+
     const { error: updateError } = await supabase
       .from('profiles')
       .update({
@@ -440,17 +508,147 @@ export default function Minijuegos() {
         last_streak_date: todayStr
       })
       .eq('id', userId);
-      
+
     if (!updateError) {
+      setUserStreak(newStreak);
+      setStreakCompletedToday(true);
+      setUserPoints((profile.points || 0) + streakReward);
       window.dispatchEvent(new Event('points-updated'));
     }
-      
-    // Set popup state to show modal to user
+
     setStreakAwardInfo({
       show: true,
       days: newStreak,
-      points: streakReward
+      points: streakReward,
+      extraNote: packMilestone
+        ? `🎁 ¡Desbloqueaste ${packMilestone.packs} ${packMilestone.packs === 1 ? 'Sobre' : 'Sobres'} de 3 Cartas TCG! Reclámalo en el panel de racha.`
+        : STREAK_MILESTONE_POINTS[newStreak]
+        ? `✨ Incluye bonus especial de hito (+${STREAK_MILESTONE_POINTS[newStreak]} pts).`
+        : undefined
     });
+  };
+
+  const triggerDailyFullBonus = async () => {
+    if (!userId) return;
+    const todayStr = getLocalDateStr();
+    const { error: insErr } = await supabase
+      .from('user_quiz_completions')
+      .insert({
+        user_id: userId,
+        quiz_type: 'daily_full_bonus',
+        score: DAILY_FULL_BONUS_POINTS,
+        completed_date: todayStr
+      });
+
+    if (insErr) return; // Ya cobró el pleno diario hoy
+
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('points')
+      .eq('id', userId)
+      .single();
+
+    if (profile) {
+      const nextPts = (profile.points || 0) + DAILY_FULL_BONUS_POINTS;
+      await supabase.from('profiles').update({ points: nextPts }).eq('id', userId);
+      setUserPoints(nextPts);
+      window.dispatchEvent(new Event('points-updated'));
+      setStreakClaimMsg({
+        type: 'success',
+        text: `🏆 ¡PLENO DIARIO (11/11)! Ganaste +${DAILY_FULL_BONUS_POINTS} puntos extra.`
+      });
+    }
+  };
+
+  const handleClaimStreakPack = async (milestone: typeof STREAK_PACK_MILESTONES[number]) => {
+    if (!userId || claimingMilestoneKey) return;
+    if (userStreak < milestone.days) return;
+    if (claimedStreakPacks.includes(milestone.key)) return;
+
+    setClaimingMilestoneKey(milestone.key);
+    setStreakClaimMsg(null);
+
+    try {
+      // 1. Buscar cuenta vinculada en Supabase TCG
+      let tcgUserId: string | null = null;
+      if (userTwitchId) {
+        const { data: byTwitch } = await supabaseTcg
+          .from('profiles')
+          .select('id')
+          .eq('twitch_id', String(userTwitchId))
+          .maybeSingle();
+        if (byTwitch?.id) tcgUserId = byTwitch.id;
+      }
+      if (!tcgUserId && username) {
+        const { data: byName } = await supabaseTcg
+          .from('profiles')
+          .select('id')
+          .ilike('username', username.trim().toLowerCase())
+          .maybeSingle();
+        if (byName?.id) tcgUserId = byName.id;
+      }
+
+      if (!tcgUserId) {
+        setStreakClaimMsg({
+          type: 'error',
+          text: 'Primero inicia sesión una vez con Twitch en el Visor TCG (tcg.eviltokkii.online) para vincular tu inventario y poder recibir el sobre.'
+        });
+        return;
+      }
+
+      // 2. Registrar reclamo mensual único en user_quiz_completions para evitar doble cobro
+      const now = new Date();
+      const monthAnchor = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-01`;
+      const { error: lockErr } = await supabase
+        .from('user_quiz_completions')
+        .insert({
+          user_id: userId,
+          quiz_type: milestone.key,
+          score: 0,
+          completed_date: monthAnchor
+        });
+
+      if (lockErr) {
+        if ((lockErr as any).code === '23505') {
+          setClaimedStreakPacks(prev => prev.includes(milestone.key) ? prev : [...prev, milestone.key]);
+          setStreakClaimMsg({ type: 'error', text: 'Ya reclamaste este premio de racha este mes.' });
+          return;
+        }
+        throw lockErr;
+      }
+
+      // 3. Acreditar sobre(s) de 3 cartas vía RPC seguro increment_user_pack
+      const { error: rpcErr } = await supabaseTcg.rpc('increment_user_pack', {
+        p_user_id: tcgUserId,
+        p_pack_type: 'pack_3',
+        p_quantity: milestone.packs
+      });
+
+      if (rpcErr) {
+        // Revertir lock si falla la entrega en TCG
+        await supabase
+          .from('user_quiz_completions')
+          .delete()
+          .eq('user_id', userId)
+          .eq('quiz_type', milestone.key)
+          .eq('completed_date', monthAnchor);
+        throw rpcErr;
+      }
+
+      setClaimedStreakPacks(prev => [...prev, milestone.key]);
+      setStreakClaimMsg({
+        type: 'success',
+        text: `🎁 ¡Reclamado! Se ${milestone.packs === 1 ? 'acreditó 1 Sobre' : `acreditaron ${milestone.packs} Sobres`} de 3 Cartas en tu cuenta del Visor TCG por tu racha de ${milestone.days} días.`
+      });
+    } catch (err: any) {
+      console.error('Error reclamando sobre por racha:', err);
+      setStreakClaimMsg({
+        type: 'error',
+        text: err?.message || 'No se pudo reclamar el sobre. Inténtalo nuevamente.'
+      });
+    } finally {
+      setClaimingMilestoneKey(null);
+    }
   };
 
   useEffect(() => {
@@ -459,8 +657,10 @@ export default function Minijuegos() {
       if (session?.user) {
         const name = session.user.user_metadata?.preferred_username || session.user.user_metadata?.name || session.user.user_metadata?.full_name || '';
         setUsername(name);
+        setUserTwitchId(session.user.user_metadata?.provider_id || session.user.user_metadata?.sub || null);
       } else {
         setUsername(null);
+        setUserTwitchId(null);
       }
     });
 
@@ -468,6 +668,8 @@ export default function Minijuegos() {
       setUserId(session?.user?.id ?? null);
       if (session?.user) {
         const name = session.user.user_metadata?.preferred_username || session.user.user_metadata?.name || session.user.user_metadata?.full_name || '';
+        setUsername(name);
+        setUserTwitchId(session.user.user_metadata?.provider_id || session.user.user_metadata?.sub || null);
         setUsername(name);
       } else {
         setUsername(null);
@@ -697,8 +899,12 @@ useEffect(() => {
 
     setCompletionsToday(prev => {
       const nextCompletions = prev.includes(gameType) ? prev : [...prev, gameType];
-      if (DAILY_CHALLENGE_TYPES.every(req => nextCompletions.includes(req))) {
+      const dailyCompletedCount = DAILY_CHALLENGE_TYPES.filter(req => nextCompletions.includes(req)).length;
+      if (dailyCompletedCount >= STREAK_DAILY_GOAL) {
         triggerStreakAward();
+      }
+      if (dailyCompletedCount >= DAILY_CHALLENGE_TYPES.length) {
+        triggerDailyFullBonus();
       }
       return nextCompletions;
     });
@@ -1148,34 +1354,61 @@ useEffect(() => {
 
   const spinRuleta = async () => {
     if (isRuletaSpinning || !userId || userPoints < betAmount) return;
+    if (ruletaPlaysToday >= DAILY_BET_LIMIT) {
+      alert(`Has alcanzado el límite diario de ${DAILY_BET_LIMIT} giros en la Ruleta. ¡Vuelve mañana!`);
+      return;
+    }
+
+    // Verificar saldo fresco en Supabase antes de girar (evita doble gasto en múltiples pestañas)
+    const { data: freshProfile, error: freshErr } = await supabase
+      .from('profiles')
+      .select('points')
+      .eq('id', userId)
+      .single();
+
+    if (freshErr || !freshProfile) {
+      alert('No se pudo verificar tu saldo actual. Intenta nuevamente.');
+      return;
+    }
+
+    const realPoints = Number(freshProfile.points || 0);
+    if (realPoints < betAmount) {
+      setUserPoints(realPoints);
+      alert(`Saldo insuficiente. Tienes ${realPoints} puntos.`);
+      return;
+    }
+
+    const nextPlays = ruletaPlaysToday + 1;
+    setRuletaPlaysToday(nextPlays);
+    try {
+      localStorage.setItem(`tokkii_ruleta_plays_${userId}_${getLocalDateStr()}`, String(nextPlays));
+    } catch {}
 
     setIsRuletaSpinning(true);
     setRuletaResult(null);
 
-    // Deduct bet amount visually and in DB in real-time
-    setUserPoints(prev => {
-      const nextPts = Math.max(0, prev - betAmount);
-      // Dispatch immediate event for Navbar real-time display
-      window.dispatchEvent(new CustomEvent('points-updated', { detail: { points: nextPts } }));
-      return nextPts;
-    });
+    // Descuento visual inmediato
+    const afterBetPts = Math.max(0, realPoints - betAmount);
+    setUserPoints(afterBetPts);
+    window.dispatchEvent(new CustomEvent('points-updated', { detail: { points: afterBetPts } }));
 
+    // Probabilidades balanceadas (mantiene emoción de jackpots sin permitir farmeo infinito a 10 pts)
     const rand = Math.random() * 100;
     let targetType = 'pierde';
 
-    if (rand < 0.5) {
+    if (rand < 0.1) {
       targetType = 'flat_1500';
-    } else if (rand < 2.0) {
+    } else if (rand < 0.5) {
       targetType = 'flat_500';
-    } else if (rand < 4.5) {
+    } else if (rand < 1.3) {
       targetType = 'flat_300';
-    } else if (rand < 9.5) {
+    } else if (rand < 3.5) {
       targetType = 'flat_100';
-    } else if (rand < 14.0) {
+    } else if (rand < 7.0) {
       targetType = 'x5';
-    } else if (rand < 30.0) {
+    } else if (rand < 25.0) {
       targetType = 'x2';
-    } else if (rand < 50.0) {
+    } else if (rand < 47.0) {
       targetType = 'x1';
     } else {
       targetType = 'pierde';
@@ -1200,30 +1433,22 @@ useEffect(() => {
     if (sector.type === 'x1') finalWinAmount = betAmount;
     else if (sector.type === 'x2') finalWinAmount = betAmount * 2;
     else if (sector.type === 'x5') finalWinAmount = betAmount * 5;
-    else if (sector.type === 'flat') finalWinAmount = sector.add || 0;
+    else if (sector.type === 'flat') finalWinAmount = betAmount + (sector.add || 0); // Devuelve apuesta + premio plano
     else finalWinAmount = 0;
 
     const netChange = finalWinAmount - betAmount;
+    const expectedFinalPoints = Math.max(0, realPoints + netChange);
 
-    // Run database transaction in the background
+    // Transacción en BD en segundo plano
     const dbUpdatePromise = (async () => {
-      if (!userId) return;
       const { error } = await supabase
         .rpc('increment_points', { user_id: userId, amount: netChange });
 
       if (error) {
-        const { data: profile } = await supabase
+        await supabase
           .from('profiles')
-          .select('points')
-          .eq('id', userId)
-          .single();
-        if (profile) {
-          const newPoints = Math.max(0, (profile.points || 0) + netChange);
-          await supabase
-            .from('profiles')
-            .update({ points: newPoints })
-            .eq('id', userId);
-        }
+          .update({ points: expectedFinalPoints })
+          .eq('id', userId);
       }
     })();
 
@@ -1242,16 +1467,8 @@ useEffect(() => {
         change: netChange
       });
 
-      // If user won points, update local points & Navbar real-time immediately
-      if (finalWinAmount > 0) {
-        setUserPoints(prev => {
-          const finalPts = prev + finalWinAmount;
-          window.dispatchEvent(new CustomEvent('points-updated', { detail: { points: finalPts } }));
-          return finalPts;
-        });
-      } else {
-        window.dispatchEvent(new Event('points-updated'));
-      }
+      setUserPoints(expectedFinalPoints);
+      window.dispatchEvent(new CustomEvent('points-updated', { detail: { points: expectedFinalPoints } }));
 
       playSynthWinSound(netChange > 0);
     }, 5000);
@@ -1412,6 +1629,223 @@ useEffect(() => {
               </div>
             </div>
           )}
+
+          {/* PANEL DE PROGRESO DE RACHA DIARIA Y RECLAMO DE SOBRES TCG (3 CARTAS) */}
+          {userId && (() => {
+            const dailyCompletedCount = DAILY_CHALLENGE_TYPES.filter(t => completionsToday.includes(t)).length;
+            const streakPct = Math.min(100, Math.round((dailyCompletedCount / STREAK_DAILY_GOAL) * 100));
+            const nextStreakDay = streakCompletedToday ? userStreak + 1 : Math.max(1, userStreak + 1);
+            const nextRewardPts = getDailyStreakRewardPoints(nextStreakDay);
+
+            return (
+              <div style={{
+                background: '#20103a',
+                border: '3.5px solid #000000',
+                borderRadius: '22px',
+                boxShadow: '6px 6px 0 #000000',
+                padding: '1.5rem 1.75rem',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '1.15rem',
+              }}>
+                {/* Fila superior: Racha + Progreso diario + Pleno 11/11 */}
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                    <div style={{
+                      width: '44px',
+                      height: '44px',
+                      borderRadius: '12px',
+                      background: streakCompletedToday ? '#22c55e' : 'var(--yellow)',
+                      border: '2.5px solid #000000',
+                      boxShadow: '2px 2px 0 #000000',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      color: '#000000',
+                      flexShrink: 0,
+                    }}>
+                      <Flame size={22} />
+                    </div>
+                    <div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                        <h2 style={{
+                          fontFamily: 'var(--font-display)',
+                          fontSize: '1.2rem',
+                          fontWeight: 900,
+                          color: 'var(--yellow)',
+                          textShadow: '2px 2px 0 #000000',
+                          margin: 0,
+                        }}>
+                          RACHA ACTUAL: {userStreak} {userStreak === 1 ? 'DÍA' : 'DÍAS'} 🔥
+                        </h2>
+                        <span style={{
+                          padding: '2px 10px',
+                          borderRadius: '999px',
+                          background: streakCompletedToday ? '#14532d' : '#140928',
+                          border: `2px solid ${streakCompletedToday ? '#22c55e' : '#000000'}`,
+                          color: streakCompletedToday ? '#bbf7d0' : 'var(--cyan)',
+                          fontSize: '0.72rem',
+                          fontWeight: 800,
+                          fontFamily: 'var(--font-display)',
+                        }}>
+                          {streakCompletedToday ? 'RACHA DE HOY ACTIVA ✓' : `PRÓXIMA RACHA: +${nextRewardPts} PTS`}
+                        </span>
+                      </div>
+                      <p style={{ margin: '3px 0 0', fontSize: '0.86rem', color: 'rgba(255,255,255,0.82)', fontWeight: 500 }}>
+                        Completa <strong>{STREAK_DAILY_GOAL} minijuegos hoy</strong> para mantener tu racha ({dailyCompletedCount}/{STREAK_DAILY_GOAL}) · Pleno diario 11/11: <strong>+{DAILY_FULL_BONUS_POINTS} pts extra</strong> ({dailyCompletedCount}/11).
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Barra de progreso hacia los 5 minijuegos diarios */}
+                <div style={{
+                  width: '100%',
+                  height: '12px',
+                  borderRadius: '999px',
+                  background: '#110822',
+                  border: '2px solid #000000',
+                  overflow: 'hidden',
+                }}>
+                  <div style={{
+                    width: `${streakPct}%`,
+                    height: '100%',
+                    background: streakCompletedToday
+                      ? 'linear-gradient(90deg, #22c55e, #34d399)'
+                      : 'linear-gradient(90deg, var(--hot-pink), var(--yellow))',
+                    transition: 'width 0.35s ease',
+                  }} />
+                </div>
+
+                {/* Mensajes de reclamo */}
+                {streakClaimMsg && (
+                  <div style={{
+                    padding: '0.8rem 1rem',
+                    borderRadius: '12px',
+                    background: streakClaimMsg.type === 'success' ? '#0b2e1e' : '#320d16',
+                    border: `2px solid ${streakClaimMsg.type === 'success' ? '#22c55e' : '#ef4444'}`,
+                    color: streakClaimMsg.type === 'success' ? '#bbf7d0' : '#fecaca',
+                    fontSize: '0.86rem',
+                    fontWeight: 700,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    flexWrap: 'wrap',
+                    gap: '0.75rem',
+                  }}>
+                    <span>{streakClaimMsg.text}</span>
+                    {streakClaimMsg.type === 'success' && (
+                      <a
+                        href={TCG_OPEN_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{
+                          padding: '4px 10px',
+                          borderRadius: '8px',
+                          background: '#22c55e',
+                          color: '#000000',
+                          border: '2px solid #000000',
+                          fontFamily: 'var(--font-display)',
+                          fontSize: '0.74rem',
+                          fontWeight: 900,
+                          textDecoration: 'none',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '5px',
+                        }}
+                      >
+                        Abrir TCG <ExternalLink size={12} />
+                      </a>
+                    )}
+                  </div>
+                )}
+
+                {/* Hitos de Sobres de 3 Cartas TCG por Racha */}
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', fontFamily: 'var(--font-display)', fontWeight: 800, color: 'var(--cyan)', letterSpacing: '0.04em' }}>
+                    <Gift size={14} /> SOBRES DE 3 CARTAS TCG POR RACHA (RECLAMO MENSUAL)
+                  </div>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '0.75rem' }}>
+                    {STREAK_PACK_MILESTONES.map((m) => {
+                      const isClaimed = claimedStreakPacks.includes(m.key);
+                      const isUnlocked = userStreak >= m.days;
+                      const isClaiming = claimingMilestoneKey === m.key;
+                      const remainingDays = Math.max(0, m.days - userStreak);
+
+                      return (
+                        <div
+                          key={m.key}
+                          style={{
+                            background: isClaimed ? '#12261e' : isUnlocked ? '#2b1046' : '#150a28',
+                            border: `2.5px solid ${isClaimed ? '#22c55e' : isUnlocked ? 'var(--hot-pink)' : '#000000'}`,
+                            borderRadius: '14px',
+                            boxShadow: '3px 3px 0 #000000',
+                            padding: '0.85rem 0.9rem',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: '0.5rem',
+                            alignItems: 'center',
+                            textAlign: 'center',
+                          }}
+                        >
+                          <span style={{ fontFamily: 'var(--font-display)', fontSize: '0.76rem', fontWeight: 900, color: 'var(--yellow)' }}>
+                            🔥 {m.label}
+                          </span>
+                          <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#ffffff' }}>
+                            {m.packs}× Sobre de 3 Cartas
+                          </span>
+                          {isClaimed ? (
+                            <span style={{
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '4px',
+                              fontSize: '0.74rem',
+                              fontWeight: 800,
+                              color: '#4ade80',
+                            }}>
+                              <CheckCircle2 size={14} /> Reclamado
+                            </span>
+                          ) : isUnlocked ? (
+                            <button
+                              type="button"
+                              disabled={isClaiming}
+                              onClick={() => handleClaimStreakPack(m)}
+                              style={{
+                                width: '100%',
+                                padding: '0.45rem 0.7rem',
+                                borderRadius: '9px',
+                                border: '2px solid #000000',
+                                boxShadow: '2px 2px 0 #000000',
+                                background: 'var(--hot-pink)',
+                                color: '#ffffff',
+                                fontFamily: 'var(--font-display)',
+                                fontSize: '0.74rem',
+                                fontWeight: 900,
+                                cursor: 'pointer',
+                              }}
+                            >
+                              {isClaiming ? 'Enviando...' : '🎁 Reclamar Sobre'}
+                            </button>
+                          ) : (
+                            <span style={{
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '4px',
+                              fontSize: '0.72rem',
+                              fontWeight: 600,
+                              color: 'rgba(255,255,255,0.55)',
+                            }}>
+                              <Lock size={12} /> Faltan {remainingDays} {remainingDays === 1 ? 'día' : 'días'}
+                            </span>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
 
           <div className="game-tabs-grid">
               {[
@@ -1802,50 +2236,75 @@ useEffect(() => {
               </div>
 
               {/* Botón de Comenzar */}
+              <div style={{ textAlign: 'center', fontSize: '0.8rem', color: 'var(--cyan)', fontWeight: 700, marginBottom: '0.5rem' }}>
+                Jugadas hoy en Mayor o Menor: {mmPlaysToday} / {DAILY_BET_LIMIT}
+              </div>
               <button
                 type="button"
-                disabled={mmIsPlaying || mmBetAmount <= 0 || (userId ? userPoints < mmBetAmount : false)}
+                disabled={mmIsPlaying || mmBetAmount <= 0 || mmPlaysToday >= DAILY_BET_LIMIT || (userId ? userPoints < mmBetAmount : false)}
                 onClick={async () => {
+                  const safeBet = Math.max(1, Math.floor(Number(mmBetAmount) || 0));
                   if (!userId) {
                     alert("Inicia sesion con Twitch para jugar Mayor o Menor.");
                     return;
                   }
-                  if (userId && userPoints < mmBetAmount) {
-                    alert('No tienes suficientes puntos para realizar esta apuesta.');
+                  if (mmPlaysToday >= DAILY_BET_LIMIT) {
+                    alert(`Alcanzaste el límite diario de ${DAILY_BET_LIMIT} jugadas en Mayor o Menor. ¡Vuelve mañana!`);
                     return;
                   }
 
-                  setMmIsPlaying(true);
-                  setMmResult(null);
+                  // Verificar saldo real fresco en Supabase antes de descontar
+                  const { data: freshProf, error: freshErr } = await supabase
+                    .from('profiles')
+                    .select('points')
+                    .eq('id', userId)
+                    .single();
 
-                  // Descontar puntos de la apuesta si el usuario está conectado
-                  if (userId) {
-                    const { error: deductErr } = await supabase
-                      .from('profiles')
-                      .update({ points: userPoints - mmBetAmount })
-                      .eq('id', userId);
-
-                    if (deductErr) {
-                      setMmIsPlaying(false);
-                      alert('Error al descontar puntos de apuesta.');
-                      return;
-                    }
-                    setUserPoints(prev => prev - mmBetAmount);
+                  if (freshErr || !freshProf) {
+                    alert('No se pudo verificar tu saldo actual.');
+                    return;
                   }
 
+                  const realPoints = Number(freshProf.points || 0);
+                  if (realPoints < safeBet) {
+                    setUserPoints(realPoints);
+                    alert(`No tienes suficientes puntos. Saldo actual: ${realPoints} Pts.`);
+                    return;
+                  }
+
+                  const afterBetPts = realPoints - safeBet;
+                  const { error: deductErr } = await supabase
+                    .from('profiles')
+                    .update({ points: afterBetPts })
+                    .eq('id', userId);
+
+                  if (deductErr) {
+                    alert('Error al descontar puntos de apuesta.');
+                    return;
+                  }
+
+                  const nextMmPlays = mmPlaysToday + 1;
+                  setMmPlaysToday(nextMmPlays);
+                  try {
+                    localStorage.setItem(`tokkii_mm_plays_${userId}_${getLocalDateStr()}`, String(nextMmPlays));
+                  } catch {}
+
+                  setMmIsPlaying(true);
+                  setMmResult(null);
+                  setUserPoints(afterBetPts);
+                  window.dispatchEvent(new CustomEvent('points-updated', { detail: { points: afterBetPts } }));
+
                   // Animación de cambio rápido de números
-                  let counter = 0;
                   const interval = setInterval(() => {
                     setMmCurrentNumber(Math.floor(Math.random() * 100) + 1);
-                    counter++;
                   }, 60);
 
                   // Mostrar número final a los 2.5 segundos
                   setTimeout(async () => {
                     clearInterval(interval);
 
-                    // Lógica de probabilidad (35% ganancia usuario / 65% casa)
-                    const userWins = Math.random() < 0.35;
+                    // Probabilidad balanceada: 42% ganancia usuario (x2) / 58% casa
+                    const userWins = Math.random() < 0.42;
                     let finalNum = 50;
 
                     if (userWins) {
@@ -1864,15 +2323,15 @@ useEffect(() => {
 
                     setMmCurrentNumber(finalNum);
 
-                    const winAmount = userWins ? mmBetAmount * 2 : 0;
-                    if (userWins && userId) {
+                    const winAmount = userWins ? safeBet * 2 : 0;
+                    if (userWins) {
                       const { data: latestProfile } = await supabase
                         .from('profiles')
                         .select('points')
                         .eq('id', userId)
                         .single();
 
-                      const currentPts = latestProfile ? (latestProfile.points || 0) : userPoints;
+                      const currentPts = latestProfile ? Number(latestProfile.points || 0) : afterBetPts;
                       const newPts = currentPts + winAmount;
 
                       await supabase
@@ -1881,11 +2340,12 @@ useEffect(() => {
                         .eq('id', userId);
 
                       setUserPoints(newPts);
+                      window.dispatchEvent(new CustomEvent('points-updated', { detail: { points: newPts } }));
                     }
 
+                    playSynthWinSound(userWins);
                     setMmResult({ win: userWins, winAmount, finalNum });
                     setMmIsPlaying(false);
-                    window.dispatchEvent(new Event('points-updated'));
                   }, 2500);
                 }}
                 style={{
@@ -2050,8 +2510,11 @@ useEffect(() => {
               </div>
 
               {/* Spin Button */}
+              <div style={{ textAlign: 'center', fontSize: '0.8rem', color: 'var(--cyan)', fontWeight: 700, marginBottom: '0.25rem' }}>
+                Giros hoy en la Ruleta: {ruletaPlaysToday} / {DAILY_BET_LIMIT}
+              </div>
               <button
-                disabled={isRuletaSpinning || userPoints < betAmount}
+                disabled={isRuletaSpinning || userPoints < betAmount || ruletaPlaysToday >= DAILY_BET_LIMIT}
                 onClick={spinRuleta}
                 className="btn btn-primary"
                 style={{
@@ -2828,7 +3291,7 @@ useEffect(() => {
               ¡Racha Diaria!
             </h2>
             <p style={{ color: '#fff', fontSize: '1.05rem', fontWeight: 600, margin: 0 }}>
-              Has completado los 3 desafíos del día
+              Has completado los {STREAK_DAILY_GOAL} minijuegos del día
             </p>
             
             <div style={{
@@ -2850,6 +3313,11 @@ useEffect(() => {
                 <span style={{ color: 'var(--muted)', fontWeight: 600 }}>Recompensa de puntos</span>
                 <span style={{ color: '#00d27f', fontWeight: 800 }}>+{streakAwardInfo.points} Puntos</span>
               </div>
+              {streakAwardInfo.extraNote && (
+                <div style={{ marginTop: '0.25rem', padding: '0.6rem 0.75rem', borderRadius: '10px', background: 'rgba(245, 11, 140, 0.16)', border: '1px solid rgba(245, 11, 140, 0.45)', color: '#fbcfe8', fontSize: '0.84rem', fontWeight: 700, textAlign: 'center' }}>
+                  {streakAwardInfo.extraNote}
+                </div>
+              )}
             </div>
 
             <button

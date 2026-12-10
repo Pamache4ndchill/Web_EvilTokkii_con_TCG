@@ -262,9 +262,12 @@ export default function Perfil() {
         .eq('completed_date', today);
 
       if (completionsData) {
-        // Deduplicar por quiz_type para contar trivias únicas completadas hoy
+        // Deduplicar por quiz_type y contar solo trivias diarias reales (excluir bonus/hitos)
+        const realDaily = completionsData.filter(
+          (c: any) => typeof c.quiz_type === 'string' && !c.quiz_type.startsWith('streak_pack_') && c.quiz_type !== 'daily_full_bonus'
+        );
         const uniqueToday = Array.from(
-          new Map(completionsData.map((c: any) => [c.quiz_type, c])).values()
+          new Map(realDaily.map((c: any) => [c.quiz_type, c])).values()
         );
         setCompletions(uniqueToday);
       }
