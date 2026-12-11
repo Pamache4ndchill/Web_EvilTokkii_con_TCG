@@ -15,9 +15,11 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 const ALLOWED_ORIGINS = new Set([
   'https://eviltokkii.online',
   'https://www.eviltokkii.online',
+  'https://tcg.eviltokkii.online',
   'https://tokkii.online',
   'https://www.tokkii.online',
   'https://pamache4ndchill.github.io',
+  'https://bustosbrayan42-bot.github.io',
   'http://localhost:5173',
   'http://localhost:4173',
 ]);
@@ -284,10 +286,10 @@ Deno.serve(async (req: Request) => {
     }
 
     // =========================================================================
-    // FLUJO 2: POSTULACIÓN (application/json — Trabaja con nosotros)
+    // FLUJO 2 y 3: JSON (Postulación Web o Solicitud TokkiiPass Premium TCG)
     // =========================================================================
     const body = await req.json().catch(() => null);
-    if (!body || body.type !== 'application') {
+    if (!body || (body.type !== 'application' && body.type !== 'tokkiipass')) {
       return new Response(JSON.stringify({ error: 'Solicitud inválida.' }), {
         status: 400,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -302,6 +304,101 @@ Deno.serve(async (req: Request) => {
       });
     }
 
+    // -------------------------------------------------------------------------
+    // FLUJO 3: SOLICITUD TOKKIIPASS PREMIUM (Visor TCG)
+    // -------------------------------------------------------------------------
+    if (body.type === 'tokkiipass') {
+      if (isRateLimited(`tokkiipass:${clientIp}`)) {
+        return new Response(JSON.stringify({ error: 'Has enviado demasiadas solicitudes recientes. Intenta en unos minutos.' }), {
+          status: 429,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+
+      const webhookUrl = Deno.env.get('DISCORD_WEBHOOK_TOKKIIPASS');
+      if (!webhookUrl) {
+        return new Response(JSON.stringify({ error: 'Webhook de TokkiiPass no configurado en el servidor.' }), {
+          status: 500,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+
+      const discordUsername = sanitizeText(body.discordUsername, 80);
+      const twitchUserLabel = sanitizeText(body.twitchUserLabel, 100) || 'No conectado en Twitch';
+
+      if (discordUsername.length < 2) {
+        return new Response(JSON.stringify({ error: 'Por favor escribe tu usuario de Discord.' }), {
+          status: 400,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+
+      const payload = {
+        content: '👑 **¡Nueva Solicitud de TokkiiPass Premium recibida!**',
+        allowed_mentions: { parse: [] },
+        embeds: [
+          {
+            title: '👑 Solicitud de Membresía: TokkiiPass Premium',
+            description: 'Un usuario ha solicitado la membresía oficial **TokkiiPass Premium (30 Días)** mediante la plataforma web.',
+            color: 16763904,
+            fields: [
+              {
+                name: '💬 Usuario de Discord para Contactar',
+                value: `**${discordUsername}**`,
+                inline: true,
+              },
+              {
+                name: '🎮 Usuario en Web / Twitch',
+                value: twitchUserLabel,
+                inline: true,
+              },
+              {
+                name: '💰 Valor de Membresía',
+                value: '$2 USD (Oferta de Lanzamiento)',
+                inline: true,
+              },
+              {
+                name: '⏳ Duración',
+                value: '30 Días Continuos',
+                inline: true,
+              },
+              {
+                name: '📌 Instrucciones para el Staff',
+                value: 'Enviar mensaje directo o solicitud de amistad en Discord al usuario para acordar medio de pago (o conversión de moneda local) y realizar la activación manual.',
+                inline: false,
+              },
+            ],
+            footer: {
+              text: 'EvilTokkii TCG • Sistema Oficial de Membresías',
+            },
+            timestamp: new Date().toISOString(),
+          },
+        ],
+      };
+
+      const discordRes = await fetch(webhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      if (!discordRes.ok) {
+        console.error('Discord tokkiipass webhook error:', discordRes.status);
+        return new Response(JSON.stringify({ error: 'No se pudo entregar la solicitud a Discord.' }), {
+          status: 502,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+
+      return new Response(JSON.stringify({ ok: true }), {
+        status: 200,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // FLUJO 2: POSTULACIÓN (Trabaja con nosotros)
+    // -------------------------------------------------------------------------
     if (isRateLimited(`app:${clientIp}`)) {
       return new Response(JSON.stringify({ error: 'Demasiadas postulaciones recientes. Intenta más tarde.' }), {
         status: 429,
