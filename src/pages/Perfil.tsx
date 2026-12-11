@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { supabaseMinigames as supabase, supabaseTcg } from '../lib/supabase';
+import { supabaseMinigames as supabase, supabaseTcg, SUPABASE_URL, SUPABASE_ANON_KEY } from '../lib/supabase';
 import { checkAndRotateMonthlyLeaderboard } from '../utils/monthlyRotation';
 import { resolveAssetUrl } from '../utils/assets';
 import {
@@ -329,91 +329,37 @@ export default function Perfil() {
     setRedeemFeedback(null);
 
     try {
-      // 1. Verificar saldo real en Supabase antes de descontar
-      const { data: freshProfile, error: freshErr } = await supabase
-        .from('profiles')
-        .select('points')
-        .eq('id', profile.id)
-        .single();
-
-      if (freshErr || !freshProfile) {
-        throw new Error('No se pudo verificar tu saldo actual de puntos.');
+      const { data: sessionData } = await supabase.auth.getSession();
+      const accessToken = sessionData?.session?.access_token;
+      if (!accessToken) {
+        throw new Error('Tu sesión expiró. Vuelve a iniciar sesión con Twitch.');
       }
 
-      const realPoints = Number(freshProfile.points || 0);
-      if (realPoints < totalCost) {
-        setProfile((prev: any) => (prev ? { ...prev, points: realPoints } : prev));
-        setRedeemFeedback({
-          type: 'error',
-          text: `Saldo insuficiente. Tienes ${realPoints} Pts y necesitas ${totalCost} Pts.`,
-        });
-        return;
-      }
+      const res = await fetch(`${SUPABASE_URL}/functions/v1/redeem-tcg-packs`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${accessToken}`,
+          apikey: SUPABASE_ANON_KEY,
+        },
+        body: JSON.stringify({
+          mode: 'points',
+          packType: offer.type,
+          quantity: qty,
+        }),
+      });
 
-      const newPoints = realPoints - totalCost;
-
-      // 2. Descontar puntos en Web Supabase
-      const { error: deductErr } = await supabase
-        .from('profiles')
-        .update({ points: newPoints })
-        .eq('id', profile.id);
-
-      if (deductErr) {
-        throw new Error('Error al descontar tus puntos. Inténtalo de nuevo.');
-      }
-
-      // 3. Acreditar +qty sobres en TCG Supabase vía RPC seguro (increment_user_pack)
-      try {
-        const { error: rpcErr } = await supabaseTcg.rpc('increment_user_pack', {
-          p_user_id: tcgUserId,
-          p_pack_type: offer.type,
-          p_quantity: qty,
-        });
-
-        if (rpcErr) {
-          // Fallback solo si el RPC aún no fue ejecutado en Supabase TCG
-          if (rpcErr.code === '42883' || rpcErr.code === 'PGRST202') {
-            const { data: existingPack } = await supabaseTcg
-              .from('user_packs')
-              .select('id, quantity')
-              .eq('user_id', tcgUserId)
-              .eq('pack_type', offer.type)
-              .maybeSingle();
-
-            if (existingPack) {
-              const { error: updErr } = await supabaseTcg
-                .from('user_packs')
-                .update({
-                  quantity: Number(existingPack.quantity || 0) + qty,
-                  updated_at: new Date().toISOString(),
-                })
-                .eq('id', existingPack.id);
-              if (updErr) throw updErr;
-            } else {
-              const { error: insErr } = await supabaseTcg
-                .from('user_packs')
-                .insert({
-                  user_id: tcgUserId,
-                  pack_type: offer.type,
-                  quantity: qty,
-                  updated_at: new Date().toISOString(),
-                });
-              if (insErr) throw insErr;
-            }
-          } else {
-            throw rpcErr;
-          }
+      const payload = await res.json().catch(() => null);
+      if (!res.ok) {
+        if (typeof payload?.currentPoints === 'number') {
+          setProfile((prev: any) => (prev ? { ...prev, points: payload.currentPoints } : prev));
         }
-      } catch (tcgErr) {
-        // Reembolso automático si falla la entrega del sobre en TCG
-        await supabase
-          .from('profiles')
-          .update({ points: realPoints })
-          .eq('id', profile.id);
-        throw new Error('No se pudo acreditar el sobre en el TCG; tus puntos fueron devueltos.');
+        throw new Error(payload?.error || `Error al procesar el canje (HTTP ${res.status})`);
       }
 
-      // 4. Actualizar estado local, resetear selector a x1 y refrescar Navbar
+      const newPoints = Number(payload?.newPoints ?? Math.max(0, Number(profile.points || 0) - totalCost));
+
+      // Actualizar estado local, resetear selector a x1 y refrescar Navbar
       setProfile((prev: any) => (prev ? { ...prev, points: newPoints } : prev));
       setTcgPacks((prev) => ({
         ...prev,

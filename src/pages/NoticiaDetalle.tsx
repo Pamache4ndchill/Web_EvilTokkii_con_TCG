@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import DOMPurify from 'dompurify';
 import { supabase } from '../lib/supabase';
 import { getWordPressNews, getWordPressNewsBySlug, type WPNewsItem } from '../services/wordpress';
 import { findNewsArticleBySlug, ALL_POOL_NEWS } from '../data/DailyNewsData';
@@ -317,11 +318,11 @@ const NoticiaDetalle = () => {
                     )}
 
                     <div className="noticia-content">
-                        {/* 1. Contenido directo de WordPress (HTML) */}
+                        {/* 1. Contenido directo de WordPress (HTML sanitizado contra XSS) */}
                         {post.content ? (
                             <div 
                                 className="wp-content-body" 
-                                dangerouslySetInnerHTML={{ __html: post.content }} 
+                                dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(post.content) }} 
                             />
                         ) : post.content_blocks && Array.isArray(post.content_blocks) ? (
                             /* 2. Contenido modular antiguo (JSON Blocks) */
@@ -333,7 +334,7 @@ const NoticiaDetalle = () => {
                                         <div 
                                             key={index} 
                                             className={`text-block ${isKeywordsBlock ? 'seo-hidden-paragraph' : ''}`}
-                                            dangerouslySetInnerHTML={{ __html: block.content }} 
+                                            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(block.content) }} 
                                         />
                                     );
                                 } else if (block.type === 'image') {

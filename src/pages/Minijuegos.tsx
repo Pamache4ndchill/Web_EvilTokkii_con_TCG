@@ -2,7 +2,7 @@ import { resolveAssetUrl } from '../utils/assets';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Sparkles, Volume2, VolumeX, ChevronLeft, Flame, Gift, ExternalLink, CheckCircle2, Lock } from 'lucide-react';
 import md5 from 'blueimp-md5';
-import { supabaseMinigames as supabase, supabaseTcg } from '../lib/supabase';
+import { supabaseMinigames as supabase, SUPABASE_URL, SUPABASE_ANON_KEY } from '../lib/supabase';
 import { checkAndRotateMonthlyLeaderboard } from '../utils/monthlyRotation';
 import { OVERWATCH_QUESTIONS } from '../data/OverwatchQuestions';
 import { GAMES_QUESTIONS } from '../data/GamesQuestions';
@@ -261,7 +261,6 @@ export default function Minijuegos() {
   // User state
   const [userId, setUserId] = useState<string | null>(null);
   const [username, setUsername] = useState<string | null>(null);
-  const [userTwitchId, setUserTwitchId] = useState<string | null>(null);
   const [completionsToday, setCompletionsToday] = useState<string[]>([]);
   const [userStreak, setUserStreak] = useState<number>(0);
   const [streakCompletedToday, setStreakCompletedToday] = useState<boolean>(false);
@@ -569,73 +568,34 @@ export default function Minijuegos() {
     setStreakClaimMsg(null);
 
     try {
-      // 1. Buscar cuenta vinculada en Supabase TCG
-      let tcgUserId: string | null = null;
-      if (userTwitchId) {
-        const { data: byTwitch } = await supabaseTcg
-          .from('profiles')
-          .select('id')
-          .eq('twitch_id', String(userTwitchId))
-          .maybeSingle();
-        if (byTwitch?.id) tcgUserId = byTwitch.id;
-      }
-      if (!tcgUserId && username) {
-        const { data: byName } = await supabaseTcg
-          .from('profiles')
-          .select('id')
-          .ilike('username', username.trim().toLowerCase())
-          .maybeSingle();
-        if (byName?.id) tcgUserId = byName.id;
+      const { data: sessionData } = await supabase.auth.getSession();
+      const accessToken = sessionData?.session?.access_token;
+      if (!accessToken) {
+        throw new Error('Tu sesión expiró. Vuelve a iniciar sesión con Twitch.');
       }
 
-      if (!tcgUserId) {
-        setStreakClaimMsg({
-          type: 'error',
-          text: 'Primero inicia sesión una vez con Twitch en el Visor TCG (tcg.eviltokkii.online) para vincular tu inventario y poder recibir el sobre.'
-        });
-        return;
-      }
-
-      // 2. Registrar reclamo mensual único en user_quiz_completions para evitar doble cobro
-      const now = new Date();
-      const monthAnchor = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-01`;
-      const { error: lockErr } = await supabase
-        .from('user_quiz_completions')
-        .insert({
-          user_id: userId,
-          quiz_type: milestone.key,
-          score: 0,
-          completed_date: monthAnchor
-        });
-
-      if (lockErr) {
-        if ((lockErr as any).code === '23505') {
-          setClaimedStreakPacks(prev => prev.includes(milestone.key) ? prev : [...prev, milestone.key]);
-          setStreakClaimMsg({ type: 'error', text: 'Ya reclamaste este premio de racha este mes.' });
-          return;
-        }
-        throw lockErr;
-      }
-
-      // 3. Acreditar sobre(s) de 3 cartas vía RPC seguro increment_user_pack
-      const { error: rpcErr } = await supabaseTcg.rpc('increment_user_pack', {
-        p_user_id: tcgUserId,
-        p_pack_type: 'pack_3',
-        p_quantity: milestone.packs
+      const res = await fetch(`${SUPABASE_URL}/functions/v1/redeem-tcg-packs`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${accessToken}`,
+          apikey: SUPABASE_ANON_KEY,
+        },
+        body: JSON.stringify({
+          mode: 'streak',
+          milestoneDays: milestone.days,
+        }),
       });
 
-      if (rpcErr) {
-        // Revertir lock si falla la entrega en TCG
-        await supabase
-          .from('user_quiz_completions')
-          .delete()
-          .eq('user_id', userId)
-          .eq('quiz_type', milestone.key)
-          .eq('completed_date', monthAnchor);
-        throw rpcErr;
+      const payload = await res.json().catch(() => null);
+      if (!res.ok) {
+        if (payload?.alreadyClaimed) {
+          setClaimedStreakPacks(prev => prev.includes(milestone.key) ? prev : [...prev, milestone.key]);
+        }
+        throw new Error(payload?.error || `No se pudo reclamar el sobre (HTTP ${res.status})`);
       }
 
-      setClaimedStreakPacks(prev => [...prev, milestone.key]);
+      setClaimedStreakPacks(prev => prev.includes(milestone.key) ? prev : [...prev, milestone.key]);
       setStreakClaimMsg({
         type: 'success',
         text: `🎁 ¡Reclamado! Se ${milestone.packs === 1 ? 'acreditó 1 Sobre' : `acreditaron ${milestone.packs} Sobres`} de 3 Cartas en tu cuenta del Visor TCG por tu racha de ${milestone.days} días.`
@@ -657,10 +617,8 @@ export default function Minijuegos() {
       if (session?.user) {
         const name = session.user.user_metadata?.preferred_username || session.user.user_metadata?.name || session.user.user_metadata?.full_name || '';
         setUsername(name);
-        setUserTwitchId(session.user.user_metadata?.provider_id || session.user.user_metadata?.sub || null);
       } else {
         setUsername(null);
-        setUserTwitchId(null);
       }
     });
 
@@ -668,8 +626,6 @@ export default function Minijuegos() {
       setUserId(session?.user?.id ?? null);
       if (session?.user) {
         const name = session.user.user_metadata?.preferred_username || session.user.user_metadata?.name || session.user.user_metadata?.full_name || '';
-        setUsername(name);
-        setUserTwitchId(session.user.user_metadata?.provider_id || session.user.user_metadata?.sub || null);
         setUsername(name);
       } else {
         setUsername(null);
