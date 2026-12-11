@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faGamepad, faInfoCircle, faPaperPlane, faBug, faLightbulb, faExchangeAlt, faPaperclip, faTrash, faShieldAlt } from '@fortawesome/free-solid-svg-icons';
-import { supabase, supabaseAuth } from '../lib/supabase';
+import { supabase, supabaseAuth, SUPABASE_URL, SUPABASE_ANON_KEY } from '../lib/supabase';
 import './Ayuda.css';
 
 interface AccordionItemProps {
@@ -124,21 +124,12 @@ const Ayuda: React.FC = () => {
         setSubmitStatus(null);
 
         try {
-            const DISCORD_WEBHOOK_URL =
-                import.meta.env.VITE_DISCORD_WEBHOOK_REPORTES ||
-                'https://discord.com/api/webhooks/1556421430067859528/mN-cJA2h2bIEkLc_4CZ7TI1xwWz3N37sZx9twSaa3ASxzfIYepr2qYCb6yesXNUhSGT-';
+            const { data: sessionData } = await supabaseAuth.auth.getSession();
+            const accessToken = sessionData?.session?.access_token;
 
-            const reportLabels: Record<string, string> = {
-                bug: '🐛 Bug / Error del Sistema',
-                sugerencia: '💡 Sugerencia / Idea',
-                cambio: '🔄 Cambio Propuesto',
-            };
-
-            const reportColors: Record<string, number> = {
-                bug: 0xff4b4b,        // Rojo
-                sugerencia: 0xf50b8c, // Rosa Hot Pink
-                cambio: 0xffaa00,     // Naranja / Oro
-            };
+            if (!accessToken) {
+                throw new Error('Tu sesión ha expirado. Vuelve a iniciar sesión con Twitch.');
+            }
 
             const userDisplayName =
                 username ||
@@ -147,68 +138,31 @@ const Ayuda: React.FC = () => {
                 user?.user_metadata?.user_name ||
                 'Usuario de Twitch';
 
-            const userAvatar =
-                user?.user_metadata?.avatar_url ||
-                user?.user_metadata?.picture ||
-                '';
-
-            const embed = {
-                title: `🚨 Nuevo Reporte: ${reportLabels[reportType] || reportType.toUpperCase()}`,
-                color: reportColors[reportType] || 0xf50b8c,
-                fields: [
-                    {
-                        name: '👤 Usuario de Twitch',
-                        value: `**${userDisplayName}**\n*(ID: \`${user.id}\`)*`,
-                        inline: true,
-                    },
-                    {
-                        name: '📌 Categoría',
-                        value: reportLabels[reportType] || reportType,
-                        inline: true,
-                    },
-                    {
-                        name: '📎 Capturas Adjuntas',
-                        value: selectedImages.length > 0 ? `📁 ${selectedImages.length} imagen(es) subida(s)` : 'Ninguna',
-                        inline: true,
-                    },
-                    {
-                        name: '📝 Descripción del Reporte',
-                        value: description.trim(),
-                        inline: false,
-                    },
-                ],
-                thumbnail: userAvatar ? { url: userAvatar } : undefined,
-                footer: {
-                    text: 'EvilTokkii Web • Centro de Ayuda & Reportes',
-                    icon_url: 'https://tcg.eviltokkii.online/cards/Icono.png',
-                },
-                timestamp: new Date().toISOString(),
-            };
-
             const formData = new FormData();
-            formData.append(
-                'payload_json',
-                JSON.stringify({
-                    username: 'EvilTokkii Soporte Web',
-                    avatar_url: 'https://tcg.eviltokkii.online/cards/Icono.png',
-                    embeds: [embed],
-                })
-            );
+            formData.append('type', 'report');
+            formData.append('reportType', reportType);
+            formData.append('description', description.trim());
+            formData.append('username', userDisplayName);
 
-            // Adjuntar cada archivo de imagen seleccionado directamente a Discord
+            // Adjuntar cada archivo de imagen seleccionado (validados en la Edge Function)
             if (selectedImages.length > 0) {
                 selectedImages.forEach((file, index) => {
                     formData.append(`files[${index}]`, file, file.name);
                 });
             }
 
-            const response = await fetch(DISCORD_WEBHOOK_URL, {
+            const response = await fetch(`${SUPABASE_URL}/functions/v1/send-discord-webhook`, {
                 method: 'POST',
+                headers: {
+                    Authorization: `Bearer ${accessToken}`,
+                    apikey: SUPABASE_ANON_KEY,
+                },
                 body: formData,
             });
 
             if (!response.ok) {
-                throw new Error(`Error al enviar a Discord (HTTP ${response.status})`);
+                const errPayload = await response.json().catch(() => null);
+                throw new Error(errPayload?.error || `Error al enviar reporte (HTTP ${response.status})`);
             }
 
             setShowSuccessModal(true);

@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../lib/supabase';
 import './TrabajaConNosotros.css';
-
-const DISCORD_WEBHOOK_URL =
-    'https://discord.com/api/webhooks/1577876057934008351/dJi35bEq6ZOL_YpuTUa-3YYusDnKDoRww61aB3wsjuJFRXxdUnwO7JPMN8G6MSoVsId2';
 
 type RoleOption = 'Moderador de Twitch' | 'Moderador de Discord' | 'Ambos (Twitch y Discord)';
 
@@ -34,41 +32,27 @@ const TrabajaConNosotros: React.FC = () => {
 
         setIsSubmitting(true);
         try {
-            const fields = [
-                { name: '🎯 Puesto al que postula', value: selectedRole, inline: false },
-                { name: '💬 UID de Discord', value: cleanDiscord, inline: true },
-                { name: '🎮 UID de Twitch', value: cleanTwitch, inline: true },
-                { name: '⏱️ Tiempo de seguimiento del canal', value: cleanFollow, inline: false }
-            ];
-
-            if (cleanNotes) {
-                fields.push({ name: '📝 Comentario / Disponibilidad', value: cleanNotes.slice(0, 1000), inline: false });
-            }
-
-            const payload = {
-                username: 'Postulaciones EvilTokkii 🐾',
-                embeds: [
-                    {
-                        title: '💗 Nueva Postulación — Equipo de Moderación',
-                        description: 'Se ha recibido una nueva solicitud desde la web oficial (**Trabaja con nosotros**).',
-                        color: 0xff32b8,
-                        fields,
-                        footer: {
-                            text: 'EvilTokkii Web · Formulario Trabaja con nosotros'
-                        },
-                        timestamp: new Date().toISOString()
-                    }
-                ]
-            };
-
-            const res = await fetch(DISCORD_WEBHOOK_URL, {
+            const res = await fetch(`${SUPABASE_URL}/functions/v1/send-discord-webhook`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
+                headers: {
+                    'Content-Type': 'application/json',
+                    apikey: SUPABASE_ANON_KEY,
+                    Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+                },
+                body: JSON.stringify({
+                    type: 'application',
+                    selectedRole,
+                    discordUid: cleanDiscord,
+                    twitchUid: cleanTwitch,
+                    followTime: cleanFollow,
+                    additionalNotes: cleanNotes.slice(0, 1000),
+                    website: '',
+                }),
             });
 
             if (!res.ok) {
-                throw new Error(`Error al enviar la solicitud (HTTP ${res.status})`);
+                const errPayload = await res.json().catch(() => null);
+                throw new Error(errPayload?.error || `Error al enviar la solicitud (HTTP ${res.status})`);
             }
 
             setFeedback({

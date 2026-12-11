@@ -184,7 +184,7 @@ function getDbdPerkImageUrl(apiPath: string) {
   const rawBaseName = parts[parts.length - 1].replace('.png', '');
   
   if (DOWNLOADED_PERKS.has(rawBaseName)) {
-    return `/Imagenes/dbd_perks/${rawBaseName}.png`;
+    return resolveAssetUrl(`/Imagenes/Perks/${rawBaseName}.png`);
   }
   
   let baseName = rawBaseName;

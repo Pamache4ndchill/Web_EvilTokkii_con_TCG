@@ -1,6 +1,5 @@
 // This file is auto-generated. Do not edit manually.
 export const DOWNLOADED_PERKS = new Set([
-  "iconPerks_aceInTheHole",
   "iconPerks_adrenaline",
   "iconPerks_aftercare",
   "iconPerks_agitation",
