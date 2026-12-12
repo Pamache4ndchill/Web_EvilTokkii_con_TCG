@@ -30,12 +30,12 @@ const PACK_COSTS: Record<string, number> = {
   pack_5: 900,
 };
 
-// Hitos de racha oficiales fijados EN EL SERVIDOR
-const STREAK_MILESTONES: Record<number, { key: string; packs: number }> = {
-  7: { key: 'streak_pack_7d', packs: 1 },
-  14: { key: 'streak_pack_14d', packs: 1 },
-  21: { key: 'streak_pack_21d', packs: 1 },
-  30: { key: 'streak_pack_30d', packs: 2 },
+// Hitos de racha oficiales fijados EN EL SERVIDOR (sin sobres con carta dorada)
+const STREAK_MILESTONES: Record<number, { key: string; packType: 'pack_3' | 'pack_5'; packs: number }> = {
+  7: { key: 'streak_pack_7', packType: 'pack_3', packs: 3 },
+  14: { key: 'streak_pack_14', packType: 'pack_3', packs: 6 },
+  21: { key: 'streak_pack_21', packType: 'pack_3', packs: 9 },
+  30: { key: 'streak_pack_30', packType: 'pack_5', packs: 5 },
 };
 
 function getCorsHeaders(origin: string | null): Record<string, string> {
@@ -276,10 +276,10 @@ Deno.serve(async (req: Request) => {
       return jsonResponse({ error: 'No se pudo registrar el reclamo de racha.' }, 500, corsHeaders);
     }
 
-    // Acreditar sobres de 3 cartas en TCG
+    // Acreditar sobres normales (pack_3 o pack_5) en TCG
     const { error: rpcErr } = await tcgAdmin.rpc('increment_user_pack', {
       p_user_id: tcgUserId,
-      p_pack_type: 'pack_3',
+      p_pack_type: milestone.packType,
       p_quantity: milestone.packs,
     });
 

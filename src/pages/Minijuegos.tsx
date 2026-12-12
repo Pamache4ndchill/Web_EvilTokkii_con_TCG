@@ -52,10 +52,10 @@ const STREAK_MILESTONE_POINTS: Record<number, number> = {
 };
 
 const STREAK_PACK_MILESTONES = [
-  { days: 7, packs: 1, key: 'streak_pack_7', label: '7 Días' },
-  { days: 14, packs: 1, key: 'streak_pack_14', label: '14 Días' },
-  { days: 21, packs: 1, key: 'streak_pack_21', label: '21 Días' },
-  { days: 30, packs: 2, key: 'streak_pack_30', label: '30 Días' },
+  { days: 7, packs: 3, packType: 'pack_3', packLabel: 'Sobre de 3 Cartas', key: 'streak_pack_7', label: '7 Días' },
+  { days: 14, packs: 6, packType: 'pack_3', packLabel: 'Sobre de 3 Cartas', key: 'streak_pack_14', label: '14 Días' },
+  { days: 21, packs: 9, packType: 'pack_3', packLabel: 'Sobre de 3 Cartas', key: 'streak_pack_21', label: '21 Días' },
+  { days: 30, packs: 5, packType: 'pack_5', packLabel: 'Sobre de 5 Cartas', key: 'streak_pack_30', label: '30 Días' },
 ] as const;
 
 const getDailyStreakRewardPoints = (streakDays: number): number => {
@@ -520,7 +520,7 @@ export default function Minijuegos() {
       days: newStreak,
       points: streakReward,
       extraNote: packMilestone
-        ? `🎁 ¡Desbloqueaste ${packMilestone.packs} ${packMilestone.packs === 1 ? 'Sobre' : 'Sobres'} de 3 Cartas TCG! Reclámalo en el panel de racha.`
+        ? `🎁 ¡Desbloqueaste ${packMilestone.packs}× ${packMilestone.packLabel} TCG! Reclámalos en el panel de racha.`
         : STREAK_MILESTONE_POINTS[newStreak]
         ? `✨ Incluye bonus especial de hito (+${STREAK_MILESTONE_POINTS[newStreak]} pts).`
         : undefined
@@ -598,7 +598,7 @@ export default function Minijuegos() {
       setClaimedStreakPacks(prev => prev.includes(milestone.key) ? prev : [...prev, milestone.key]);
       setStreakClaimMsg({
         type: 'success',
-        text: `🎁 ¡Reclamado! Se ${milestone.packs === 1 ? 'acreditó 1 Sobre' : `acreditaron ${milestone.packs} Sobres`} de 3 Cartas en tu cuenta del Visor TCG por tu racha de ${milestone.days} días.`
+        text: `🎁 ¡Reclamado! Se acreditaron ${milestone.packs}× ${milestone.packLabel} en tu cuenta del Visor TCG por tu racha de ${milestone.days} días.`
       });
     } catch (err: any) {
       console.error('Error reclamando sobre por racha:', err);
@@ -1716,10 +1716,10 @@ useEffect(() => {
                   </div>
                 )}
 
-                {/* Hitos de Sobres de 3 Cartas TCG por Racha */}
+                {/* Hitos de Sobres TCG por Racha */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', fontFamily: 'var(--font-display)', fontWeight: 800, color: 'var(--cyan)', letterSpacing: '0.04em' }}>
-                    <Gift size={14} /> SOBRES DE 3 CARTAS TCG POR RACHA (RECLAMO MENSUAL)
+                    <Gift size={14} /> SOBRES TCG POR RACHA (RECLAMO MENSUAL)
                   </div>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '0.75rem' }}>
                     {STREAK_PACK_MILESTONES.map((m) => {
@@ -1748,7 +1748,7 @@ useEffect(() => {
                             🔥 {m.label}
                           </span>
                           <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#ffffff' }}>
-                            {m.packs}× Sobre de 3 Cartas
+                            {m.packs}× {m.packLabel}
                           </span>
                           {isClaimed ? (
                             <span style={{
