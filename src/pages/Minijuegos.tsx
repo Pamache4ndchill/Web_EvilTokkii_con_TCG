@@ -211,6 +211,21 @@ function getLocalDateStr(date: Date = new Date()): string {
   return `${year}-${month}-${day}`;
 }
 
+// Uniform random integer 1..100 (real 50/50 split: 1..50 vs 51..100)
+function getRandom1To100(): number {
+  if (typeof window !== 'undefined' && window.crypto?.getRandomValues) {
+    const arr = new Uint32Array(1);
+    const maxValid = Math.floor(0x100000000 / 100) * 100; // rejection sampling sin sesgo módulo
+    let val = 0;
+    do {
+      window.crypto.getRandomValues(arr);
+      val = arr[0];
+    } while (val >= maxValid);
+    return (val % 100) + 1;
+  }
+  return Math.floor(Math.random() * 100) + 1;
+}
+
 interface QuizQuestion {
   text?: string;
   flagCode?: string;
@@ -236,10 +251,23 @@ export default function Minijuegos() {
 
   // Mayor o Menor States
   const [mmChoice, setMmChoice] = useState<'mayor' | 'menor'>('mayor');
-  const [mmBetAmount, setMmBetAmount] = useState<number>(10);
+  const [mmBetInput, setMmBetInput] = useState<string>('10');
+  const mmBetAmount = Math.floor(Number(mmBetInput) || 0);
   const [mmIsPlaying, setMmIsPlaying] = useState<boolean>(false);
   const [mmCurrentNumber, setMmCurrentNumber] = useState<number>(50);
-  const [mmResult, setMmResult] = useState<{ win: boolean; winAmount: number; finalNum: number } | null>(null);
+  const [mmError, setMmError] = useState<string | null>(null);
+  const [mmResult, setMmResult] = useState<{
+    win: boolean;
+    betAmount: number;
+    payout: number;
+    netChange: number;
+    finalNum: number;
+    choice: 'mayor' | 'menor';
+  } | null>(null);
+  const mmBusyRef = useRef<boolean>(false);
+  const mmIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const mmTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const isMountedRef = useRef<boolean>(true);
   
   // Quiz play states
   const [quizQuestions, setQuizQuestions] = useState<QuizQuestion[]>([]);
@@ -1259,12 +1287,295 @@ useEffect(() => {
   }, []);
 
   useEffect(() => {
+    isMountedRef.current = true;
     return () => {
+      isMountedRef.current = false;
+      if (mmIntervalRef.current) {
+        clearInterval(mmIntervalRef.current);
+        mmIntervalRef.current = null;
+      }
+      if (mmTimeoutRef.current) {
+        clearTimeout(mmTimeoutRef.current);
+        mmTimeoutRef.current = null;
+      }
+      mmBusyRef.current = false;
       if (audioContextRef.current) {
         audioContextRef.current.close();
       }
     };
   }, []);
+
+  useEffect(() => {
+    if (currentView !== 'mayor_menor' || !userId) return;
+    let cancelled = false;
+    const localTodayKey = getLocalDateStr();
+    const utcTodayKey = new Date().toISOString().slice(0, 10);
+    supabase
+      .from('mayor_menor_plays')
+      .select('id', { count: 'exact', head: true })
+      .eq('user_id', userId)
+      .eq('play_date', utcTodayKey)
+      .then(({ count, error }) => {
+        if (cancelled || error || typeof count !== 'number') return;
+        setMmPlaysToday(count);
+        try {
+          localStorage.setItem(`tokkii_mm_plays_${userId}_${localTodayKey}`, String(count));
+        } catch {}
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [currentView, userId]);
+
+  const recordMayorMenorDailyStat = async (targetUserId: string, netChange: number) => {
+    const todayStr = getLocalDateStr();
+    try {
+      const { data: existing } = await supabase
+        .from('user_quiz_completions')
+        .select('score')
+        .eq('user_id', targetUserId)
+        .eq('quiz_type', 'mayor_menor')
+        .eq('completed_date', todayStr)
+        .maybeSingle();
+
+      if (existing) {
+        await supabase
+          .from('user_quiz_completions')
+          .update({ score: (Number(existing.score) || 0) + netChange })
+          .eq('user_id', targetUserId)
+          .eq('quiz_type', 'mayor_menor')
+          .eq('completed_date', todayStr);
+      } else {
+        await supabase
+          .from('user_quiz_completions')
+          .insert({
+            user_id: targetUserId,
+            quiz_type: 'mayor_menor',
+            completed_date: todayStr,
+            score: netChange
+          });
+      }
+    } catch (e) {
+      console.error('No se pudo registrar estadística de Mayor o Menor:', e);
+    }
+  };
+
+  const playMayorMenor = async () => {
+    if (mmBusyRef.current || mmIsPlaying) return;
+
+    const chosenOption = mmChoice;
+    const safeBet = Math.floor(Number(mmBetInput) || 0);
+
+    if (!userId) {
+      setMmError('Inicia sesión con Twitch para jugar Mayor o Menor.');
+      return;
+    }
+    if (safeBet < 1) {
+      setMmError('Ingresa una apuesta válida (mínimo 1 punto).');
+      return;
+    }
+    if (mmPlaysToday >= DAILY_BET_LIMIT) {
+      setMmError(`Alcanzaste el límite diario de ${DAILY_BET_LIMIT} jugadas en Mayor o Menor. ¡Vuelve mañana!`);
+      return;
+    }
+
+    // Bloqueo inmediato ANTES de cualquier llamada async (evita doble clic y cambio de opción)
+    mmBusyRef.current = true;
+    setMmIsPlaying(true);
+    setMmResult(null);
+    setMmError(null);
+
+    const releaseLock = () => {
+      mmBusyRef.current = false;
+      if (isMountedRef.current) {
+        setMmIsPlaying(false);
+      }
+    };
+
+    try {
+      const todayKey = getLocalDateStr();
+      let finalNum = 50;
+      let userWins = false;
+      let payout = 0;
+      let netChange = 0;
+      let beforeBetPoints = userPoints;
+      let finalPoints = userPoints;
+      let updatedPlaysToday = mmPlaysToday;
+
+      // 1) Intentar RPC atómica en servidor (sorteo real 50/50 + límite diario en BD + bloqueo de fila)
+      const { data: rpcData, error: rpcError } = await supabase.rpc('play_mayor_menor', {
+        p_choice: chosenOption,
+        p_bet: safeBet
+      });
+
+      const isMissingRpc = Boolean(
+        rpcError && (
+          rpcError.code === 'PGRST202' ||
+          rpcError.code === '42883' ||
+          /could not find the function|does not exist/i.test(rpcError.message || '')
+        )
+      );
+
+      if (!rpcError && rpcData) {
+        const res = rpcData as {
+          won: boolean;
+          final_num: number;
+          bet_amount: number;
+          payout: number;
+          net_change: number;
+          new_points: number;
+          plays_today: number;
+        };
+        userWins = Boolean(res.won);
+        finalNum = Number(res.final_num);
+        payout = Number(res.payout);
+        netChange = Number(res.net_change);
+        finalPoints = Number(res.new_points);
+        beforeBetPoints = finalPoints - netChange;
+        updatedPlaysToday = Number(res.plays_today);
+      } else if (rpcError && !isMissingRpc) {
+        // Error real de negocio devuelto por la RPC (saldo insuficiente, límite diario, etc.)
+        const { data: syncProf } = await supabase
+          .from('profiles')
+          .select('points')
+          .eq('id', userId)
+          .maybeSingle();
+        if (syncProf && isMountedRef.current) {
+          setUserPoints(Number(syncProf.points || 0));
+        }
+        if (isMountedRef.current) {
+          setMmError(rpcError.message || 'No se pudo procesar la apuesta. Intenta nuevamente.');
+        }
+        releaseLock();
+        return;
+      } else {
+        // 2) Fallback endurecido en cliente mientras no se haya ejecutado fix_mayor_menor_rpc.sql
+        const { data: freshProf, error: freshErr } = await supabase
+          .from('profiles')
+          .select('points')
+          .eq('id', userId)
+          .single();
+
+        if (freshErr || !freshProf) {
+          if (isMountedRef.current) {
+            setMmError('No se pudo verificar tu saldo actual. Intenta nuevamente.');
+          }
+          releaseLock();
+          return;
+        }
+
+        const realPoints = Number(freshProf.points || 0);
+        beforeBetPoints = realPoints;
+        if (realPoints < safeBet) {
+          if (isMountedRef.current) {
+            setUserPoints(realPoints);
+            setMmError(`No tienes suficientes puntos. Saldo actual: ${realPoints} Pts.`);
+          }
+          releaseLock();
+          return;
+        }
+
+        // Sorteo real 1..100 (50% / 50% exacto)
+        finalNum = getRandom1To100();
+        userWins = chosenOption === 'mayor' ? finalNum > 50 : finalNum <= 50;
+        payout = userWins ? safeBet * 2 : 0;
+        netChange = userWins ? safeBet : -safeBet;
+        finalPoints = Math.max(0, realPoints + netChange);
+
+        // Actualización atómica única ANTES de animar (evita perder un premio si se recarga la página)
+        const { error: incErr } = await supabase.rpc('increment_points', {
+          user_id: userId,
+          amount: netChange
+        });
+
+        if (incErr) {
+          const { data: updatedProf, error: updErr } = await supabase
+            .from('profiles')
+            .update({ points: finalPoints })
+            .eq('id', userId)
+            .eq('points', realPoints)
+            .select('points')
+            .maybeSingle();
+
+          if (updErr || !updatedProf) {
+            const { data: latestProf } = await supabase
+              .from('profiles')
+              .select('points')
+              .eq('id', userId)
+              .maybeSingle();
+            if (latestProf && isMountedRef.current) {
+              setUserPoints(Number(latestProf.points || 0));
+            }
+            if (isMountedRef.current) {
+              setMmError('No se pudo actualizar tu saldo (posible cambio simultáneo). Intenta nuevamente.');
+            }
+            releaseLock();
+            return;
+          }
+          finalPoints = Number(updatedProf.points);
+        }
+
+        updatedPlaysToday = mmPlaysToday + 1;
+        void recordMayorMenorDailyStat(userId, netChange);
+      }
+
+      if (isMountedRef.current) {
+        setMmPlaysToday(updatedPlaysToday);
+        try {
+          localStorage.setItem(`tokkii_mm_plays_${userId}_${todayKey}`, String(updatedPlaysToday));
+        } catch {}
+
+        // Descuento visual inmediato mientras gira el número
+        const visualDuringSpin = Math.max(0, beforeBetPoints - safeBet);
+        setUserPoints(visualDuringSpin);
+        window.dispatchEvent(new CustomEvent('points-updated', { detail: { points: visualDuringSpin } }));
+      }
+
+      // Animación de cambio rápido de números
+      if (mmIntervalRef.current) clearInterval(mmIntervalRef.current);
+      if (mmTimeoutRef.current) clearTimeout(mmTimeoutRef.current);
+
+      mmIntervalRef.current = setInterval(() => {
+        if (isMountedRef.current) {
+          setMmCurrentNumber(Math.floor(Math.random() * 100) + 1);
+        }
+      }, 60);
+
+      // Revelar número final a los 2.5 segundos
+      mmTimeoutRef.current = setTimeout(() => {
+        if (mmIntervalRef.current) {
+          clearInterval(mmIntervalRef.current);
+          mmIntervalRef.current = null;
+        }
+        mmTimeoutRef.current = null;
+
+        if (!isMountedRef.current) {
+          mmBusyRef.current = false;
+          return;
+        }
+
+        setMmCurrentNumber(finalNum);
+        setUserPoints(finalPoints);
+        window.dispatchEvent(new CustomEvent('points-updated', { detail: { points: finalPoints } }));
+        playSynthWinSound(userWins);
+        setMmResult({
+          win: userWins,
+          betAmount: safeBet,
+          payout,
+          netChange,
+          finalNum,
+          choice: chosenOption
+        });
+        releaseLock();
+      }, 2500);
+    } catch (err: any) {
+      console.error('Error en Mayor o Menor:', err);
+      if (isMountedRef.current) {
+        setMmError(err?.message || 'Ocurrió un error inesperado al jugar. Intenta nuevamente.');
+      }
+      releaseLock();
+    }
+  };
 
   const playSynthWinSound = (isWin: boolean) => {
     try {
@@ -2015,7 +2326,12 @@ useEffect(() => {
             </div>
           </div>
         </div>
-      ) : currentView === 'mayor_menor' ? (
+      ) : currentView === 'mayor_menor' ? (() => {
+        const mmLimitReached = mmPlaysToday >= DAILY_BET_LIMIT;
+        const mmInvalidBet = mmBetAmount < 1;
+        const mmInsufficientPoints = Boolean(userId && mmBetAmount >= 1 && userPoints < mmBetAmount);
+        const mmDisabled = mmIsPlaying || mmInvalidBet || mmLimitReached || mmInsufficientPoints;
+        return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem', width: '100%', maxWidth: '1000px', margin: '0 auto' }}>
           {/* Header Bar */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -2025,6 +2341,7 @@ useEffect(() => {
                 window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
                 setCurrentView('hub');
                 setMmResult(null);
+                setMmError(null);
               }}
               disabled={mmIsPlaying}
               className="arcade-back-btn"
@@ -2094,9 +2411,9 @@ useEffect(() => {
               }}>
                 <span style={{ fontSize: '1.3rem', lineHeight: 1 }}>💡</span>
                 <div>
-                  El número máximo será <strong>100</strong>.<br/>
-                  • <strong>MAYOR:</strong> número resultante &gt; 50<br/>
-                  • <strong>MENOR:</strong> número resultante ≤ 50
+                  Número aleatorio del <strong>1 al 100</strong> (<strong>50% / 50% real</strong>).<br/>
+                  • <strong>MAYOR:</strong> número resultante &gt; 50 (51–100)<br/>
+                  • <strong>MENOR:</strong> número resultante ≤ 50 (1–50)
                 </div>
               </div>
 
@@ -2109,7 +2426,7 @@ useEffect(() => {
                   <button
                     type="button"
                     disabled={mmIsPlaying}
-                    onClick={() => setMmChoice('mayor')}
+                    onClick={() => { setMmChoice('mayor'); setMmError(null); }}
                     style={{
                       padding: '14px',
                       borderRadius: '14px',
@@ -2128,7 +2445,7 @@ useEffect(() => {
                   <button
                     type="button"
                     disabled={mmIsPlaying}
-                    onClick={() => setMmChoice('menor')}
+                    onClick={() => { setMmChoice('menor'); setMmError(null); }}
                     style={{
                       padding: '14px',
                       borderRadius: '14px',
@@ -2155,8 +2472,8 @@ useEffect(() => {
                   </label>
                   <button
                     type="button"
-                    disabled={mmIsPlaying || userPoints <= 0}
-                    onClick={() => setMmBetAmount(userPoints)}
+                    disabled={mmIsPlaying || userPoints <= 0 || mmLimitReached}
+                    onClick={() => { setMmBetInput(String(userPoints)); setMmError(null); }}
                     style={{
                       background: 'rgba(255, 170, 0, 0.15)',
                       border: '1px solid rgba(255, 170, 0, 0.4)',
@@ -2165,7 +2482,8 @@ useEffect(() => {
                       borderRadius: '8px',
                       fontSize: '0.75rem',
                       fontWeight: 'bold',
-                      cursor: 'pointer'
+                      opacity: (mmIsPlaying || userPoints <= 0 || mmLimitReached) ? 0.5 : 1,
+                      cursor: (mmIsPlaying || userPoints <= 0 || mmLimitReached) ? 'not-allowed' : 'pointer'
                     }}
                   >
                     🔥 Apostar Todo ({userPoints})
@@ -2173,10 +2491,30 @@ useEffect(() => {
                 </div>
                 <input
                   type="number"
+                  inputMode="numeric"
                   min={1}
-                  disabled={mmIsPlaying}
-                  value={mmBetAmount}
-                  onChange={(e) => setMmBetAmount(Math.max(1, parseInt(e.target.value) || 0))}
+                  max={userPoints > 0 ? userPoints : undefined}
+                  step={1}
+                  disabled={mmIsPlaying || mmLimitReached}
+                  value={mmBetInput}
+                  onChange={(e) => {
+                    const raw = e.target.value;
+                    if (raw === '') {
+                      setMmBetInput('');
+                    } else {
+                      const digitsOnly = raw.replace(/[^0-9]/g, '');
+                      setMmBetInput(digitsOnly);
+                    }
+                    setMmError(null);
+                  }}
+                  onBlur={() => {
+                    const parsed = Math.floor(Number(mmBetInput) || 0);
+                    if (parsed < 1) {
+                      setMmBetInput('1');
+                    } else {
+                      setMmBetInput(String(parsed));
+                    }
+                  }}
                   style={{
                     width: '100%',
                     padding: '14px',
@@ -2186,145 +2524,72 @@ useEffect(() => {
                     color: '#fff',
                     fontSize: '1.2rem',
                     fontWeight: 800,
-                    outline: 'none'
+                    outline: 'none',
+                    opacity: (mmIsPlaying || mmLimitReached) ? 0.6 : 1
                   }}
                 />
               </div>
 
+              {mmError && (
+                <div style={{
+                  padding: '10px 14px',
+                  borderRadius: '12px',
+                  background: 'rgba(255, 77, 77, 0.14)',
+                  border: '1px solid rgba(255, 77, 77, 0.4)',
+                  color: '#ff6b6b',
+                  fontSize: '0.85rem',
+                  fontWeight: 700,
+                  textAlign: 'center'
+                }}>
+                  ⚠️ {mmError}
+                </div>
+              )}
+
               {/* Botón de Comenzar */}
-              <div style={{ textAlign: 'center', fontSize: '0.8rem', color: 'var(--cyan)', fontWeight: 700, marginBottom: '0.5rem' }}>
+              <div style={{ textAlign: 'center', fontSize: '0.8rem', color: mmLimitReached ? '#ffaa00' : 'var(--cyan)', fontWeight: 700, marginBottom: '0.5rem' }}>
                 Jugadas hoy en Mayor o Menor: {mmPlaysToday} / {DAILY_BET_LIMIT}
               </div>
               <button
                 type="button"
-                disabled={mmIsPlaying || mmBetAmount <= 0 || mmPlaysToday >= DAILY_BET_LIMIT || (userId ? userPoints < mmBetAmount : false)}
-                onClick={async () => {
-                  const safeBet = Math.max(1, Math.floor(Number(mmBetAmount) || 0));
-                  if (!userId) {
-                    alert("Inicia sesion con Twitch para jugar Mayor o Menor.");
-                    return;
-                  }
-                  if (mmPlaysToday >= DAILY_BET_LIMIT) {
-                    alert(`Alcanzaste el límite diario de ${DAILY_BET_LIMIT} jugadas en Mayor o Menor. ¡Vuelve mañana!`);
-                    return;
-                  }
-
-                  // Verificar saldo real fresco en Supabase antes de descontar
-                  const { data: freshProf, error: freshErr } = await supabase
-                    .from('profiles')
-                    .select('points')
-                    .eq('id', userId)
-                    .single();
-
-                  if (freshErr || !freshProf) {
-                    alert('No se pudo verificar tu saldo actual.');
-                    return;
-                  }
-
-                  const realPoints = Number(freshProf.points || 0);
-                  if (realPoints < safeBet) {
-                    setUserPoints(realPoints);
-                    alert(`No tienes suficientes puntos. Saldo actual: ${realPoints} Pts.`);
-                    return;
-                  }
-
-                  const afterBetPts = realPoints - safeBet;
-                  const { error: deductErr } = await supabase
-                    .from('profiles')
-                    .update({ points: afterBetPts })
-                    .eq('id', userId);
-
-                  if (deductErr) {
-                    alert('Error al descontar puntos de apuesta.');
-                    return;
-                  }
-
-                  const nextMmPlays = mmPlaysToday + 1;
-                  setMmPlaysToday(nextMmPlays);
-                  try {
-                    localStorage.setItem(`tokkii_mm_plays_${userId}_${getLocalDateStr()}`, String(nextMmPlays));
-                  } catch {}
-
-                  setMmIsPlaying(true);
-                  setMmResult(null);
-                  setUserPoints(afterBetPts);
-                  window.dispatchEvent(new CustomEvent('points-updated', { detail: { points: afterBetPts } }));
-
-                  // Animación de cambio rápido de números
-                  const interval = setInterval(() => {
-                    setMmCurrentNumber(Math.floor(Math.random() * 100) + 1);
-                  }, 60);
-
-                  // Mostrar número final a los 2.5 segundos
-                  setTimeout(async () => {
-                    clearInterval(interval);
-
-                    // Probabilidad balanceada: 42% ganancia usuario (x2) / 58% casa
-                    const userWins = Math.random() < 0.42;
-                    let finalNum = 50;
-
-                    if (userWins) {
-                      if (mmChoice === 'mayor') {
-                        finalNum = Math.floor(Math.random() * 50) + 51; // 51 a 100
-                      } else {
-                        finalNum = Math.floor(Math.random() * 50) + 1; // 1 a 50
-                      }
-                    } else {
-                      if (mmChoice === 'mayor') {
-                        finalNum = Math.floor(Math.random() * 50) + 1; // 1 a 50
-                      } else {
-                        finalNum = Math.floor(Math.random() * 50) + 51; // 51 a 100
-                      }
-                    }
-
-                    setMmCurrentNumber(finalNum);
-
-                    const winAmount = userWins ? safeBet * 2 : 0;
-                    if (userWins) {
-                      const { data: latestProfile } = await supabase
-                        .from('profiles')
-                        .select('points')
-                        .eq('id', userId)
-                        .single();
-
-                      const currentPts = latestProfile ? Number(latestProfile.points || 0) : afterBetPts;
-                      const newPts = currentPts + winAmount;
-
-                      await supabase
-                        .from('profiles')
-                        .update({ points: newPts })
-                        .eq('id', userId);
-
-                      setUserPoints(newPts);
-                      window.dispatchEvent(new CustomEvent('points-updated', { detail: { points: newPts } }));
-                    }
-
-                    playSynthWinSound(userWins);
-                    setMmResult({ win: userWins, winAmount, finalNum });
-                    setMmIsPlaying(false);
-                  }, 2500);
-                }}
+                disabled={mmDisabled}
+                onClick={playMayorMenor}
                 style={{
                   width: '100%',
                   padding: '16px',
                   borderRadius: '16px',
                   background: mmIsPlaying
                     ? 'rgba(255, 255, 255, 0.1)'
-                    : (userId && userPoints < mmBetAmount)
+                    : mmLimitReached
+                    ? 'rgba(255, 170, 0, 0.15)'
+                    : mmInsufficientPoints
                     ? 'rgba(255, 77, 77, 0.2)'
+                    : mmInvalidBet
+                    ? 'rgba(255, 255, 255, 0.08)'
                     : 'linear-gradient(135deg, #00e5ff 0%, #0088ff 100%)',
-                  border: 'none',
-                  color: (userId && userPoints < mmBetAmount) ? '#ff4d4d' : '#fff',
-                  fontSize: '1.15rem',
+                  border: mmLimitReached
+                    ? '1px solid rgba(255, 170, 0, 0.4)'
+                    : mmInsufficientPoints
+                    ? '1px solid rgba(255, 77, 77, 0.4)'
+                    : 'none',
+                  color: mmLimitReached ? '#ffaa00' : mmInsufficientPoints ? '#ff4d4d' : mmInvalidBet ? 'var(--muted)' : '#fff',
+                  fontSize: '1.1rem',
                   fontWeight: 900,
-                  cursor: (mmIsPlaying || (userId && userPoints < mmBetAmount)) ? 'not-allowed' : 'pointer',
-                  boxShadow: mmIsPlaying ? 'none' : '0 0 25px rgba(0, 229, 255, 0.4)',
+                  cursor: mmDisabled ? 'not-allowed' : 'pointer',
+                  boxShadow: mmDisabled ? 'none' : '0 0 25px rgba(0, 229, 255, 0.4)',
                   transition: 'all 0.3s ease',
                   textTransform: 'uppercase',
                   letterSpacing: '1px'
                 }}
               >
-                {mmIsPlaying ? '🎲 Girando...' : (userId && userPoints < mmBetAmount) ? '❌ Puntos Insuficientes' : '🚀 Comenzar'}
+                {mmIsPlaying
+                  ? '🎲 Girando...'
+                  : mmLimitReached
+                  ? `⏳ Límite Diario (${mmPlaysToday}/${DAILY_BET_LIMIT})`
+                  : mmInsufficientPoints
+                  ? '❌ Puntos Insuficientes'
+                  : mmInvalidBet
+                  ? 'Ingresa una apuesta válida'
+                  : '🚀 Comenzar'}
               </button>
             </div>
 
@@ -2371,16 +2636,27 @@ useEffect(() => {
                   border: mmResult.win ? '1px solid rgba(0, 210, 127, 0.4)' : '1px solid rgba(255, 77, 77, 0.4)',
                   color: mmResult.win ? '#00d27f' : '#ff4d4d',
                   fontWeight: 900,
-                  fontSize: '1.2rem'
+                  fontSize: '1.15rem',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '4px'
                 }}>
-                  {mmResult.win ? `🎉 ¡Ganaste +${mmResult.winAmount} Puntos!` : `💥 ¡Gana la casa! Perdiste ${mmBetAmount} Puntos.`}
+                  <span>
+                    {mmResult.win
+                      ? `🎉 ¡Ganaste +${mmResult.netChange} Pts netos! (Premio x2: ${mmResult.payout} Pts)`
+                      : `💥 ¡Gana la casa! Perdiste ${mmResult.betAmount} Pts.`}
+                  </span>
+                  <span style={{ fontSize: '0.82rem', fontWeight: 700, opacity: 0.85, color: '#fff' }}>
+                    Elegiste {mmResult.choice === 'mayor' ? 'MAYOR (>50)' : 'MENOR (≤50)'} · Salió {mmResult.finalNum}
+                  </span>
                 </div>
               )}
             </div>
 
           </div>
         </div>
-      ) : currentView === 'ruleta' ? (
+        );
+      })() : currentView === 'ruleta' ? (
         <div className="ruleta-view-container" style={{ maxWidth: '900px', margin: '0 auto' }}>
           <div style={{ marginBottom: '1.5rem', display: 'flex', justifyContent: 'flex-start' }}>
             <button 
