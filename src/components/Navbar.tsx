@@ -40,7 +40,7 @@ const Navbar: React.FC = () => {
                 { data: dinamicasData },
                 { data: minigamesData }
             ] = await Promise.all([
-                supabase.from('content_items').select('created_at').order('created_at', { ascending: false }).limit(1),
+                supabase.from('content_items').select('created_at').in('tipo', ['evento', 'sorteo']).order('created_at', { ascending: false }).limit(1),
                 supabaseAuth.from('minigames_content').select('updated_at').order('updated_at', { ascending: false }).limit(1)
             ]);
 
