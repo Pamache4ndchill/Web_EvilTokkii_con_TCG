@@ -257,28 +257,24 @@ const Home: React.FC = () => {
                         <span>LIVE STREAM</span><b>✦</b>
                         <span>MINIJUEGOS DIARIOS</span><b>✦</b>
                         <span>SORTEOS EXCLUSIVOS</span><b>✦</b>
-                        <span>TIERLISTS</span><b>✦</b>
                         <span>EVILTOKKII 2026</span><b>✦</b>
                     </div>
                     <div className="arcade-marquee-group">
                         <span>LIVE STREAM</span><b>✦</b>
                         <span>MINIJUEGOS DIARIOS</span><b>✦</b>
                         <span>SORTEOS EXCLUSIVOS</span><b>✦</b>
-                        <span>TIERLISTS</span><b>✦</b>
                         <span>EVILTOKKII 2026</span><b>✦</b>
                     </div>
                     <div className="arcade-marquee-group">
                         <span>LIVE STREAM</span><b>✦</b>
                         <span>MINIJUEGOS DIARIOS</span><b>✦</b>
                         <span>SORTEOS EXCLUSIVOS</span><b>✦</b>
-                        <span>TIERLISTS</span><b>✦</b>
                         <span>EVILTOKKII 2026</span><b>✦</b>
                     </div>
                     <div className="arcade-marquee-group">
                         <span>LIVE STREAM</span><b>✦</b>
                         <span>MINIJUEGOS DIARIOS</span><b>✦</b>
                         <span>SORTEOS EXCLUSIVOS</span><b>✦</b>
-                        <span>TIERLISTS</span><b>✦</b>
                         <span>EVILTOKKII 2026</span><b>✦</b>
                     </div>
                 </div>

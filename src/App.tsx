@@ -12,7 +12,6 @@ import Sobre from './pages/Sobre';
 import Noticias from './pages/Noticias';
 import NoticiaDetalle from './pages/NoticiaDetalle';
 import EventoDetalle from './pages/EventoDetalle';
-import TierList from './pages/TierList';
 import Minijuegos from './pages/Minijuegos';
 import Perfil from './pages/Perfil';
 import Ayuda from './pages/Ayuda';
@@ -35,7 +34,6 @@ const App: React.FC = () => {
             <Route path="/dinamicas" element={<Dinamicas />} />
             <Route path="/dinamicas/:slug" element={<EventoDetalle />} />
             <Route path="/sobre" element={<Sobre />} />
-            <Route path="/tierlists" element={<TierList />} />
             <Route path="/noticias" element={<Noticias />} />
             <Route path="/noticias/:slug" element={<NoticiaDetalle />} />
             <Route path="/minijuegos" element={<Minijuegos />} />

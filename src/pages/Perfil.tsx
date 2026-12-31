@@ -17,7 +17,7 @@ import {
   Coins
 } from 'lucide-react';
 import { renderBadge } from '../components/UserRoleBadge';
-import './TierList.css';
+import './SharedGlass.css';
 import './Perfil.css';
 
 type TcgPackType = 'pack_1' | 'pack_3' | 'pack_5';

@@ -316,9 +316,6 @@ const Navbar: React.FC = () => {
                             {unreadSections.minijuegos && <span className="nav-badge-dot" title="¡Nuevos minijuegos!" />}
                         </li>
                         <li>
-                            <NavLink to="/tierlists" className={({ isActive }) => (isActive ? 'active' : '')}>Tierlists</NavLink>
-                        </li>
-                        <li>
                             <NavLink to="/ayuda" className={({ isActive }) => (isActive ? 'active' : '')}>Ayuda</NavLink>
                         </li>
                         <li>
@@ -552,11 +549,6 @@ const Navbar: React.FC = () => {
                         🕹️ Minijuegos
                     </NavLink>
                     {unreadSections.minijuegos && <span className="nav-badge-dot" />}
-                </li>
-                <li>
-                    <NavLink to="/tierlists" className={({ isActive }) => (isActive ? 'active' : '')} onClick={() => setIsMobileMenuOpen(false)}>
-                        📊 Tierlists
-                    </NavLink>
                 </li>
                 <li>
                     <NavLink to="/ayuda" className={({ isActive }) => (isActive ? 'active' : '')} onClick={() => setIsMobileMenuOpen(false)}>

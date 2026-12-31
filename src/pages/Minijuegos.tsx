@@ -16,7 +16,7 @@ import { POKEMON_QUESTIONS } from '../data/PokemonQuestions';
 import { BRAND_QUESTIONS } from '../data/BrandQuestions';
 import { HISTORY_QUESTIONS } from '../data/HistoryQuestions';
 import { DOWNLOADED_PERKS } from '../data/DbdPerksDownloaded';
-import './TierList.css'; // Reuse existing glass styles
+import './SharedGlass.css'; // Reuse existing glass styles
 import './Minijuegos.css';
 import { renderBadge } from '../components/UserRoleBadge';
 
