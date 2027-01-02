@@ -1,53 +1,71 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import { X, Sparkles } from 'lucide-react';
+import { X, ExternalLink, Tv } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 
 const POPUP_SLUG = 'emergente-inicial';
 const POPUP_TIPO = 'welcome_popup';
-const SESSION_KEY = 'tokkii_welcome_popup_seen_v1';
+const SESSION_KEY = 'tokkii_welcome_popup_tokkithon_verano_v1';
+const TWITCH_CHANNEL_URL = 'https://www.twitch.tv/eviltokkii';
+const SUMMER_PRESET_VERSION = 'tokkithon-verano-2027';
+const DEFAULT_IMAGE_URL = `${import.meta.env.BASE_URL}Tokkiton_Enero.png`;
 
 interface PopupConfig {
   enabled: boolean;
   showWeb: boolean;
   showVisor: boolean;
-  badge: string;
-  title: string;
-  subtitle: string;
-  message: string;
-  signature: string;
-  buttonText: string;
   imageUrl: string;
+  message: string;
+  buttonText: string;
+  buttonUrl: string;
 }
 
 const DEFAULT_POPUP_CONFIG: PopupConfig = {
   enabled: true,
   showWeb: true,
   showVisor: true,
-  badge: '🎄✨ ESPECIAL DE FIN DE AÑO',
-  title: '¡Felices Fiestas y Próspero Año Nuevo!',
-  subtitle: 'Un abrazo gigante para toda la comunidad EvilTokkii',
-  message:
-    'Esperamos de corazón que hayan pasado unas navidades llenas de paz, risas y buenos momentos junto a sus seres queridos.\n\nGracias por acompañarnos en cada stream, cada partida, cada locura del chat y por hacer de esta comunidad un lugar tan especial durante todo el año.\n\nQue este nuevo año que comienza llegue cargado de salud, alegría, metas cumplidas y muchísimas noches inolvidables juntos. ¡Brindemos por todo lo que viene!',
-  signature: 'Con muchísimo cariño, EvilTokkii y todo el equipo 🎆',
-  buttonText: '¡Feliz Año Nuevo! ✨',
-  imageUrl: '',
+  imageUrl: DEFAULT_IMAGE_URL,
+  message: 'No te pierdas el evento TOKKITHON DE VERANO disponible en los directos de Twitch.',
+  buttonText: 'Ir al canal de Twitch',
+  buttonUrl: TWITCH_CHANNEL_URL,
 };
 
 const parsePopupRow = (row: any): PopupConfig => {
-  const meta = row?.normas && typeof row.normas === 'object' && !Array.isArray(row.normas)
-    ? row.normas
-    : {};
+  const meta =
+    row?.normas && typeof row.normas === 'object' && !Array.isArray(row.normas)
+      ? row.normas
+      : {};
+
+  // Si la fila en Supabase aún corresponde al mensaje antiguo de Año Nuevo,
+  // respetar el switch maestro (enabled / showWeb) pero mostrar el contenido del Tokkithon de Verano.
+  if (meta.presetVersion !== SUMMER_PRESET_VERSION) {
+    return {
+      ...DEFAULT_POPUP_CONFIG,
+      enabled: row?.estado === 'activo',
+      showWeb: meta.showWeb !== false,
+      showVisor: meta.showVisor !== false,
+    };
+  }
+
   return {
     enabled: row?.estado === 'activo',
     showWeb: meta.showWeb !== false,
     showVisor: meta.showVisor !== false,
-    badge: typeof meta.badge === 'string' && meta.badge.trim() ? meta.badge : DEFAULT_POPUP_CONFIG.badge,
-    title: typeof row?.titulo === 'string' && row.titulo.trim() ? row.titulo : DEFAULT_POPUP_CONFIG.title,
-    subtitle: typeof row?.descripcion === 'string' ? row.descripcion : DEFAULT_POPUP_CONFIG.subtitle,
-    message: typeof row?.detalles === 'string' && row.detalles.trim() ? row.detalles : DEFAULT_POPUP_CONFIG.message,
-    signature: typeof row?.fecha === 'string' ? row.fecha : DEFAULT_POPUP_CONFIG.signature,
-    buttonText: typeof row?.premios === 'string' && row.premios.trim() ? row.premios : DEFAULT_POPUP_CONFIG.buttonText,
-    imageUrl: typeof row?.imagen === 'string' ? row.imagen.trim() : '',
+    imageUrl:
+      typeof row?.imagen === 'string' && row.imagen.trim()
+        ? row.imagen.trim()
+        : DEFAULT_POPUP_CONFIG.imageUrl,
+    message:
+      typeof row?.detalles === 'string' && row.detalles.trim()
+        ? row.detalles.trim()
+        : DEFAULT_POPUP_CONFIG.message,
+    buttonText:
+      typeof row?.premios === 'string' && row.premios.trim()
+        ? row.premios.trim()
+        : DEFAULT_POPUP_CONFIG.buttonText,
+    buttonUrl:
+      typeof meta.buttonUrl === 'string' && meta.buttonUrl.trim()
+        ? meta.buttonUrl.trim()
+        : DEFAULT_POPUP_CONFIG.buttonUrl,
   };
 };
 
@@ -63,7 +81,7 @@ const WelcomePopupModal: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    // Solo mostrar una vez por sesión/apertura de la web (no reaparece al cambiar de pestaña/ruta)
+    // Mostrar solo una vez al abrir la web (no reaparece al cambiar de pestaña/ruta)
     try {
       if (sessionStorage.getItem(SESSION_KEY) === '1') {
         return;
@@ -85,15 +103,7 @@ const WelcomePopupModal: React.FC = () => {
 
         if (cancelled) return;
 
-        if (error) {
-          console.warn('No se pudo cargar emergente inicial:', error.message);
-          setConfig(DEFAULT_POPUP_CONFIG);
-          setIsOpen(true);
-          return;
-        }
-
-        if (!data) {
-          // Si aún no ha sido guardado en el Builder, usar saludo festivo por defecto
+        if (error || !data) {
           setConfig(DEFAULT_POPUP_CONFIG);
           setIsOpen(true);
           return;
@@ -133,7 +143,7 @@ const WelcomePopupModal: React.FC = () => {
     <div
       role="dialog"
       aria-modal="true"
-      aria-labelledby="welcome-popup-title"
+      aria-label="Tokkithon de Verano"
       onClick={handleClose}
       style={{
         position: 'fixed',
@@ -142,18 +152,18 @@ const WelcomePopupModal: React.FC = () => {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '1.25rem',
-        background: 'rgba(10, 4, 22, 0.78)',
+        padding: '1rem',
+        background: 'rgba(8, 12, 28, 0.8)',
         backdropFilter: 'blur(8px)',
-        animation: 'tkWelcomeFade 0.25s ease-out',
+        animation: 'tkSummerFade 0.25s ease-out',
       }}
     >
       <style>{`
-        @keyframes tkWelcomeFade {
+        @keyframes tkSummerFade {
           from { opacity: 0; }
           to { opacity: 1; }
         }
-        @keyframes tkWelcomePop {
+        @keyframes tkSummerPop {
           from { opacity: 0; transform: translateY(18px) scale(0.95); }
           to { opacity: 1; transform: translateY(0) scale(1); }
         }
@@ -164,28 +174,24 @@ const WelcomePopupModal: React.FC = () => {
         style={{
           position: 'relative',
           width: '100%',
-          maxWidth: '580px',
-          maxHeight: '90vh',
+          maxWidth: '720px',
+          maxHeight: '92vh',
           overflowY: 'auto',
+          overflowX: 'hidden',
           borderRadius: '26px',
-          background: 'linear-gradient(160deg, #2b1452 0%, #180d2f 65%, #120826 100%)',
+          background: 'linear-gradient(165deg, #2b1452 0%, #16153a 58%, #0f2744 100%)',
           border: '3.5px solid #000000',
-          boxShadow: '10px 10px 0 #000000, 0 0 50px rgba(255, 221, 0, 0.22)',
-          padding: '2.1rem 2rem 1.85rem',
+          boxShadow: '10px 10px 0 #000000, 0 0 55px rgba(56, 232, 255, 0.22)',
           color: '#ffffff',
-          animation: 'tkWelcomePop 0.32s cubic-bezier(0.22, 1, 0.36, 1)',
+          animation: 'tkSummerPop 0.32s cubic-bezier(0.22, 1, 0.36, 1)',
         }}
       >
-        {/* Franja decorativa superior arcade */}
+        {/* Franja superior tropical arcade */}
         <div
           aria-hidden="true"
           style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            right: 0,
             height: '6px',
-            background: 'linear-gradient(90deg, var(--yellow, #ffdd00), var(--hot-pink, #ff2e93), var(--cyan, #00e5ff), var(--yellow, #ffdd00))',
+            background: 'linear-gradient(90deg, #ffdd00, #ff4fa3, #00e5ff, #ffdd00)',
           }}
         />
 
@@ -193,15 +199,16 @@ const WelcomePopupModal: React.FC = () => {
         <button
           type="button"
           onClick={handleClose}
-          aria-label="Cerrar mensaje"
+          aria-label="Cerrar ventana emergente"
           style={{
             position: 'absolute',
             top: '16px',
             right: '16px',
-            width: '38px',
-            height: '38px',
+            zIndex: 10,
+            width: '40px',
+            height: '40px',
             borderRadius: '12px',
-            background: '#180d2f',
+            background: 'rgba(18, 10, 36, 0.88)',
             border: '2.5px solid #000000',
             boxShadow: '3px 3px 0 #000000',
             color: '#ffffff',
@@ -212,145 +219,89 @@ const WelcomePopupModal: React.FC = () => {
             transition: 'transform 0.15s ease',
           }}
         >
-          <X size={18} />
+          <X size={20} />
         </button>
 
-        {/* Badge */}
-        {config.badge && (
-          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.9rem' }}>
-            <span
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                padding: '6px 14px',
-                borderRadius: '999px',
-                background: 'var(--yellow, #ffdd00)',
-                color: '#120826',
-                fontFamily: 'var(--font-display, "Bungee", sans-serif)',
-                fontSize: '0.72rem',
-                fontWeight: 900,
-                letterSpacing: '0.06em',
-                border: '2px solid #000000',
-                boxShadow: '3px 3px 0 #000000',
-              }}
-            >
-              {config.badge}
-            </span>
-          </div>
-        )}
-
-        {/* Imagen opcional */}
-        {config.imageUrl && (
-          <div
-            style={{
-              marginBottom: '1.1rem',
-              borderRadius: '16px',
-              overflow: 'hidden',
-              border: '3px solid #000000',
-              boxShadow: '4px 4px 0 #000000',
-              maxHeight: '200px',
-            }}
-          >
-            <img
-              src={config.imageUrl}
-              alt={config.title}
-              style={{ width: '100%', height: '100%', maxHeight: '200px', objectFit: 'cover', display: 'block' }}
-            />
-          </div>
-        )}
-
-        {/* Título */}
-        <h2
-          id="welcome-popup-title"
-          style={{
-            margin: 0,
-            textAlign: 'center',
-            fontFamily: 'var(--font-display, "Bungee", sans-serif)',
-            fontSize: 'clamp(1.35rem, 3.6vw, 1.85rem)',
-            lineHeight: 1.2,
-            color: 'var(--yellow, #ffdd00)',
-            textShadow: '3px 3px 0 #000000',
-          }}
-        >
-          {config.title}
-        </h2>
-
-        {/* Subtítulo */}
-        {config.subtitle && (
-          <p
-            style={{
-              margin: '0.6rem 0 1.25rem',
-              textAlign: 'center',
-              fontSize: '0.95rem',
-              fontWeight: 700,
-              color: 'var(--cyan, #00e5ff)',
-            }}
-          >
-            {config.subtitle}
-          </p>
-        )}
-
-        {/* Cuerpo emocional */}
+        {/* Imagen principal Tokkithon de Verano */}
         <div
           style={{
-            background: 'rgba(12, 6, 26, 0.72)',
-            border: '2.5px solid #000000',
-            borderRadius: '18px',
-            padding: '1.2rem 1.35rem',
-            boxShadow: 'inset 0 2px 12px rgba(0, 0, 0, 0.45)',
-            color: 'rgba(255, 255, 255, 0.94)',
-            fontSize: '0.98rem',
-            lineHeight: 1.68,
-            whiteSpace: 'pre-line',
+            position: 'relative',
+            width: '100%',
+            background: '#0f172a',
+            borderBottom: '3.5px solid #000000',
+          }}
+        >
+          <img
+            src={config.imageUrl}
+            alt="Tokkithon de Verano — EvilTokkii"
+            style={{
+              width: '100%',
+              height: 'auto',
+              display: 'block',
+              objectFit: 'contain',
+              maxHeight: '62vh',
+            }}
+          />
+        </div>
+
+        {/* Texto destacado + botón de Twitch */}
+        <div
+          style={{
+            padding: '1.35rem 1.5rem 1.5rem',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: '1.1rem',
             textAlign: 'center',
           }}
         >
-          {config.message}
-        </div>
-
-        {/* Firma */}
-        {config.signature && (
           <p
             style={{
-              margin: '1.1rem 0 1.3rem',
-              textAlign: 'center',
-              fontWeight: 800,
-              fontSize: '0.95rem',
-              color: '#fbcfe8',
+              margin: 0,
+              fontSize: 'clamp(1.05rem, 2.6vw, 1.28rem)',
+              fontWeight: 900,
+              lineHeight: 1.4,
+              color: '#ffe066',
+              textShadow: '2px 2px 0 #000000',
+              fontFamily: 'var(--font-body, "Fredoka", "Outfit", sans-serif)',
+              letterSpacing: '0.01em',
             }}
           >
-            {config.signature}
+            {config.message}
           </p>
-        )}
 
-        {/* Botón principal */}
-        <button
-          type="button"
-          onClick={handleClose}
-          style={{
-            width: '100%',
-            padding: '0.95rem 1.5rem',
-            borderRadius: '16px',
-            border: '3px solid #000000',
-            boxShadow: '4px 4px 0 #000000',
-            background: 'linear-gradient(135deg, #ffdd00 0%, #ff9900 100%)',
-            color: '#160a2b',
-            fontFamily: 'var(--font-display, "Bungee", sans-serif)',
-            fontSize: '1rem',
-            fontWeight: 900,
-            letterSpacing: '0.04em',
-            cursor: 'pointer',
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: '8px',
-            transition: 'transform 0.15s ease',
-          }}
-        >
-          <Sparkles size={18} />
-          <span>{config.buttonText}</span>
-        </button>
+          <a
+            href={config.buttonUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={handleClose}
+            style={{
+              width: '100%',
+              maxWidth: '340px',
+              padding: '0.92rem 1.5rem',
+              borderRadius: '16px',
+              border: '3px solid #000000',
+              boxShadow: '4px 4px 0 #000000',
+              background: 'linear-gradient(135deg, #9146ff 0%, #c026d3 55%, #ff4fa3 100%)',
+              color: '#ffffff',
+              fontFamily: 'var(--font-display, "Bungee", sans-serif)',
+              fontSize: '0.95rem',
+              fontWeight: 900,
+              letterSpacing: '0.04em',
+              textDecoration: 'none',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '9px',
+              cursor: 'pointer',
+              transition: 'transform 0.15s ease, filter 0.15s ease',
+            }}
+          >
+            <Tv size={18} />
+            <span>{config.buttonText}</span>
+            <ExternalLink size={16} />
+          </a>
+        </div>
       </div>
     </div>
   );

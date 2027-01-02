@@ -4,7 +4,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import AnalyticsTracker from './components/AnalyticsTracker';
-import NewYearOverlay from './components/NewYearOverlay';
+import SummerOverlay from './components/SummerOverlay';
 import WelcomePopupModal from './components/WelcomePopupModal';
 import Home from './pages/Home';
 import Dinamicas from './pages/Dinamicas';
@@ -48,7 +48,7 @@ const App: React.FC = () => {
 
         <Footer />
       </div>
-      <NewYearOverlay />
+      <SummerOverlay />
       <WelcomePopupModal />
     </Router>
   );
